@@ -2176,4 +2176,8 @@
     'Kun for autoriserte brukere · v2.20': 'Authorised users only · v2.20' });
   I.pat([['Fremdrift {0} %. Klikk for å skrive inn', 'Progress {0}%. Click to type a value'], ['Fremdrift i prosent for {0}', 'Progress in percent for {0}'],
     ['Seksjonen er merket ferdig: {0}', 'Section is marked done: {0}'], ['Merk seksjonen som ferdig: {0}', 'Mark the section as done: {0}']]);
+  // Kritikk 18
+  I.add({ 'Hva er nytt': 'What’s new', 'Settes av deg — låtene har egne steg:': 'Set by you — the songs have their own stages:', 'Merk ferdig': 'Mark done', '✓ Ferdig': '✓ Done',
+    'Fremdrift. Klikk for å skrive inn': 'Progress. Click to type a value', 'Fremdrift i prosent': 'Progress in percent' });
+  I.pat([['✓ Fremdrift: {0} % ({1})', '✓ Progress: {0}% ({1})']]);
 })(window.mvI18n);

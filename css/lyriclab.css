@@ -1106,3 +1106,11 @@ select.ll-status-pill.mv-stage-pill option{ text-transform: none; }
 @media (max-width: 768px){ .ll-section-done-btn::after, .ll-section-menu-btn::after, .ll-section-toggle::after{ inset: -12px; } }
 .ll-section-done-btn:focus-visible, .ll-section-menu-btn:focus-visible, .ll-section-toggle:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* Fremdrift i Lyric Lab: −/+ og klikk for å skrive inn (som i Pipeline) */
+.ll-pct-stepper{ display: inline-flex; align-items: center; gap: 2px; margin-left: 4px; }
+.ll-pct-step{ all: unset; box-sizing: border-box; cursor: pointer; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 6px; border: 1px solid var(--line); font: 700 14px/1 var(--font-ui, system-ui), sans-serif; color: var(--text); }
+.ll-pct-step:hover{ background: rgb(var(--ink-rgb) / .08); }
+.ll-pct-step:focus-visible, .ll-pct-edit:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.ll-pct-edit{ all: unset; cursor: text; min-width: 46px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; border-bottom: 1px dashed rgb(var(--ink-rgb) / .35); padding: 2px 2px; }
+.ll-pct-input{ width: 56px; text-align: center; font: inherit; font-weight: 700; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface-1, var(--panel)); color: var(--text); }
+

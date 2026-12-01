@@ -218,10 +218,9 @@
       <div class="pl3">
         ${renderProjectSelector(projects, project.ref)}
         ${renderHero(project, beats, m, r, streak)}
-        ${(window.__plFrom && window.__plFrom.ref === project.ref && subtab === 'board') ? '' : renderFocus(beats)}
         ${renderTabsNav(subtab)}
         <div class="pl3-tabwrap">
-          ${subtab === 'oversikt'  ? renderOversikt(project, beats)      : ''}
+          ${subtab === 'oversikt'  ? renderFocus(beats) + renderOversikt(project, beats) : ''}
           ${subtab === 'board'     ? renderBoard(project, beats)         : ''}
         </div>
       </div>`;
@@ -424,7 +423,7 @@
           ${(() => { const lp = lyricsPct(b); return lp >= 100 ? '<span class="pl3-tag ok">Tekst ✓</span>' : lp > 0 ? `<span class="pl3-tag">Tekst ${secTxt(b)}</span>` : ''; })()}
         </div>
 
-        ${step ? `<div class="pl3-card-next"><span>Neste steg</span><b>${esc(step.txt)}</b>${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>`
+        ${step ? `<div class="pl3-card-next"><span>Neste steg</span>${(step.kind === 'lyrics' || step.kind === 'record') ? `<button type="button" class="pl3-next-btn" onclick="plDoStep('${esc(b.id)}','${step.kind}')">${esc(step.txt)} <span aria-hidden="true">→</span></button>` : `<b>${esc(step.txt)}</b>`}${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>`
                : `<div class="pl3-card-next done"><span>Steg</span><b>Ferdig</b></div>`}
 
         <div class="pl3-card-slider">
@@ -605,6 +604,11 @@
 
   window.plOpenLyric = function (beatId) {
     if (typeof openInLyricLab === 'function') openInLyricLab(beatId);
+  };
+  // «Neste steg» → riktig verktøy: tekst åpner Lyric Lab, innspilling åpner Lyric Lab på «Spill inn»
+  window.plDoStep = function (beatId, kind) {
+    window.plOpenLyric(beatId);
+    if (kind === 'record') setTimeout(() => { if (typeof window.llSetRail === 'function') window.llSetRail('rec'); }, 400);
   };
 
   // Focus task → jump to the right place
