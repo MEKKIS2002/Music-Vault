@@ -325,7 +325,7 @@
           onchange="llRenameSection('${esc(sec.id)}',this.value)">
         <span class="ll-section-line-count">${lineCount} ${lineCount===1?'linje':'linjer'}</span>
         <button class="ll-section-menu-btn" onclick="event.stopPropagation();llToggleSectionMenu('${esc(sec.id)}')" title="Valg for seksjonen" aria-label="Valg for seksjonen ${esc(llSecTitle(sec.title))}">⋯</button>
-        <button class="ll-section-done-btn${sec.done?' done':''}" onclick="event.stopPropagation();llToggleSectionDone('${esc(sec.id)}')" title="${sec.done?'Ferdig':'Merk som ferdig'}">
+        <button class="ll-section-done-btn${sec.done?' done':''}" onclick="event.stopPropagation();llToggleSectionDone('${esc(sec.id)}')" title="${sec.done?'Ferdig':'Merk som ferdig'}" aria-label="${sec.done?'Seksjonen er merket ferdig':'Merk seksjonen som ferdig'}: ${esc(llSecTitle(sec.title))}" aria-pressed="${sec.done?'true':'false'}">
           ${sec.done?'✓':'○'}
         </button>
         <button class="ll-section-toggle" title="${sec.collapsed?'Vis seksjonen':'Skjul seksjonen'}" aria-label="${sec.collapsed?'Vis seksjonen':'Skjul seksjonen'}" aria-expanded="${!sec.collapsed}">${sec.collapsed?'▸':'▾'}</button>
@@ -488,7 +488,6 @@
     <div class="ll-editor-header">
       <div class="ll-editor-progress" title="Hvor mange seksjoner som har tekst. Låtens fremdrift (det release ser på) står ved steget øverst.">
         <span class="ll-prog-lbl">Tekst skrevet</span>
-        <div class="ll-progbar"><div class="ll-progbar-fill" id="llProgFill" style="width:${prog}%"></div></div>
         <span class="ll-prog-pct" id="llProgPct">${llSecCount(beat)}</span>
       </div>
       <details class="ll-color-tools ll-color-pop" id="llColorPop">
@@ -713,7 +712,8 @@
     sec.done = !sec.done;
     // Update button
     const btn = document.querySelector(`#llsec-${id} .ll-section-done-btn, #llins-sec-${id} .ll-section-done-btn`);
-    if(btn){ btn.classList.toggle('done', sec.done); btn.textContent = sec.done ? '✓' : '○'; btn.title = sec.done ? 'Ferdig' : 'Merk som ferdig'; }
+    if(btn){ btn.classList.toggle('done', sec.done); btn.textContent = sec.done ? '✓' : '○'; btn.title = sec.done ? 'Ferdig' : 'Merk som ferdig';
+      btn.setAttribute('aria-pressed', sec.done ? 'true' : 'false'); btn.setAttribute('aria-label', (sec.done ? 'Seksjonen er merket ferdig' : 'Merk seksjonen som ferdig') + ': ' + llSecTitle(sec.title)); }
     saveSections(beat);
     // Update right panel missing sections
     updateRightPanel(beat);
@@ -753,6 +753,13 @@
       if (!e.target.closest('.ll-section-menu-btn') && !e.target.closest('.ll-section-menu'))
         document.querySelectorAll('.ll-section-menu.open').forEach(m=>m.classList.remove('open'));
     });
+    // Esc lukker seksjonsmenyen og gir fokus tilbake til «⋯»
+    document.addEventListener('keydown', e => {
+      if (e.key !== 'Escape') return;
+      const open = document.querySelector('.ll-section-menu.open'); if (!open) return;
+      e.preventDefault(); e.stopPropagation(); open.classList.remove('open');
+      open.closest('.ll-section, [id^="llins-sec-"]')?.querySelector('.ll-section-menu-btn')?.focus();
+    }, true);
   }
 
   window.llHighlightInput = function(div, id) {

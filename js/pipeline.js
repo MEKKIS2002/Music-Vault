@@ -218,7 +218,7 @@
       <div class="pl3">
         ${renderProjectSelector(projects, project.ref)}
         ${renderHero(project, beats, m, r, streak)}
-        ${renderFocus(beats)}
+        ${(window.__plFrom && window.__plFrom.ref === project.ref && subtab === 'board') ? '' : renderFocus(beats)}
         ${renderTabsNav(subtab)}
         <div class="pl3-tabwrap">
           ${subtab === 'oversikt'  ? renderOversikt(project, beats)      : ''}
@@ -236,9 +236,8 @@
       if (wrap && !wrap.querySelector('.pl3-back')){
         wrap.insertAdjacentHTML('afterbegin', `<button type="button" class="pl3-back" onclick="plBackToCollection()">← Tilbake til ${from.type === 'mixtape' ? 'mixtapen' : 'albumet'}</button>`);
       }
-      // Fanebyttet ruller til toppen to bilderuter senere (db.js) — rull til boardet etter det, uten animasjon
-      if (from.scroll){ from.scroll = false; const t = board.querySelector('.pl3-tabwrap, .pl3-tabs');
-        if (t) requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => t.scrollIntoView({ block: 'start', behavior: 'auto' })))); }
+      // Ingen rulling: albumtoppen (navn, steg, bånd, release) skal synes; «Dagens fokus» er skjult her så boardet står rett under
+      if (from.scroll) from.scroll = false;
     } else if (from && from.ref !== project.ref) window.__plFrom = null;
   }
   window.plBackToCollection = function(){
@@ -349,8 +348,8 @@
   // 4 ── Tabs nav ───────────────────────────────────────────────────────────────
   function renderTabsNav(active) {
     const tabs = [
-      { id:'oversikt',  label:'Oversikt',  icn:'<span class="ic ic-grid" aria-hidden="true"></span>' },
-      { id:'board',     label:'Board',     icn:'<span class="ic ic-list" aria-hidden="true"></span>' },
+      { id:'oversikt',  label:'Oversikt',  icn:'<span class="ic ic-list" aria-hidden="true"></span>' },
+      { id:'board',     label:'Board',     icn:'<span class="ic ic-board" aria-hidden="true"></span>' },
     ];
     return `
       <div class="pl3-tabs">
@@ -432,13 +431,13 @@
           <span class="pl3-slider-lbl">Fremdrift</span>
           <span class="pl3-stepper" role="group" aria-label="Fremdrift for ${esc(b.name || 'låten')}">
             <button type="button" class="pl3-step" onclick="plStepBeat('${esc(b.id)}',-5)" ${pct <= 0 ? 'disabled' : ''} aria-label="5 % mindre">−</button>
-            <output class="pl3-slider-val" aria-live="polite">${fmt(pct)}</output>
+            <button type="button" class="pl3-slider-val pl3-pct-edit" onclick="plEditPct('${esc(b.id)}',this)" aria-label="Fremdrift ${pct} %. Klikk for å skrive inn" title="Klikk for å skrive inn">${fmt(pct)}</button>
             <button type="button" class="pl3-step" onclick="plStepBeat('${esc(b.id)}',5)" ${pct >= 100 ? 'disabled' : ''} aria-label="5 % mer">+</button>
           </span>
         </div>
         <div class="pl3-card-actions">
-          <button class="pl3-cardbtn" onclick="plOpenLyric('${esc(b.id)}')"><span class="ic ic-pen" aria-hidden="true"></span> Lyric Lab</button>
-          ${pct < 100 ? `<button class="pl3-textbtn" onclick="plSaveBeat('${esc(b.id)}',100)">Marker som 100 % ferdig</button>` : ''}
+          ${pct < 100 ? `<button class="pl3-cardbtn pl3-mark-done" onclick="plSaveBeat('${esc(b.id)}',100)"><span class="ic ic-check" aria-hidden="true"></span> Marker som 100 % ferdig</button>` : ''}
+          <button class="pl3-cardbtn ghost pl3-open-lab" onclick="plOpenLyric('${esc(b.id)}')"><span class="ic ic-pen" aria-hidden="true"></span> Åpne i Lyric Lab</button>
         </div>
       </div>`;
   }
@@ -548,6 +547,23 @@
   };
 
   // Live slider — update colour/number without re-render
+  // Klikk på prosenten for å skrive inn en verdi (Enter lagrer, Esc avbryter)
+  window.plEditPct = function (beatId, btn) {
+    const b = (st().beats || []).find(x => x.id === beatId); if (!b || !btn) return;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = '0'; inp.max = '100'; inp.step = '1'; inp.value = String(clamp(b.done || 0));
+    inp.className = 'pl3-pct-input'; inp.setAttribute('aria-label', 'Fremdrift i prosent for ' + (b.name || 'låten'));
+    let done = false;
+    const finish = save => { if (done) return; done = true;
+      const v = clamp(Math.round(Number(inp.value)));
+      if (save && Number.isFinite(v) && v !== clamp(b.done || 0)) { window.plSaveBeat(beatId, v); setTimeout(() => { const row = document.getElementById('plrow-' + beatId); if (row) row.open = true; }, 40); }
+      else inp.replaceWith(btn);
+    };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); } });
+    inp.addEventListener('blur', () => finish(true));
+    btn.replaceWith(inp); inp.focus(); inp.select();
+  };
+
   // Fremdrift med −/+ (5 prosentpoeng) i stedet for en bred glidebryter som er lett å dra borti
   window.plStepBeat = function (beatId, delta) {
     const b = (st().beats || []).find(x => x.id === beatId); if (!b) return;

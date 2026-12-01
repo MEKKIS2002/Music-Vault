@@ -2159,4 +2159,21 @@
   I.add({ 'Vanlige deler du ikke har': 'Common parts you don’t have', 'Struktur': 'Structure', 'Låtene i snitt': 'Songs on average', 'Slett album for godt': 'Delete album for good',
     '5 % mindre': '5% less', '5 % mer': '5% more' });
   I.pat([['{0} % ferdig', '{0}% done'], ['Låtene i snitt {0} % ferdig', 'Songs on average {0}% done'], ['Fremdrift for {0}', 'Progress for {0}']]);
+  // Kritikk 17 + changelog v2.20
+  I.add({ 'Åpne i Lyric Lab': 'Open in Lyric Lab', 'Marker som 100 % ferdig': 'Mark as 100% done', 'Klikk for å skrive inn': 'Click to type a value',
+    'Seksjonen er merket ferdig': 'Section is marked done', 'Merk seksjonen som ferdig': 'Mark the section as done',
+    'Klar for release, hjelp og en roligere app': 'Ready for release, help and a calmer app',
+    'Hver låt har sin egen sølv-CD — nye låter ruller inn i Beats med «Skriv tekst» i to døgn': 'Every song has its own silver CD — new songs roll into Beats with “Write lyrics” for two days',
+    'Pipeline: masterbåndet viser albumets fremdrift, og «Klar for release» lister låtene som ikke er 100 % ferdige': 'Pipeline: the master tape shows the album’s progress, and “Ready for release” lists the songs that aren’t 100% done',
+    'Pipeline har Oversikt og Board; fremdrift endres med −/+ eller ved å skrive inn tallet': 'Pipeline has Overview and Board; change progress with −/+ or by typing the number',
+    'Lyric Lab: dekket er avspilleren (spilleren nederst er en smal stripe), valnøtt i lyst tema': 'Lyric Lab: the deck is the player (the bottom player is a slim strip), walnut in light theme',
+    '«Kom i gang»: kort veiledning i fem steg, og «?» som forklarer steg, fremdrift og release': '“Get started”: a short five-step guide, and “?” explaining stage, progress and release',
+    'Angre på det meste; det som ikke kan angres får en tydelig bekreftelse, og feilmeldinger sier hva du kan gjøre': 'Undo for most things; what can’t be undone gets a clear confirmation, and error messages say what to do',
+    'Én stegvelger overalt, og steg og fremdrift vises i albumradene': 'One stage picker everywhere, and stage and progress shown in album rows',
+    '«Låter» overalt, tekst vises som seksjoner (2/5), og favoritt er et hjerte': '“Songs” everywhere, lyrics shown as sections (2/5), and favourite is a heart',
+    'Adressen husker album, Pipeline-visning og låten i Lyric Lab': 'The address remembers the album, Pipeline view and the song in Lyric Lab',
+    'Samme sidetopp på alle sider, større knapper i Lyric Lab, og «Slett album» bare fra arkivet': 'The same page header everywhere, bigger buttons in Lyric Lab, and “Delete album” only from the archive',
+    'Kun for autoriserte brukere · v2.20': 'Authorised users only · v2.20' });
+  I.pat([['Fremdrift {0} %. Klikk for å skrive inn', 'Progress {0}%. Click to type a value'], ['Fremdrift i prosent for {0}', 'Progress in percent for {0}'],
+    ['Seksjonen er merket ferdig: {0}', 'Section is marked done: {0}'], ['Merk seksjonen som ferdig: {0}', 'Mark the section as done: {0}']]);
 })(window.mvI18n);

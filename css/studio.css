@@ -2117,3 +2117,14 @@ html body #archiveTab .fa-title, html body .docs-page-title, html body .ll-page-
   html body .docs-page-title{ margin-top: 32px !important; }
   html body #archiveTab .fa-page{ padding-top: 32px !important; }
 }
+
+/* Felles sidetopp, del 2: Lyric Lab, Artistside og arkivet hadde mer spesifikke regler som vant
+   (Lyric Lab 49 px og 30 px ned, Artistside 30 px ned, arkivet 20 px lenger inn). */
+html body .ll-v2 .ll-page-title, html body #artistpageTab .as-title, html body #archiveTab .fa-title{
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem) !important; line-height: 1.08 !important;
+}
+@media (min-width: 769px){
+  html body .ll-v2 .ll-header{ margin-top: 32px !important; }
+  html body #artistpageTab .as-wrap{ padding-top: 32px !important; }
+  html body #archiveTab .fa-page{ padding-left: 0 !important; padding-right: 0 !important; }
+}

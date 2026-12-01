@@ -6,6 +6,24 @@
 
   const VERSIONS = [
     {
+      version: 'v2.20',
+      date: '1. desember 2026',
+      label: 'Klar for release, hjelp og en roligere app',
+      color: '#d68155',
+      changes: [
+        'Hver låt har sin egen sølv-CD — nye låter ruller inn i Beats med «Skriv tekst» i to døgn',
+        'Pipeline: masterbåndet viser albumets fremdrift, og «Klar for release» lister låtene som ikke er 100 % ferdige',
+        'Pipeline har Oversikt og Board; fremdrift endres med −/+ eller ved å skrive inn tallet',
+        'Lyric Lab: dekket er avspilleren (spilleren nederst er en smal stripe), valnøtt i lyst tema',
+        '«Kom i gang»: kort veiledning i fem steg, og «?» som forklarer steg, fremdrift og release',
+        'Angre på det meste; det som ikke kan angres får en tydelig bekreftelse, og feilmeldinger sier hva du kan gjøre',
+        'Én stegvelger overalt, og steg og fremdrift vises i albumradene',
+        '«Låter» overalt, tekst vises som seksjoner (2/5), og favoritt er et hjerte',
+        'Adressen husker album, Pipeline-visning og låten i Lyric Lab',
+        'Samme sidetopp på alle sider, større knapper i Lyric Lab, og «Slett album» bare fra arkivet',
+      ]
+    },
+    {
       version: 'v2.19',
       date: '25. november 2026',
       label: 'Lyric Lab som miksepult og en ryddigere app',
