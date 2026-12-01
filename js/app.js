@@ -210,7 +210,7 @@
                 <button class="ghost-btn" onclick="albumToggleABSide('${album.id}');mvCloseAlbumMenu()" id="abSideBtn" title="Vis låtene som A- og B-side, som på en vinylplate"><span class="ic ic-disc" aria-hidden="true"></span> A/B-side</button>
                 ${window.isOwnerOrEditor && window.isOwnerOrEditor(album) ? `<button class="ghost-btn" onclick="window.albumPitchMode('${album.id}')" title="Én side som presenterer albumet for label eller samarbeidspartnere"><span class="ic ic-file" aria-hidden="true"></span> Pitch-side</button>` : ''}
                 ${!album._shared ? `<button class="ghost-btn" onclick="archiveCurrentCollection('album')"><span class="ic ic-archive" aria-hidden="true"></span> Arkiver album</button>` : ''}
-                ${window.isOwnerOrEditor && window.isOwnerOrEditor(album) ? `<hr class="album-menu-sep" aria-hidden="true"><button class="ghost-btn danger" onclick="document.getElementById('deleteAlbumBtn')?.click()"><span class="ic ic-trash" aria-hidden="true"></span> Slett album</button>` : ''}
+                ${window.isOwnerOrEditor && window.isOwnerOrEditor(album) && album.archived ? `<hr class="album-menu-sep" aria-hidden="true"><button class="ghost-btn danger" onclick="document.getElementById('deleteAlbumBtn')?.click()"><span class="ic ic-trash" aria-hidden="true"></span> Slett album for godt</button>` : ''}
               </div>
             </details>
             <button class="small-btn danger hidden" id="stopAlbumBtn" onclick="stopCollectionPlayback()"><span class="ic ic-stop" aria-hidden="true"></span> Stopp</button>
@@ -222,7 +222,8 @@
           <label class="meta-row album-status-row" for="albumStatusSel"><span>Steg</span>${window.mvHelpBtn ? mvHelpBtn('albumstage', 'Hva er albumets steg?') : ''}</label>
           ${window.mvStages && mvStages.pill ? mvStages.pill({ value: cur, album: true, id: 'albumStatusSel', label: 'Albumets steg', onchange: `albumStatusChange('${album.id}',this.value)` })
             : `<select class="ux-input" id="albumStatusSel" aria-label="Albumets steg" onchange="albumStatusChange('${album.id}',this.value)">${list.map(s=>`<option ${s===cur?'selected':''}>${esc(s)}</option>`).join('')}</select>`}
-          <div class="progress-bar" title="${avg}% ferdig i snitt"><div style="width:${avg}%"></div></div>`; })()}
+          <div class="album-avg-lbl"><span>Låtene i snitt</span><b>${avg} % ferdig</b></div>
+          <div class="progress-bar" role="progressbar" aria-valuenow="${avg}" aria-valuemin="0" aria-valuemax="100" aria-label="Låtene i snitt ${avg} % ferdig"><div style="width:${avg}%"></div></div>`; })()}
         </aside>
       </div>`;
   }

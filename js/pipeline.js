@@ -227,6 +227,7 @@
       </div>`;
 
     wireBoardDrag(board, project);
+    window.mvRouter && mvRouter.setSub && mvRouter.setSub('pipeline', encodeURIComponent(project.ref) + (subtab === 'board' ? '/board' : ''));
 
     // Kom du fra «Board ›» i et album/mixtape? Vis veien tilbake, og start ved boardet (Pipeline er ellers en rapport)
     const from = window.__plFrom;
@@ -235,7 +236,9 @@
       if (wrap && !wrap.querySelector('.pl3-back')){
         wrap.insertAdjacentHTML('afterbegin', `<button type="button" class="pl3-back" onclick="plBackToCollection()">← Tilbake til ${from.type === 'mixtape' ? 'mixtapen' : 'albumet'}</button>`);
       }
-      if (from.scroll){ from.scroll = false; setTimeout(() => board.querySelector('.pl3-tabs, .pl3-tabwrap')?.scrollIntoView({ block: 'start', behavior: 'smooth' }), 60); }
+      // Fanebyttet ruller til toppen to bilderuter senere (db.js) — rull til boardet etter det, uten animasjon
+      if (from.scroll){ from.scroll = false; const t = board.querySelector('.pl3-tabwrap, .pl3-tabs');
+        if (t) requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => t.scrollIntoView({ block: 'start', behavior: 'auto' })))); }
     } else if (from && from.ref !== project.ref) window.__plFrom = null;
   }
   window.plBackToCollection = function(){
@@ -396,6 +399,7 @@
   }
 
   function renderSongCard(b) {
+    const fmt = window.mvStages ? mvStages.fmt : (n => n + ' %');
     const pct = clamp(b.done||0);
     const col = pctColor(pct);
     const fi  = flowIndex(b);
@@ -426,10 +430,11 @@
 
         <div class="pl3-card-slider">
           <span class="pl3-slider-lbl">Fremdrift</span>
-          <input type="range" min="0" max="100" value="${pct}" style="accent-color:${col}" aria-label="Fremdrift for ${esc(b.name || 'låten')}"
-            oninput="plLiveBeat('${esc(b.id)}',this.value,this)"
-            onchange="plSaveBeat('${esc(b.id)}',this.value)">
-          <output class="pl3-slider-val">${pct}%</output>
+          <span class="pl3-stepper" role="group" aria-label="Fremdrift for ${esc(b.name || 'låten')}">
+            <button type="button" class="pl3-step" onclick="plStepBeat('${esc(b.id)}',-5)" ${pct <= 0 ? 'disabled' : ''} aria-label="5 % mindre">−</button>
+            <output class="pl3-slider-val" aria-live="polite">${fmt(pct)}</output>
+            <button type="button" class="pl3-step" onclick="plStepBeat('${esc(b.id)}',5)" ${pct >= 100 ? 'disabled' : ''} aria-label="5 % mer">+</button>
+          </span>
         </div>
         <div class="pl3-card-actions">
           <button class="pl3-cardbtn" onclick="plOpenLyric('${esc(b.id)}')"><span class="ic ic-pen" aria-hidden="true"></span> Lyric Lab</button>
@@ -543,6 +548,13 @@
   };
 
   // Live slider — update colour/number without re-render
+  // Fremdrift med −/+ (5 prosentpoeng) i stedet for en bred glidebryter som er lett å dra borti
+  window.plStepBeat = function (beatId, delta) {
+    const b = (st().beats || []).find(x => x.id === beatId); if (!b) return;
+    const next = clamp(Math.round((clamp(b.done || 0) + delta) / 5) * 5);
+    window.plSaveBeat(beatId, next);
+    setTimeout(() => { const row = document.getElementById('plrow-' + beatId); if (row) row.open = true; row?.querySelector(`.pl3-step[onclick*="${delta > 0 ? ',5' : ',-5'}"]`)?.focus(); }, 40);
+  };
   window.plLiveBeat = function (beatId, val, slider) {
     const pct = clamp(Number(val));
     const col = pctColor(pct);

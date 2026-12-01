@@ -25,6 +25,7 @@
   const TITLE = 'Music Vault';
 
   let current = null;        // fanen adressen viser nå
+  const pendingSub = {};     // det som er åpent inne i en side som ikke er registrert ennå
   let applying = false;      // vi bytter fane fordi adressen endret seg
 
   const btnFor = tab => document.querySelector('.tab-btn[data-tab="' + tab + '"]');
@@ -53,7 +54,9 @@
     const tab = activeTab(); if (!tab || tab === current) return;
     const prev = current; current = tab; setTitle(tab);
     if (applying) return;
-    const url = urlFor(tab);
+    // Har siden allerede sagt hva som er åpent inne i den (setSub før fanen ble registrert), tas det med
+    const sub = pendingSub[tab]; delete pendingSub[tab];
+    const url = urlFor(tab) + (sub ? '/' + sub : '');
     if (prev === null) history.replaceState({ mvTab: tab }, '', url);   // første side: ingen ekstra steg
     else history.pushState({ mvTab: tab }, '', url);
   }
@@ -77,34 +80,48 @@
     const raw = (location.hash || '').replace(/^#\/?/, '');
     const tab = tabFromHash() || 'hjem';
     if (raw && !tabFromHash() && typeof window.showToast === 'function') window.showToast('Fant ikke siden — viser Hjem');
-    goTo(tab);
+    const parts = subFromHash();
+    goTo(tab); restoreSub(tab, parts);   // også det som var åpent inne i siden (album, låt, Pipeline-visning)
   }
 
-  // Albumet som er åpent står i adressen (#album/<id>), så oppdatering og lenker lander riktig.
-  // replaceState: ingen ekstra steg i historikken; «Tilbake» i appen gir #album igjen.
-  const albumFromHash = () => { const m = decodeURIComponent((location.hash || '').replace(/^#\/?/, '')).match(/^(?:album|albums)\/([^/?]+)/i); return m ? m[1] : null; };
-  function openAlbumFromHash(id){
-    if (!id) return;
-    setTimeout(()=>{ try{ if (typeof window.openAlbum === 'function') window.openAlbum(id); }catch(e){} }, 120);
+  // Det som er åpent inne i en side står i adressen, så oppdatering, tilbake og lenker lander riktig:
+  //   #album/<id>   #pipeline/<prosjekt>[/board]   #lyric-lab/<låt>
+  // replaceState: ingen ekstra steg i historikken.
+  const subFromHash = () => { const parts = (location.hash || '').replace(/^#\/?/, '').split('?')[0].split('/'); return parts.length > 1 ? parts.slice(1).map(decodeURIComponent) : []; };
+  function restoreSub(tab, parts){
+    if (!parts || !parts.length) return;
+    setTimeout(()=>{ try{
+      if (tab === 'albums' && typeof window.openAlbum === 'function') window.openAlbum(parts[0]);
+      else if (tab === 'lyriclab' && typeof window.openInLyricLab === 'function') window.openInLyricLab(parts[0]);
+      else if (tab === 'pipeline'){
+        localStorage.setItem('mv_pl_project', parts[0]);
+        if (parts[1] === 'board') localStorage.setItem('mv_pl_subtab', 'board');
+        if (typeof window.renderPipelineV2 === 'function') window.renderPipelineV2();
+      }
+    }catch(e){} }, 120);
   }
-  function setAlbum(id){
-    if (!unlocked() || activeTab() !== 'albums') return;
-    const url = location.pathname + location.search + '#' + slugFor('albums') + (id ? '/' + encodeURIComponent(id) : '');
+  function setSub(tab, sub){
+    if (!unlocked() || activeTab() !== tab) return;
+    // Fanen er ikke registrert ennå (siden tegnes før routeren ser fanebyttet): husk det til da,
+    // ellers ville vi skrevet over forrige sides oppføring i historikken
+    if (current !== tab){ pendingSub[tab] = sub || ''; return; }
+    const url = location.pathname + location.search + '#' + slugFor(tab) + (sub ? '/' + sub : '');
     if (location.href.endsWith(url)) return;
-    history.replaceState({ mvTab: 'albums', album: id || null }, '', url);
+    history.replaceState({ mvTab: tab, sub: sub || null }, '', url);
   }
+  const setAlbum = id => setSub('albums', id ? encodeURIComponent(id) : '');
 
   // Første visning etter innlogging: følg adressen hvis den peker på en side
   let started = false;
   function start(){
     if (started || !unlocked()) return;
     started = true;
-    const want = tabFromHash(), albumId = albumFromHash();
+    const want = tabFromHash(), parts = subFromHash();
     if (want && want !== activeTab()){
       // Vent litt så pakke/rolle har bestemt hvilke faner som vises
-      setTimeout(()=>{ current = null; goTo(want); current = activeTab(); history.replaceState({ mvTab: current }, '', urlFor(current)); setTitle(current); openAlbumFromHash(albumId); }, 350);
+      setTimeout(()=>{ current = null; goTo(want); current = activeTab(); history.replaceState({ mvTab: current }, '', urlFor(current)); setTitle(current); restoreSub(want, parts); }, 350);
     } else {
-      onTabChanged(); openAlbumFromHash(albumId);
+      onTabChanged(); restoreSub(want || activeTab(), parts);
     }
   }
 
@@ -121,5 +138,5 @@
     start();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.mvRouter = { goTo, slug: t => SLUG[t], setAlbum };
+  window.mvRouter = { goTo, slug: t => SLUG[t], setAlbum, setSub };
 })();

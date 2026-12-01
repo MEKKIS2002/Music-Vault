@@ -384,6 +384,8 @@
 
     const beatId = window.currentLyricLabBeatId;
     const beat   = beatId ? getBeat(beatId) : null;
+    // Låten står i adressen (#lyric-lab/<id>), så oppdatering og lenker åpner samme låt
+    setTimeout(() => { window.mvRouter && mvRouter.setSub && mvRouter.setSub('lyriclab', beat ? encodeURIComponent(beat.id) : ''); }, 0);
 
     if (!beat) {
       renderEmptyState(container);
@@ -531,14 +533,14 @@
     </div>
     <div class="ll-rail-panel" id="llRailWrite" role="tabpanel" aria-labelledby="llRailTabWrite">
     <div class="ll-card ll-side-card">
-      <div class="ll-side-hd"><h3 class="ll-side-title">Notater</h3><button class="ll-side-icon" onclick="document.getElementById('llNotes').focus()" title="Skriv notat" aria-label="Skriv notat"><span class="ic ic-pen" aria-hidden="true"></span></button></div>
+      <div class="ll-side-hd"><h3 class="ll-side-title">Notater</h3></div>
       <textarea id="llNotes" class="ll-notes" placeholder="Idéer, tema, referanser, hva låten handler om…" oninput="llSaveNotes(this.value)">${esc(beat.lyricNotes||'')}</textarea>
     </div>
 
     <div class="ll-card ll-stat-card" id="llMissingCard">${missingCardHTML(beat)}</div>
 
     <div class="ll-card ll-stat-card" id="llRhymeCard">
-      <div class="ll-stat-title">Rimbank</div>
+      <h3 class="ll-side-title">Rimbank</h3>
       <div class="ll-rhyme-search">
         <input id="llRhymeInput" type="text" placeholder="Skriv et ord..." onkeydown="if(event.key==='Enter')llFindRhymes()">
         <button onclick="llFindRhymes()">Finn</button>
@@ -549,7 +551,7 @@
     </div>
 
     <div class="ll-card ll-stat-card">
-      <div class="ll-stat-title">Tags</div>
+      <h3 class="ll-side-title">Tags</h3>
       <div class="ll-tags" id="llTagList"></div>
       <input id="llTagInput" class="ll-tag-input" placeholder="+ legg til tag (Enter)" onkeydown="if(event.key==='Enter'){llAddTag(this.value);this.value='';}">
     </div>
@@ -1133,7 +1135,7 @@
     const missing = missingSections(beat);
     const anyEmpty = (getSections(beat) || []).some(s => !(s.text || '').trim());
     if (!missing.length && !anyEmpty) {
-      return `<div class="ll-stat-title">Struktur</div>
+      return `<h3 class="ll-side-title">Struktur</h3>
         <div class="ll-struct-ok">✓ Alle hoveddeler er med</div>`;
     }
     // Skill «finnes ikke» fra «finnes, men er tom»: llAddMissing hopper allerede
@@ -1155,8 +1157,8 @@
         </button>`; };
     const empties = secs.filter(s => !(s.text || '').trim()).map(emptyRow), absent = [];
     missing.forEach(t => { if (!secs.some(s => s.type === t)) absent.push(row(t, null)); });
-    return (empties.length ? `<div class="ll-stat-title">Mangler tekst</div><div class="ll-missing-list">${empties.join('')}</div>` : '')
-      + (absent.length ? `<div class="ll-stat-title"${empties.length ? ' style="margin-top:12px"' : ''}>Kan legges til</div><div class="ll-missing-list">${absent.join('')}</div>` : '')
+    return (empties.length ? `<h3 class="ll-side-title">Mangler tekst</h3><div class="ll-missing-list">${empties.join('')}</div>` : '')
+      + (absent.length ? (empties.length ? `<div class="ll-stat-title" style="margin-top:12px">Vanlige deler du ikke har</div>` : `<h3 class="ll-side-title">Vanlige deler du ikke har</h3>`) + `<div class="ll-missing-list">${absent.join('')}</div>` : '')
       || `<div class="ll-stat-title">Struktur</div><div class="ll-struct-ok">✓ Alle hoveddeler er med</div>`;
   }
   function refreshMissing(beat) {
