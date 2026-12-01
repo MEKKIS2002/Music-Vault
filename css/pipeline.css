@@ -438,3 +438,17 @@
 #pipelineTab .pl3-pct-edit:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 #pipelineTab .pl3-pct-input{ width: 72px; text-align: center; font: inherit; font-weight: 700; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface-1, var(--panel)); color: var(--text); }
 
+/* «Neste steg» som knapp når den kan gjøres i appen */
+#pipelineTab .pl3-next-btn{ all: unset; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; font-weight: 800; color: var(--accent-ink); padding: 2px 0; }
+#pipelineTab .pl3-next-btn:hover{ text-decoration: underline; text-underline-offset: 3px; }
+#pipelineTab .pl3-next-btn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
+
+
+/* Åpen rad i Oversikt: to kolonner (steg, merker og neste steg | fremdrift og knapper); navnet står allerede i raden over */
+#pipelineTab .pl3-songrow .pl3-card-name{ display: none; }
+@media (min-width: 769px){
+  #pipelineTab .pl3-songrow > .pl3-card{ display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 28px; row-gap: 10px; align-items: start; }
+  #pipelineTab .pl3-songrow > .pl3-card > :is(.pl3-card-top, .pl3-card-tags, .pl3-card-next){ grid-column: 1; }
+  #pipelineTab .pl3-songrow > .pl3-card > .pl3-card-slider{ grid-column: 2; grid-row: 1; justify-self: end; }
+  #pipelineTab .pl3-songrow > .pl3-card > .pl3-card-actions{ grid-column: 2; grid-row: 2 / span 2; flex-direction: column; align-items: stretch; }
+}

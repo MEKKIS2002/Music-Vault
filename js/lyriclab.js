@@ -326,7 +326,7 @@
         <span class="ll-section-line-count">${lineCount} ${lineCount===1?'linje':'linjer'}</span>
         <button class="ll-section-menu-btn" onclick="event.stopPropagation();llToggleSectionMenu('${esc(sec.id)}')" title="Valg for seksjonen" aria-label="Valg for seksjonen ${esc(llSecTitle(sec.title))}">⋯</button>
         <button class="ll-section-done-btn${sec.done?' done':''}" onclick="event.stopPropagation();llToggleSectionDone('${esc(sec.id)}')" title="${sec.done?'Ferdig':'Merk som ferdig'}" aria-label="${sec.done?'Seksjonen er merket ferdig':'Merk seksjonen som ferdig'}: ${esc(llSecTitle(sec.title))}" aria-pressed="${sec.done?'true':'false'}">
-          ${sec.done?'✓':'○'}
+          ${sec.done?'✓ Ferdig':'Merk ferdig'}
         </button>
         <button class="ll-section-toggle" title="${sec.collapsed?'Vis seksjonen':'Skjul seksjonen'}" aria-label="${sec.collapsed?'Vis seksjonen':'Skjul seksjonen'}" aria-expanded="${!sec.collapsed}">${sec.collapsed?'▸':'▾'}</button>
       </div>
@@ -437,7 +437,7 @@
     <select class="ll-status-pill mv-stage-pill ll-stage-${stage.key}" aria-label="Låtens steg" onchange="llSetStatus(this.value)">
       ${(window.mvStages ? mvStages.list : []).map(s=>`<option value="${s.key}"${s.key===stage.key?' selected':''}>${s.label}</option>`).join('')}
     </select>
-    <span class="ll-stage-pct" title="Låtens fremdrift (settes av deg) — tekstens fremdrift står over seksjonene"><span class="ll-stage-pct-lbl">Fremdrift</span> <span id="llStagePct">${window.mvStages ? mvStages.fmt(mvStages.pct(beat)) : '0 %'}</span></span>${window.mvHelpBtn ? mvHelpBtn('lyriclab', 'Hva er steg og fremdrift?') : ''}
+    <span class="ll-stage-pct" title="Låtens fremdrift (settes av deg) — tekstens fremdrift står over seksjonene"><span class="ll-stage-pct-lbl">Fremdrift</span> <span class="ll-pct-stepper" role="group" aria-label="Fremdrift"><button type="button" class="ll-pct-step" onclick="llStepPct(-5)" aria-label="5 % mindre">−</button><button type="button" id="llStagePct" class="ll-pct-edit" onclick="llEditPct(this)" title="Klikk for å skrive inn" aria-label="Fremdrift. Klikk for å skrive inn">${window.mvStages ? mvStages.fmt(mvStages.pct(beat)) : '0 %'}</button><button type="button" class="ll-pct-step" onclick="llStepPct(5)" aria-label="5 % mer">+</button></span></span>${window.mvHelpBtn ? mvHelpBtn('lyriclab', 'Hva er steg og fremdrift?') : ''}
   </span>
         </div>
         <div class="ll-song-meta" id="llSongMeta">${metaBits.map(b=>`<span>${b}</span>`).join('<span class="ll-dot" aria-hidden="true">·</span>')}</div>
@@ -712,7 +712,7 @@
     sec.done = !sec.done;
     // Update button
     const btn = document.querySelector(`#llsec-${id} .ll-section-done-btn, #llins-sec-${id} .ll-section-done-btn`);
-    if(btn){ btn.classList.toggle('done', sec.done); btn.textContent = sec.done ? '✓' : '○'; btn.title = sec.done ? 'Ferdig' : 'Merk som ferdig';
+    if(btn){ btn.classList.toggle('done', sec.done); btn.textContent = sec.done ? '✓ Ferdig' : 'Merk ferdig'; btn.title = sec.done ? 'Ferdig' : 'Merk som ferdig';
       btn.setAttribute('aria-pressed', sec.done ? 'true' : 'false'); btn.setAttribute('aria-label', (sec.done ? 'Seksjonen er merket ferdig' : 'Merk seksjonen som ferdig') + ': ' + llSecTitle(sec.title)); }
     saveSections(beat);
     // Update right panel missing sections
@@ -951,13 +951,42 @@
     softDelete(beat.memos, idx, 'Memo ' + (idx + 1), renderMemoList);
   };
 
+  // Fremdrift kan endres her også (samme −/+ og «skriv inn» som i Pipeline), med Angre
+  function llSetPct(v, undo) {
+    const beat = getBeat(window.currentLyricLabBeatId); if (!beat || !window.mvStages) return;
+    const prev = mvStages.pct(beat), next = Math.max(0, Math.min(100, Math.round(Number(v) || 0)));
+    if (next === prev) return;
+    beat.done = next;
+    const s = mvStages.of(beat);
+    const pill = document.querySelector('#lyriclabTab .ll-status-pill');   // bare Lyric Lab (album og Pipeline bruker samme pille)
+    if (pill) { pill.className = 'll-status-pill mv-stage-pill ll-stage-' + s.key; pill.value = s.key; }
+    const pct = document.getElementById('llStagePct'); if (pct) pct.textContent = mvStages.fmt(next);
+    if (typeof saveState === 'function') saveState();
+    if (!undo && typeof showToast === 'function') showToast('✓ Fremdrift: ' + next + ' % (' + s.label + ')', 'Angre', () => llSetPct(prev, true));
+  }
+  window.llStepPct = function(delta) {
+    const beat = getBeat(window.currentLyricLabBeatId); if (!beat || !window.mvStages) return;
+    llSetPct(Math.round((mvStages.pct(beat) + delta) / 5) * 5);
+  };
+  window.llEditPct = function(btn) {
+    const beat = getBeat(window.currentLyricLabBeatId); if (!beat || !window.mvStages || !btn) return;
+    const inp = document.createElement('input');
+    inp.type = 'number'; inp.min = '0'; inp.max = '100'; inp.value = String(mvStages.pct(beat)); inp.className = 'll-pct-input';
+    inp.setAttribute('aria-label', 'Fremdrift i prosent');
+    let done = false;
+    const finish = save => { if (done) return; done = true; inp.replaceWith(btn); if (save) llSetPct(inp.value); btn.focus(); };
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); finish(true); } else if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); finish(false); } });
+    inp.addEventListener('blur', () => finish(true));
+    btn.replaceWith(inp); inp.focus(); inp.select();
+  };
+
   // Velg låtens steg (felles modell, js/stages.js): setter «Ferdig %» inn i stegets område
   window.llSetStatus = function(key) {
     const beat = getBeat(window.currentLyricLabBeatId);
     if (!beat || !window.mvStages) return;
     mvStages.set(beat, key);
     const s = mvStages.of(beat);
-    const pill = document.querySelector('.ll-status-pill');
+    const pill = document.querySelector('#lyriclabTab .ll-status-pill');   // bare Lyric Lab (album og Pipeline bruker samme pille)
     if (pill) { pill.className = 'll-status-pill mv-stage-pill ll-stage-' + s.key; pill.value = s.key; void pill.offsetWidth; pill.classList.add('is-changed'); }
     const pct = document.getElementById('llStagePct'); if (pct) pct.textContent = mvStages.fmt(mvStages.pct(beat));
     if (typeof saveState === 'function') saveState();

@@ -592,3 +592,17 @@ body.mv-solo .ab-uploader{ display: none !important; }
 .album-avg-lbl{ display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 6px; font-size: 13px; color: var(--muted); }
 .album-avg-lbl b{ color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* Albumets steg vs. låtenes steg: forklaring og fordeling */
+.album-stage-hint{ margin: 10px 0 6px; font-size: 13px; color: var(--muted); }
+.album-stage-dist{ display: flex; gap: 2px; height: 8px; border-radius: 4px; overflow: hidden; }
+.album-stage-dist i{ display: block; min-width: 4px; }
+.album-stage-legend{ display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 8px; font-size: 13px; color: var(--text); font-variant-numeric: tabular-nums; }
+.album-stage-legend span{ display: inline-flex; align-items: center; gap: 6px; }
+.album-stage-legend i{ width: 8px; height: 8px; border-radius: 50%; }
+
+/* Kortvisning i albumet: CD-en erstatter et gjentatt albumcover (bare i kortvisning; rader viser coveret) */
+.ab-cd-face{ display: none; }
+.album-beat-grid .ab-cover-wrap:has(.ab-cd-face){ display: grid; place-items: center; background: rgb(var(--ink-rgb) / .04); }
+.album-beat-grid .ab-cd-face{ display: block; width: 72%; }
+.album-beat-grid .ab-cd-face ~ .ab-cover, .album-beat-grid .ab-cd-face ~ .ab-cover-ph{ display: none !important; }
+

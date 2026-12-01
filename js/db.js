@@ -1174,10 +1174,13 @@ function renderAlbumBeats(beats,mode,customEl){
   if(!beats||!beats.length){el.innerHTML=`<div class="empty">Ingen låter i ${listMode==="mixtape"?"mixtapen":"albumet"} ennå.</div>`;return;}
   const canDrag=!isProducerUser()&&(listMode!=="mixtape"||mixtapeSortMode==="custom");
   const hint=canDrag?`<div class="reorder-hint" style="grid-column:1/-1"><span>↕</span><span>Dra sangene for å endre rekkefølge.</span></div>`:(listMode==="mixtape"&&mixtapeSortMode!=="custom"?`<div class="reorder-hint" style="grid-column:1/-1"><span>↕</span><span>Sortert visning. Velg «Egen rekkefølge» for å dra sangene.</span></div>`:"");
+  // Kortvisning: låter som bare har albumets cover viser sin egen CD (ellers ble det samme coveret gjentatt på hvert kort)
+  const _albCover=listMode==="album"&&typeof currentAlbumId!=="undefined"?(state.albums.find(a=>a.id===currentAlbumId)||{}).cover:null;
   el.innerHTML=hint+beats.map((b,idx)=>{
-    const coverHtml=b.cover
+    const _cd=(!b.cover||(_albCover&&b.cover===_albCover))&&window.mvCdStyle?`<span class="mv-cd ab-cd-face" aria-hidden="true" style="${mvCdStyle(b.id)}"></span>`:"";
+    const coverHtml=_cd+(b.cover
       ?`<img class="ab-cover" src="${esc(b.cover)}" alt="${esc(b.name)}" draggable="false">`
-      :`<div class="ab-cover-ph" draggable="false" style="user-select:none;-webkit-user-select:none"><span class="ic ic-music" aria-hidden="true"></span></div>`;
+      :`<div class="ab-cover-ph" draggable="false" style="user-select:none;-webkit-user-select:none"><span class="ic ic-music" aria-hidden="true"></span></div>`);
     if(isProducerUser()&&listMode==="mixtape"){
       return`<div${songBorderAttrs(b.id,listMode)} id="abi-${b.id}" data-beat-id="${b.id}">
         <div class="ab-top">

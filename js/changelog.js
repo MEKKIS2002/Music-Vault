@@ -769,6 +769,18 @@
     btn.textContent = open ? 'Skjul ▴' : 'Vis alle versjoner ▾';
   };
 
+  // «Hva er nytt» i tannhjulmenyen: åpner endringsloggen (den ligger i Integrasjoner) og ruller dit
+  window.mvShowChangelog = function () {
+    document.getElementById('mvGearMenu')?.classList.remove('open');
+    document.querySelector('.tab-btn[data-tab="integrations"]')?.click();
+    setTimeout(() => {
+      install();
+      const body = document.getElementById('clBody'), btn = document.getElementById('clToggleBtn');
+      if (body && body.style.display === 'none') { body.style.display = 'block'; if (btn) btn.textContent = 'Skjul ▴'; }
+      document.getElementById('changelogPanel')?.scrollIntoView({ block: 'start' });
+    }, 150);
+  };
+
   function install() {
     const panel = document.querySelector('#integrationsTab .content-panel');
     if (!panel || document.getElementById('changelogPanel')) return;
