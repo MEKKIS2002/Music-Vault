@@ -588,3 +588,7 @@ body.mv-solo .ab-uploader{ display: none !important; }
 .album-beat-listmode .ab-stage{ display: inline-flex; }
 @media (max-width: 768px){ .album-beat-listmode .ab-stage{ font-size: 12px; } }
 
+/* Albumets side: stolpen under steget har tekst */
+.album-avg-lbl{ display: flex; justify-content: space-between; gap: 8px; margin: 12px 0 6px; font-size: 13px; color: var(--muted); }
+.album-avg-lbl b{ color: var(--text); font-weight: 700; font-variant-numeric: tabular-nums; }
+

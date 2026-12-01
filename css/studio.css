@@ -1692,7 +1692,7 @@ html body .ll-view-btn{
 }
 html body .ll-view-btn:hover{ background: var(--raised); color: var(--text); }
 html body .ll-view-btn.is-on{ background: var(--accent-soft); color: var(--accent-text); border-color: var(--accent); }
-html body .ll-view-btn.ll-view-help{ width: 2.2rem; padding: 0; }
+html body .ll-view-btn.ll-view-help{ width: auto; padding: 0 .6rem; white-space: nowrap; }   /* «⌘ Taster»: plass til teksten (var bare «?») */
 /* Lyric Lab: stavelser i høyre marg av hver seksjon */
 html body #lyriclabTab .ll-section-body{ position: relative !important; }
 html body .ll-syl{ position: absolute; inset: 0 0 0 auto; width: 2.2rem; pointer-events: none; }
@@ -2100,3 +2100,20 @@ html body .mv-proj-menu-panel button.danger{ color: var(--danger) !important; fo
 html body .mv-gear-item.mv-gear-danger:hover,
 html body .bt-dropdown button.danger:hover,
 html body .mv-proj-menu-panel button.danger:hover{ background: rgb(var(--danger-rgb) / .1) !important; }
+
+html body .ll-v2 h3.ll-side-title{ margin-bottom: .6rem !important; }
+html body .ll-v2 .ll-side-hd h3.ll-side-title{ margin-bottom: 0 !important; }
+
+/* ── Felles sidetopp ─────────────────────────────────────────────────────────
+   Alle sidetitler har samme størrelse og står på samme sted (som Mixtapes/Album/Pipeline:
+   32 px under appens kant, ingen ekstra innrykk). Før sto de 30–62 px ned og 244–272 px inn. */
+html body .tab-view h1, html body .dash-greeting, html body .tab-view .section-title h2,
+html body #archiveTab .fa-title, html body .docs-page-title, html body .ll-page-title, html body .as-title{
+  font-size: clamp(1.9rem, 2.6vw, 2.7rem) !important; line-height: 1.08 !important;
+}
+@media (min-width: 769px){
+  html body .dash-inner{ padding-top: 32px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body .beats-tab-wrap{ padding-top: 32px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html body .docs-page-title{ margin-top: 32px !important; }
+  html body #archiveTab .fa-page{ padding-top: 32px !important; }
+}

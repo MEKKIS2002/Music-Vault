@@ -2155,4 +2155,8 @@
     'Marker som 100 % ferdig': 'Mark as 100% done', 'Taster': 'Keys', 'Låtens steg': 'Song stage', 'Låtens steg og fremdrift': 'Song stage and progress', 'Åpne mixtapen': 'Open the mixtape', ' · albumet er klart for release': ' · the album is ready for release' });
   I.pat([['{0} av {1} låter er 100 % ferdige', '{0} of {1} songs are 100% done'], ['{0} på 100 % · {1} i arbeid · {2} ikke startet', '{0} at 100% · {1} in progress · {2} not started'],
     ['✓ «{0}»: {1} % · {2} igjen før release', '✓ “{0}”: {1}% · {2} left before release'], ['✓ «{0}»: {1} % · albumet er klart for release', '✓ “{0}”: {1}% · the album is ready for release'], ['✓ «{0}»: {1} %', '✓ “{0}”: {1}%'], ['✓ «{0}»: {1}', '✓ “{0}”: {1}']]);
+  // Kritikk 16
+  I.add({ 'Vanlige deler du ikke har': 'Common parts you don’t have', 'Struktur': 'Structure', 'Låtene i snitt': 'Songs on average', 'Slett album for godt': 'Delete album for good',
+    '5 % mindre': '5% less', '5 % mer': '5% more' });
+  I.pat([['{0} % ferdig', '{0}% done'], ['Låtene i snitt {0} % ferdig', 'Songs on average {0}% done'], ['Fremdrift for {0}', 'Progress for {0}']]);
 })(window.mvI18n);

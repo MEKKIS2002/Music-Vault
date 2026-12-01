@@ -421,3 +421,12 @@
 #pipelineTab .pl3-textbtn:hover{ color: var(--text); text-decoration-color: currentColor; }
 #pipelineTab .pl3-textbtn:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
+/* Fremdrift: −/+ med tallet imellom */
+#pipelineTab .pl3-stepper{ display: inline-flex; align-items: center; gap: 4px; }
+#pipelineTab .pl3-step{ all: unset; box-sizing: border-box; cursor: pointer; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 8px;
+  border: 1px solid var(--line); font: 700 18px/1 var(--font-ui, system-ui), sans-serif; color: var(--text); }
+#pipelineTab .pl3-step:hover:not(:disabled){ background: rgb(var(--ink-rgb) / .08); }
+#pipelineTab .pl3-step:disabled{ opacity: .35; cursor: default; }
+#pipelineTab .pl3-step:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+#pipelineTab .pl3-stepper .pl3-slider-val{ min-width: 64px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
+
