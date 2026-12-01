@@ -1100,3 +1100,9 @@ html body #lyriclabTab .ll-v2 .ll-song-head{ grid-template-columns: clamp(8.5rem
 select.ll-status-pill.mv-stage-pill, #lyriclabTab select.ll-status-pill.mv-stage-pill{ text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
 select.ll-status-pill.mv-stage-pill option{ text-transform: none; }
 
+/* Seksjonshodet: små knapper beholder utseendet, men får en usynlig trykkflate (36 px, 44 px på mobil) */
+.ll-section-done-btn, .ll-section-menu-btn, .ll-section-toggle{ position: relative; }
+.ll-section-done-btn::after, .ll-section-menu-btn::after, .ll-section-toggle::after{ content: ""; position: absolute; inset: -8px; }
+@media (max-width: 768px){ .ll-section-done-btn::after, .ll-section-menu-btn::after, .ll-section-toggle::after{ inset: -12px; } }
+.ll-section-done-btn:focus-visible, .ll-section-menu-btn:focus-visible, .ll-section-toggle:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+

@@ -430,3 +430,11 @@
 #pipelineTab .pl3-step:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 #pipelineTab .pl3-stepper .pl3-slider-val{ min-width: 64px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; }
 
+/* Åpen rad: «Marker som 100 % ferdig» er hovedhandlingen; «Åpne i Lyric Lab» en vanlig knapp (ikke hele bredden) */
+#pipelineTab .pl3-card-actions{ justify-content: flex-start; flex-wrap: wrap; }
+#pipelineTab .pl3-card-actions .pl3-cardbtn{ flex: 0 0 auto !important; width: auto !important; padding: 8px 14px; }
+#pipelineTab .pl3-pct-edit{ all: unset; cursor: text; min-width: 64px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; border-radius: 6px; padding: 6px 4px; border-bottom: 1px dashed rgb(var(--ink-rgb) / .35); }
+#pipelineTab .pl3-pct-edit:hover{ background: rgb(var(--ink-rgb) / .06); }
+#pipelineTab .pl3-pct-edit:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+#pipelineTab .pl3-pct-input{ width: 72px; text-align: center; font: inherit; font-weight: 700; padding: 6px 4px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface-1, var(--panel)); color: var(--text); }
+
