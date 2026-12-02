@@ -1124,4 +1124,5 @@ html body .ll-section-menu button.danger:hover{ background: rgb(var(--danger-rgb
 .ll-auto-detect:disabled{ opacity: .6; cursor: progress; }
 .ll-auto-detect:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
 .ll-auto-hint{ margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 260px; }
+.ll-side-note{ margin: 0; font-size: 14px; line-height: 1.5; color: var(--muted); }
 

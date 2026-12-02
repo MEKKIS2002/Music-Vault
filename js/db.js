@@ -707,7 +707,7 @@ function renderDashboard(){
       const dur=recent.duration?Math.floor(recent.duration/60)+':'+String(Math.floor(recent.duration%60)).padStart(2,'0'):'';
       const meta=[recent.bpm?recent.bpm+' BPM':'',recent.key||'',dur].filter(Boolean).join(' · ');
       lastEl.dataset.cmBeat=recent.id;
-      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdStyle?`<span class="mv-cd last-beat-cd" aria-hidden="true" style="${mvCdStyle(recent.id)}"></span>`:''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();openInLyricLab('${recent.id}')"><span class="ic ic-pen" aria-hidden="true"></span> Åpne i Lyric Lab</button></div></div>`;
+      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdHtml?mvCdHtml(recent,'last-beat-cd'):''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();openInLyricLab('${recent.id}')"><span class="ic ic-pen" aria-hidden="true"></span> Åpne i Lyric Lab</button></div></div>`;
     } else {lastEl.innerHTML='<div class="dash-empty">Ingen låter enn\u00e5.</div>';}
   }
   const actEl=document.getElementById('dashActivity');
@@ -1176,8 +1176,9 @@ function renderAlbumBeats(beats,mode,customEl){
   const hint=canDrag?`<div class="reorder-hint" style="grid-column:1/-1"><span>↕</span><span>Dra sangene for å endre rekkefølge.</span></div>`:(listMode==="mixtape"&&mixtapeSortMode!=="custom"?`<div class="reorder-hint" style="grid-column:1/-1"><span>↕</span><span>Sortert visning. Velg «Egen rekkefølge» for å dra sangene.</span></div>`:"");
   // I albumet vises hver låt som sin egen CD (kort og rader) — coveret hører til vinylen. Før ble albumcoveret
   // (ofte en kopi per låt) gjentatt på hvert kort.
+  const _albArt=listMode==="album"&&typeof currentAlbumId!=="undefined"?((state.albums.find(a=>a.id===currentAlbumId)||{}).cover||""):"";
   el.innerHTML=hint+beats.map((b,idx)=>{
-    const _cd=listMode==="album"&&window.mvCdStyle?`<span class="mv-cd ab-cd-face" aria-hidden="true" style="${mvCdStyle(b.id)}"></span>`:"";
+    const _cd=listMode==="album"&&window.mvCdHtml?mvCdHtml(b,'ab-cd-face',b.cover||_albArt):"";
     const coverHtml=_cd+(b.cover
       ?`<img class="ab-cover" src="${esc(b.cover)}" alt="${esc(b.name)}" draggable="false">`
       :`<div class="ab-cover-ph" draggable="false" style="user-select:none;-webkit-user-select:none"><span class="ic ic-music" aria-hidden="true"></span></div>`);

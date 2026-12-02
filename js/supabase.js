@@ -809,10 +809,10 @@ setTimeout(updateAdminUi, 50);
     const parent = document.getElementById('supabaseAdminPanel') || document.querySelector('#integrationsTab .content-panel') || document.body;
     parent.insertAdjacentHTML('afterend', `
       <div id="supabaseDataSyncPanel" class="settings-card supabase-sync-card">
-        <h2><span class="ic ic-cloud" aria-hidden="true"></span> Supabase sync</h2>
+        <h2><span class="ic ic-cloud" aria-hidden="true"></span> Synk med skyen</h2>
         <div class="sync-actions">
-          <button class="primary-btn" id="pullSupabaseBtn">↓ Hent fra sky</button>
-          <button class="ghost-btn" id="pushSupabaseBtn">↑ Push lokale data</button>
+          <button class="primary-btn" id="pullSupabaseBtn">↓ Hent fra skyen</button>
+          <button class="ghost-btn" id="pushSupabaseBtn">↑ Send endringer til skyen</button>
         </div>
         <p id="supabaseSyncStatus" class="hint sync-status">Ikke synket ennå.</p>
       </div>

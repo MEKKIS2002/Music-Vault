@@ -84,7 +84,7 @@
   }
 
   function start() {
-    document.getElementById('mvGearMenu')?.classList.remove('open');
+    { const gm = document.getElementById('mvGearMenu'); if (gm) { gm.classList.remove('open'); gm.style.display = 'none'; } }
     if (root) { step = 0; render(); return; }
     lastFocus = document.activeElement;
     goHome();

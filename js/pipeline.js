@@ -465,7 +465,8 @@
     const pct = clamp(b.done||0);
     const step = nextStep(b);
     const fmt = window.mvStages ? mvStages.fmt : (n => n + ' %');
-    const thumb = b.cover ? `<img src="${esc(b.cover)}" alt="" draggable="false" loading="lazy">` : '<span class="ic ic-music" aria-hidden="true"></span>';
+    // Board-kort: låtens CD med bildet (samme «ansikt» som i albumet)
+    const thumb = window.mvCdHtml ? mvCdHtml(b, 'pl3-bcard-cd') : (b.cover ? `<img src="${esc(b.cover)}" alt="" draggable="false" loading="lazy">` : '<span class="ic ic-music" aria-hidden="true"></span>');
     return `
       <div class="pl3-bcard" draggable="true" data-beat-id="${esc(b.id)}">
         <div class="pl3-bcard-top">
@@ -475,6 +476,7 @@
         <button type="button" class="pl3-bcard-play" draggable="false" title="Spill" aria-label="Spill ${esc(b.name || '')}"
           onclick="event.stopPropagation();if(typeof playSingleBeat==='function')playSingleBeat('${esc(b.id)}')"><span class="ic ic-play" aria-hidden="true"></span></button>
         <div class="pl3-bcard-meter"><div class="pl3-bcard-bar"><i style="width:${pct}%"></i></div><span class="pl3-bcard-pct"><small>Fremdrift</small> ${fmt(pct)}</span></div>
+        ${window.mvStages && mvStages.pill ? `<div class="pl3-bcard-stage" onclick="event.stopPropagation()" ondragstart="event.preventDefault()">${mvStages.pill({ value: mvStages.of(b).key, label: 'Flytt «' + (b.name || 'låten') + '» til steg', onchange: `plSongStage('${esc(b.id)}',this.value)` })}</div>` : ''}
         ${step ? `<div class="pl3-bcard-next">→ ${esc(step.txt)}${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>` : '<div class="pl3-bcard-next done">✓ Ferdig</div>'}
       </div>`;
   }
@@ -499,9 +501,13 @@
         const beat = (st().beats || []).find(b => b.id === _dragBeatId);
         _dragBeatId = null;
         if (!beat) return;
+        const prev = beat.done;
         if (window.mvStages) mvStages.set(beat, col.dataset.stage);
         save();
         render();
+        // Samme «Angre» som stegvelgeren
+        if (window.mvStages && prev !== beat.done && typeof showToast === 'function')
+          showToast(`✓ «${beat.name || 'Låten'}»: ${mvStages.of(beat).label}`, 'Angre', () => { beat.done = prev; save(); render(); });
       });
     });
   }

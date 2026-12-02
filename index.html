@@ -80,8 +80,8 @@ AKTIVE BRUKERE:
   <!-- tokens.css MAA lastes foerst: alle andre stilark bruker variablene derfra. -->
   <link rel="stylesheet" href="css/tokens.css?v=f3b4e7d0eb">
   <link rel="stylesheet" href="css/icons.css?v=ac1e03a377">
-  <link rel="stylesheet" href="css/lyriclab.css?v=0df49da48c">
-  <link rel="stylesheet" href="css/pipeline.css?v=a7a5f459e8">
+  <link rel="stylesheet" href="css/lyriclab.css?v=75d9f5736b">
+  <link rel="stylesheet" href="css/pipeline.css?v=83f0df1d91">
   <link rel="stylesheet" href="css/main.css?v=45a17fb265">
   <link rel="stylesheet" href="css/ui.css?v=c6948254b0">
   <link rel="stylesheet" href="css/track-cards.css?v=4e5d21b447">
@@ -97,9 +97,9 @@ AKTIVE BRUKERE:
        mobile.css er fortsatt aller sist (FINDINGS §11). -->
   <link rel="stylesheet" href="css/home.css?v=55be7d7c83">
   <!-- system.css: felles knapper, ikonknapper, felt, lister og flater (etter home.css, før mobile.css) -->
-  <link rel="stylesheet" href="css/system.css?v=540903ce3d">
+  <link rel="stylesheet" href="css/system.css?v=c946565b69">
   <link rel="stylesheet" href="css/mobile.css?v=380495f373">
-  <link rel="stylesheet" href="css/studio.css?v=151594ad86">
+  <link rel="stylesheet" href="css/studio.css?v=54fb0c2308">
   <link rel="stylesheet" href="css/artist-page.css?v=100eeb6446">
   <link rel="stylesheet" href="css/explore.css?v=68285f3e5a">
   <link rel="stylesheet" href="css/light.css?v=b2215184fc">
@@ -543,7 +543,7 @@ html[lang="no"] #lockScreen .lk-lang button[lang="no"], html[lang="en"] #lockScr
 <section id="integrationsTab" class="tab-view hidden">
   <div class="layout">
     <aside class="sidebar glass">
-      <div class="section-title"><h2>Last opp sang</h2></div>
+      <div class="section-title"><h2>Last opp låter</h2></div>
       <label class="primary-btn mv-file-btn"><span class="ic ic-upload" aria-hidden="true"></span> Velg lydfiler<input id="beatFiles" type="file" accept="audio/*" multiple hidden /></label>
       <p class="hint" style="font-size:12px;color:var(--muted);margin-top:4px">Støttede formater: MP3, WAV, FLAC, M4A, OGG, AAC</p>
 
@@ -554,7 +554,7 @@ html[lang="no"] #lockScreen .lk-lang button[lang="no"], html[lang="en"] #lockScr
         <button class="primary-btn" id="addBeatUrlBtn">Legg til</button>
       </div>
 
-      <div class="section-title" style="margin-top:24px"><h2>Data</h2></div>
+      <div class="section-title" style="margin-top:24px"><h2>Sikkerhetskopi</h2></div>
       <div style="display:grid;gap:8px;margin-top:4px">
         <button class="ghost-btn" id="exportBtn"><span class="ic ic-download" aria-hidden="true"></span> Eksporter backup (JSON)</button>
         <label class="ghost-btn" style="text-align:center;cursor:pointer"><span class="ic ic-upload" aria-hidden="true"></span> Importer backup<input id="importInput" type="file" accept="application/json" hidden /></label>
@@ -581,10 +581,10 @@ html[lang="no"] #lockScreen .lk-lang button[lang="no"], html[lang="en"] #lockScr
       </div>
 
       <div class="settings-card" id="dataToolsCard">
-        <h2><span class="ic ic-sliders" aria-hidden="true"></span> Data-verktøy</h2>
+        <h2><span class="ic ic-sliders" aria-hidden="true"></span> Avansert</h2>
         <p class="hint">Ta backup først.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
-          <button class="ghost-btn admin-only-btn" id="pushAllBtn" onclick="window.pushToSupabase?.()"><span class="ic ic-cloud" aria-hidden="true"></span> Push alt til Supabase</button>
+          <button class="ghost-btn admin-only-btn" id="pushAllBtn" onclick="window.pushToSupabase?.()"><span class="ic ic-cloud" aria-hidden="true"></span> Send alt til skyen</button>
         </div>
       </div>
 
@@ -1016,7 +1016,7 @@ window.addEventListener('load', () => {
 
   <!-- Supabase CDN -->
   <script src="js/i18n.js?v=63ab828394"></script>
-  <script src="js/i18n-en.js?v=e213db8a6a"></script>
+  <script src="js/i18n-en.js?v=b128d04d67"></script>
   <script src="js/config.js?v=a6abb28894"></script>
   <script src="js/impersonate.js?v=59e3623bd6"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
@@ -1026,19 +1026,19 @@ window.addEventListener('load', () => {
   <!-- App scripts (load order matters) -->
   <script src="js/audio-compress.js?v=a9ffd06ece"></script>
   <script src="js/lock.js?v=b198fdc619"></script>
-  <script src="js/stages.js?v=442c456f02"></script>
-  <script src="js/pipeline.js?v=29117f8b4d"></script>
-  <script src="js/lyriclab.js?v=91572d0ceb"></script>
-  <script src="js/app.js?v=307964a76c"></script>
+  <script src="js/stages.js?v=ecb9c964ff"></script>
+  <script src="js/pipeline.js?v=a94c192691"></script>
+  <script src="js/lyriclab.js?v=f77e51f318"></script>
+  <script src="js/app.js?v=6434019dbe"></script>
   <script src="js/track-cards.js?v=dc488d6c25"></script>
-  <script src="js/r2-storage.js?v=6192a354c8"></script>
+  <script src="js/r2-storage.js?v=26c54be7ac"></script>
   <script src="js/archive.js?v=2441fe2f08"></script>
   <script src="js/mixtape.js?v=5863630308"></script>
-  <script src="js/changelog.js?v=be8b61aed9"></script>
-  <script src="js/beats-tab.js?v=11a9223f44"></script>
-  <script src="js/supabase.js?v=88ce4e8d8b"></script>
+  <script src="js/changelog.js?v=3e8a811a49"></script>
+  <script src="js/beats-tab.js?v=6cf24b7627"></script>
+  <script src="js/supabase.js?v=4227ba375b"></script>
   <script src="js/bpm.js?v=4bfbb47164"></script>
-  <script src="js/db.js?v=b1ef5d5915"></script>
+  <script src="js/db.js?v=9d4a050537"></script>
   <script src="js/home-comments.js?v=1832b8cc40"></script>
   <script src="js/cover-offload.js?v=297ea66969"></script>
   <script src="js/cover-viewer.js?v=b11dcaf7b9"></script>
@@ -1047,7 +1047,7 @@ window.addEventListener('load', () => {
   <script src="js/mini-player.js?v=4027371703"></script>
   <script src="js/queue.js?v=cc55ff1bdc"></script>
   <script src="js/context-menu.js?v=bef2d20c5e"></script>
-  <script src="js/writing-tools.js?v=0ccde53a4c"></script>
+  <script src="js/writing-tools.js?v=b8083f7d1d"></script>
   <script src="js/router.js?v=6d410b834f"></script>
   <script src="js/player-extras.js?v=9a8247056a"></script>
   <script src="js/search.js?v=80e399c4f2"></script>
@@ -1073,7 +1073,7 @@ window.addEventListener('load', () => {
   <script src="js/artist-render.js?v=e81dc4857b"></script>
   <!-- Masterbånd (Pipeline) og prøvepressing (artistside) — kan fjernes sammen med fila -->
   <script src="js/tape-pressing.js?v=2e661c964c"></script>
-  <script src="js/tour.js?v=584ef6b54f"></script>
+  <script src="js/tour.js?v=fec2f94d42"></script>
   <script src="js/artist-studio.js?v=64e9759839"></script>
   <script src="js/explore.js?v=db84de95c9"></script>
   <script src="js/docs.js?v=32506992ac"></script>
