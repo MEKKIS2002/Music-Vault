@@ -22,7 +22,7 @@
     { title: 'Følg med mot release', body: 'I Pipeline ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.',
       mobileBody: 'Under Meny finner du Pipeline. Der ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.',
       target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="pipeline"]']) },
-    { title: 'Trenger du hjelp?', body: 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du under Innstillinger → Kom i gang.',
+    { title: 'Trenger du hjelp?', body: 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du igjen i innstillingsmenyen her, under Kom i gang.',
       target: () => first(['#mvGearBtn']) },
   ];
 

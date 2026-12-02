@@ -500,7 +500,7 @@
           <button class="ll-color-dot ll-color-named" onmousedown="event.preventDefault()" onclick="llApplyColorActive('#ffaaa3')" aria-label="Farge: Rød"><i style="background:#ffaaa3"></i>Rød</button>
           <button class="ll-color-dot ll-color-named" onmousedown="event.preventDefault()" onclick="llApplyColorActive('#f0a579')" aria-label="Farge: Lys kobber"><i style="background:#f0a579"></i>Lys kobber</button>
           <button class="ll-color-dot ll-color-named ll-color-clear" onmousedown="event.preventDefault()" onclick="llApplyColorActive(null)" aria-label="Fjern farge"><i aria-hidden="true">✕</i>Ingen</button>
-          <button type="button" class="ll-color-clearflow" onmousedown="event.preventDefault()" onclick="llClearFlow(true)" title="Fjerner fargene fra flow-analysen — kan angres">Fjern flow-farger</button>
+          <button type="button" class="ll-color-clearflow" onmousedown="event.preventDefault()" onclick="llClearFlow(true)" title="Fjerner fargene fra flow-analysen — kan angres">Fjern alle farger</button>
           <span id="llColorHint" class="ll-color-hint">Marker tekst, velg så farge. Bruk dem som du vil — f.eks. rim, ad-libs eller det som skal kuttes.</span>
         </div>
       </details>
@@ -758,8 +758,23 @@
   if (!window._llWritingBound) {
     window._llWritingBound = true;
     const inSections = el => !!(el && el.closest && el.closest('#llSections, .ll-inline-sections'));
-    document.addEventListener('focusin', e => { if (inSections(e.target)) document.body.classList.add('ll-writing'); });
-    document.addEventListener('focusout', () => setTimeout(() => { if (!inSections(document.activeElement)) document.body.classList.remove('ll-writing'); }, 0));
+    // Krymp bare når DU begynner å skrive (klikk eller tast i en seksjon) — ikke når appen setter markøren
+    // ved åpning. Elementet du sikter på holdes på samme sted på skjermen.
+    const compact = el => {
+      if (document.body.classList.contains('ll-writing')) return;
+      const before = el.getBoundingClientRect().top;
+      document.body.classList.add('ll-writing');
+      const shift = el.getBoundingClientRect().top - before;
+      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
+    };
+    document.addEventListener('pointerdown', e => { if (inSections(e.target)) compact(e.target); }, true);
+    document.addEventListener('keydown', e => { if (inSections(e.target) && !['Escape', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) compact(e.target); }, true);
+    document.addEventListener('focusout', () => setTimeout(() => {
+      if (inSections(document.activeElement) || !document.body.classList.contains('ll-writing')) return;
+      const a = document.querySelector('#llSections'), before = a ? a.getBoundingClientRect().top : 0;
+      document.body.classList.remove('ll-writing');
+      if (a) { const shift = a.getBoundingClientRect().top - before; if (Math.abs(shift) > 1) window.scrollBy(0, shift); }
+    }, 0));
   }
   // Only add the close-listener once
   if (!window._llMenuListenerAttached) {

@@ -399,7 +399,7 @@ document.documentElement.classList.add('mv-mixed-ui');
     const b = getState()?.beats?.find(x=>x.id===id);
     if(b){ b.done=done; if(typeof saveState==='function') saveState(); }
     document.querySelectorAll(`#abirange-${cssId(id)}`).forEach(rng => { rng.value = done; rng.style.setProperty('--pct', done+'%'); });
-    document.querySelectorAll(`#abidone-${cssId(id)}`).forEach(lbl => lbl.textContent = done+'%');
+    document.querySelectorAll(`#abidone-${cssId(id)}`).forEach(lbl => lbl.textContent = window.mvStages ? mvStages.fmt(done) : done+'%');
   };
 
   // Cover upload
