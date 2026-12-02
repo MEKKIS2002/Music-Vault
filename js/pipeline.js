@@ -292,7 +292,7 @@
             ${project.type === 'album' && window.mvStages && mvStages.pill
               ? mvStages.pill({ value: status, album: true, label: 'Albumets steg', onchange: `plAlbumStage('${esc(project.obj.id)}',this.value)` })
               : `<button type="button" class="pl3-stagechip" onclick="plOpenProject('${esc(project.ref)}')" title="Åpne mixtapen">${esc(status)} <span aria-hidden="true">›</span></button>`}
-            <span class="pl3-streak"><span class="ic ic-flame" aria-hidden="true"></span> ${streak} dag${streak!==1?'er':''} på rad</span>
+            <span class="pl3-streak" title="Dager på rad du har åpnet prosjektet"><span class="ic ic-flame" aria-hidden="true"></span> Åpnet ${streak} dag${streak!==1?'er':''} på rad</span>
           </div>
 
           <div class="pl3-hero-metrics">

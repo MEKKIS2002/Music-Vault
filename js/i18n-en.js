@@ -2198,4 +2198,7 @@
     'Last inn': 'Load', 'Handlinger som ikke kan angres. Ta backup først.': 'Actions that can’t be undone. Back up first.', 'Kun nødvendig for private låter.': 'Only needed for private songs.',
     'Opptak': 'Takes', 'Endringslogg': 'Changelog', 'Åpne låten i Oversikt': 'Open the song in Overview' });
   I.pat([['{0} % snitt ferdig', '{0}% average done']]);
+  // Kritikk 22
+  I.add({ 'Dager på rad du har åpnet prosjektet': 'Days in a row you opened the project' });
+  I.pat([['Åpnet {0} dager på rad', 'Opened {0} days in a row'], ['Åpnet {0} dag på rad', 'Opened {0} day in a row']]);
 })(window.mvI18n);
