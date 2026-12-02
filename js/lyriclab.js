@@ -747,6 +747,9 @@
     const menu = document.getElementById(`llmenu-${id}`); if (!menu) return;
     menu.classList.remove('up');
     menu.classList.toggle('open');
+    { const secs = [...document.querySelectorAll('#llSections .ll-section')], me = menu.closest('.ll-section'), i = secs.indexOf(me);
+      const up = menu.querySelector('[onclick^="llMoveSectionUp"]'), dn = menu.querySelector('[onclick^="llMoveSectionDown"]');
+      if (up) up.hidden = i === 0; if (dn) dn.hidden = i === secs.length - 1; }
     // Åpne oppover hvis menyen ellers havner under spilleren nederst
     if (menu.classList.contains('open')) {
       const bp = document.getElementById('bottomPlayer');
@@ -758,23 +761,19 @@
   if (!window._llWritingBound) {
     window._llWritingBound = true;
     const inSections = el => !!(el && el.closest && el.closest('#llSections, .ll-inline-sections'));
-    // Krymp bare når DU begynner å skrive (klikk eller tast i en seksjon) — ikke når appen setter markøren
-    // ved åpning. Elementet du sikter på holdes på samme sted på skjermen.
-    const compact = el => {
-      if (document.body.classList.contains('ll-writing')) return;
-      const before = el.getBoundingClientRect().top;
-      document.body.classList.add('ll-writing');
-      const shift = el.getBoundingClientRect().top - before;
-      if (Math.abs(shift) > 1) window.scrollBy(0, shift);
-    };
-    document.addEventListener('pointerdown', e => { if (inSections(e.target)) compact(e.target); }, true);
-    document.addEventListener('keydown', e => { if (inSections(e.target) && !['Escape', 'Shift', 'Control', 'Alt', 'Meta'].includes(e.key)) compact(e.target); }, true);
-    document.addEventListener('focusout', () => setTimeout(() => {
-      if (inSections(document.activeElement) || !document.body.classList.contains('ll-writing')) return;
-      const a = document.querySelector('#llSections'), before = a ? a.getBoundingClientRect().top : 0;
-      document.body.classList.remove('ll-writing');
-      if (a) { const shift = a.getBoundingClientRect().top - before; if (Math.abs(shift) > 1) window.scrollBy(0, shift); }
-    }, 0));
+    // Dekket krymper når DU begynner å skrive (klikk eller tast i selve teksten) — ikke når appen setter
+    // markøren ved åpning, og ikke for knapper og menyer. Det blir smalt til du bytter låt eller side,
+    // eller klikker på dekket, så ingenting hopper når du klikker utenfor teksten.
+    const isText = el => !!(el && el.closest && el.closest('#llSections [contenteditable="true"], #llSections textarea, .ll-inline-sections [contenteditable="true"], .ll-inline-sections textarea'));
+    const anchored = (el, fn) => { const before = el.getBoundingClientRect().top; fn(); const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) > 1) window.scrollBy(0, shift); };
+    const compact = el => { if (!document.body.classList.contains('ll-writing')) anchored(el, () => document.body.classList.add('ll-writing')); };
+    window.llExpandDeck = () => document.body.classList.remove('ll-writing');
+    document.addEventListener('pointerdown', e => {
+      if (isText(e.target)) compact(e.target);
+      else if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);
+    }, true);
+    document.addEventListener('keydown', e => { if (isText(e.target) && e.key.length === 1) compact(e.target); }, true);
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab-btn, .mv-mob-btn')) window.llExpandDeck(); }, true);
   }
   // Only add the close-listener once
   if (!window._llMenuListenerAttached) {
@@ -2256,6 +2255,7 @@
 
   // ── Public entry point ────────────────────────────────────────────────────
   window.openInLyricLab = function(beatId) {
+    document.body.classList.remove('ll-writing');   // ny låt: dekket i full størrelse
     window.currentLyricLabBeatId = beatId;
     const btn = document.querySelector('.tab-btn[data-tab="lyriclab"]');
     if (btn) btn.click();

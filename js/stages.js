@@ -69,6 +69,11 @@
     return `<select class="ll-status-pill mv-stage-pill ll-stage-${curKey}"${o.id ? ` id="${o.id}"` : ''} aria-label="${o.label || 'Steg'}" onchange="${o.onchange}">${opts}</select>`;
   }
 
+  document.addEventListener('change', e => {
+    const el = e.target; if (!el.classList || !el.classList.contains('mv-stage-pill')) return;
+    const s = LIST.find(x => x.key === el.value || x.label === normalizeAlbum(el.value)); if (!s) return;
+    LIST.forEach(x => el.classList.remove('ll-stage-' + x.key)); el.classList.add('ll-stage-' + s.key);
+  }, true);
   window.mvStages = { list: LIST, of, index, set, pct, fmt, hasAudio, hasLyrics, album: ALBUM, normalizeAlbum, pill };
 
   // ── Hver låt sin egen CD ───────────────────────────────────────────────────

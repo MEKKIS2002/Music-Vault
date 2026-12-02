@@ -21,8 +21,12 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     steps:
+      # Bygg alltid nyeste main, ikke commiten som startet kjøringen: hvis en eldre
+      # kjøring blir liggende i kø og går sist, skal den ikke overskrive en nyere versjon.
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          ref: main
 
       - name: Setup Pages
         uses: actions/configure-pages@v5

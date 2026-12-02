@@ -1724,7 +1724,7 @@ function renderPipeline(){
           <h3>${esc(album.name)}</h3>
           <div class="pipeline-avg">
             <div class="progress-bar" style="height:8px"><div style="width:${avg}%;background:${avgCol}"></div></div>
-            <span style="color:${avgCol};font-weight:700">${avg}%</span>
+            <span style="color:${avgCol};font-weight:700">${window.mvStages?mvStages.fmt(avg):avg+'%'}</span>
           </div>
         </div>
       </div>
