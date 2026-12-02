@@ -684,3 +684,25 @@ html body #dashLastBeat .last-beat-info{ padding-left: clamp(2.2rem, 4.4vw, 3.6r
 @media (max-width: 768px){ html body #dashLastBeat .last-beat-info{ padding-left: 1.6rem; } }
 @media (max-width: 768px){ html body #dashLastBeat .last-beat-cover .last-beat-cd{ transform: translateX(22%); } }
 
+/* «Om låten» etter opplasting */
+.mv-updlg-card{ width: min(520px, 100%); display: grid; grid-template-columns: 1fr 1fr; gap: 14px 14px; max-height: calc(100dvh - 32px); overflow: auto; }
+.mv-updlg-card > .mv-updlg-hd, .mv-updlg-card > .mv-updlg-sub, .mv-updlg-card > .mv-updlg-wide, .mv-updlg-card > .mv-confirm-btns{ grid-column: 1 / -1; }
+.mv-updlg-hd{ display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.mv-updlg-hd h2{ margin: 0 !important; }
+.mv-updlg-count{ font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.mv-updlg-sub{ margin: -6px 0 2px !important; color: var(--muted) !important; font-size: 14px !important; }
+.mv-updlg-f{ display: grid; gap: 6px; min-width: 0; }
+.mv-updlg-f > span{ font-size: 13px; font-weight: 700; color: var(--muted); }
+.mv-updlg-f input, .mv-updlg-f select{ width: 100%; min-height: 40px; padding: 8px 10px; border-radius: var(--radius, 10px); border: 1px solid var(--line); background: var(--surface-2, var(--panel)); color: var(--text); font: inherit; font-size: 15px; }
+.mv-updlg-f input:focus-visible, .mv-updlg-f select:focus-visible{ outline: 2px solid var(--accent); outline-offset: 1px; }
+.mv-updlg-pub{ display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius, 10px); cursor: pointer; }
+.mv-updlg-pub input{ width: 18px; height: 18px; margin-top: 2px; accent-color: var(--accent); flex-shrink: 0; }
+.mv-updlg-pub span{ display: grid; gap: 2px; }
+.mv-updlg-pub small{ color: var(--muted); font-size: 13px; line-height: 1.4; }
+@media (max-width: 480px){ .mv-updlg-card{ grid-template-columns: 1fr; } }
+
+/* Docs: verktøylinja følger med når du scroller i et langt dokument */
+html body .docs-editor{ overflow: clip !important; }
+html body .docs-editor > .docs-ed-bar, html body .docs-ed-bar{ position: sticky !important; top: 0px !important; z-index: 5 !important; background: var(--panel) !important; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
+
+@media (max-width: 768px){ html body .docs-editor > .docs-ed-bar, html body .docs-ed-bar{ top: 54px !important; } }

@@ -798,8 +798,89 @@ window.dashUpload=async function(files){
   saveState();
   try{renderDashboard();}catch(e){}
   try{window.beatsTab&&beatsTab.renderBeatsTab();}catch(e){}
+  // Vindu der du kan rette navn, BPM, toneart, steg, album og offentlig — én låt om gangen
+  if(typeof window.mvUploadDetails==='function') await window.mvUploadDetails(added);
   mvUploadedToast(added);
 };
+
+// ── Etter opplasting: «Om låten»-vindu ─────────────────────────────────────
+// Låten er allerede lagret; vinduet justerer bare detaljer. «Hopp over» beholder det som er der.
+// BPM/toneart du skriver her merkes som manuelle, så analysen ikke overskriver dem senere.
+window.mvUploadDetails=function(beats){
+  beats=(beats||[]).filter(Boolean); if(!beats.length) return Promise.resolve();
+  const notes=['C','C#','D','Eb','E','F','F#','G','Ab','A','Bb','B'];
+  const keys=[];notes.forEach(n=>{keys.push([n,n+'-dur']);keys.push([n+'m',n+'-moll']);});
+  const stages=window.mvStages?mvStages.list:[];
+  return new Promise(resolve=>{
+    let i=0; const ret=document.activeElement;
+    const w=document.createElement('div'); w.id='mvUpDlg'; w.className='mv-confirm mv-updlg';
+    document.body.appendChild(w);
+    const close=()=>{ w.remove(); removeEventListener('keydown',key,true); ret&&ret.focus&&ret.focus(); resolve(); };
+    const key=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); next(false); }
+      if(e.key==='Tab'){ const f=[...w.querySelectorAll('input,select,button')].filter(x=>!x.disabled&&x.offsetParent), j=f.indexOf(document.activeElement); e.preventDefault(); f[(j+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } };
+    addEventListener('keydown',key,true);
+    function render(){
+      const b=beats[i], multi=beats.length>1;
+      const st=window.mvStages?mvStages.of(b).key:'idea';
+      const kOpts=(b.key&&!keys.some(k=>k[0]===b.key)?[[b.key,b.key]]:[]).concat(keys);
+      // Navneforslag uten «92bpm», «(Am)» o.l. fra filnavnet — de har egne felt
+      const nm=String(b.name||'').replace(/[\s_\-–(\[]*\b\d{2,3}\s?bpm\b[)\]]*/ig,'').replace(/[_]+/g,' ').replace(/\s{2,}/g,' ').trim()||b.name||'';
+      w.innerHTML=`<form class="mv-confirm-card mv-updlg-card" role="dialog" aria-modal="true" aria-labelledby="mvUpT" novalidate>
+        <div class="mv-updlg-hd"><h2 id="mvUpT">Om låten</h2>${multi?`<span class="mv-updlg-count">${i+1} av ${beats.length}</span>`:''}</div>
+        <p class="mv-updlg-sub">Lastet opp. Rett det som trengs — du kan endre alt senere.</p>
+        <label class="mv-updlg-f mv-updlg-wide"><span>Navn</span><input name="name" type="text" maxlength="120" value="${esc(nm)}" required></label>
+        <label class="mv-updlg-f"><span>BPM</span><input name="bpm" type="number" inputmode="numeric" min="40" max="260" step="1" value="${Number(b.bpm)>0?Math.round(b.bpm):''}" placeholder="Finnes automatisk"></label>
+        <label class="mv-updlg-f"><span>Toneart</span><select name="key"><option value="">${b.key?'–':'Finnes automatisk'}</option>${kOpts.map(([v,l])=>`<option value="${esc(v)}"${v===b.key?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
+        ${stages.length?`<label class="mv-updlg-f"><span>Steg</span><select name="stage">${stages.map(s=>`<option value="${s.key}"${s.key===st?' selected':''}>${esc(s.label)}</option>`).join('')}</select></label>`:''}
+        <label class="mv-updlg-f"><span>Legg i album</span><select name="album"><option value="">Ingen</option>${(state.albums||[]).filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}">${esc(a.name||'Uten navn')}</option>`).join('')}</select></label>
+        <label class="mv-updlg-pub mv-updlg-wide"><input name="pub" type="checkbox"${b.isPublic?' checked':''}><span><b>Gjør offentlig på Explore</b><small>Alle kan høre låten. Skjer når lydfilen er ferdig lastet opp.</small></span></label>
+        <div class="mv-confirm-btns"><button type="button" class="ghost-btn" data-a="skip">${multi&&i<beats.length-1?'Hopp over':'Lukk'}</button><button type="submit" class="primary-btn">${multi&&i<beats.length-1?'Lagre og neste':'Lagre'}</button></div>
+      </form>`;
+      if(window.mvI18n&&typeof mvI18n.translate==='function'){ try{ mvI18n.translate(w); }catch(e){} }
+      const f=w.querySelector('form');
+      f.addEventListener('submit',e=>{ e.preventDefault(); next(true); });
+      w.querySelector('[data-a="skip"]').onclick=()=>next(false);
+      const n=f.querySelector('[name="name"]'); n.focus(); n.select();
+    }
+    function apply(){
+      const b=beats[i], f=w.querySelector('form'); if(!b||!f) return;
+      const v=k=>f.querySelector(`[name="${k}"]`);
+      const name=v('name').value.trim(); if(name) b.name=name;
+      const bpm=Math.round(Number(v('bpm').value));
+      if(bpm>=40&&bpm<=260&&bpm!==Math.round(Number(b.bpm)||0)){ b.bpm=bpm; b.bpmSource='manuell'; b.bpmChecked=true; }
+      const k=v('key').value; if(k&&k!==b.key){ b.key=k; b.keySource='manuell'; }
+      const sv=v('stage'); if(sv&&window.mvStages&&sv.value!==mvStages.of(b).key) mvStages.set(b,sv.value);
+      const al=v('album').value&&(state.albums||[]).find(a=>String(a.id)===v('album').value);
+      if(al){ al.beatIds=al.beatIds||[]; if(!al.beatIds.includes(b.id)) al.beatIds.push(b.id); if(typeof inheritCollectionCover==='function') inheritCollectionCover(b,al,'album'); }
+      if(v('pub').checked&&!b.isPublic) mvPublishWhenUploaded(b.id);
+      saveState();
+    }
+    function next(save){
+      if(save) apply();
+      i++;
+      if(i>=beats.length){ close(); try{renderDashboard();}catch(e){} try{window.beatsTab&&beatsTab.renderBeatsTab();}catch(e){} return; }
+      render();
+    }
+    render();
+  });
+};
+// «Gjør offentlig» krever en publisert lydfil — vent til opplastingen er ferdig (maks ~3 min)
+function mvPublishWhenUploaded(id){
+  let n=0;
+  const tick=async()=>{
+    const b=state.beats.find(x=>x.id===id); if(!b) return;
+    if(/^https?:\/\//i.test(b.audio_url||b.url||'')){
+      if(typeof window.mvSetSongPublic!=='function') return;
+      const prev=window.__mvSkipConfirm; window.__mvSkipConfirm=true;   // valget ble tatt i vinduet
+      try{ const ok=await window.mvSetSongPublic(id,true); if(ok) showToast('«'+b.name+'» er offentlig på Explore'); }
+      finally{ window.__mvSkipConfirm=prev; }
+      return;
+    }
+    if(++n>90){ showToast('«'+b.name+'» ble ikke offentlig — lydfilen er ikke ferdig lastet opp. Prøv igjen fra menyen på låten.'); return; }
+    setTimeout(tick,2000);
+  };
+  tick();
+}
 
 
 // ── BEATS ──

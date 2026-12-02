@@ -45,7 +45,7 @@
 
   /* ── Base / reset ─────────────────────────────────────────────────────── */
   * { -webkit-tap-highlight-color: transparent; }
-  html, body { overflow-x: hidden; }
+  html, body { overflow-x: clip; }   /* clip (ikke hidden): hindrer sidelengs scroll uten å bryte sticky topp og verktøylinjer */
   /* Inputs at <16px trigger iOS auto-zoom on focus — keep them at 16px. */
   input, select, textarea { font-size:var(--fs-md)!important; }
 

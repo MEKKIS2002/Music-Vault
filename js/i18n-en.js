@@ -2204,4 +2204,10 @@
   // Kritikk 23
   I.add({ 'Fjern alle farger': 'Clear all colours', 'Notater': 'Notes' });
   I.add({ 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du igjen i innstillingsmenyen her, under Kom i gang.': 'Tap ? wherever you see it for a short explanation. You can find this guide again in the settings menu here, under Get started.' });
+  // «Om låten» etter opplasting
+  I.add({ 'Om låten': 'About the song', 'Lastet opp. Rett det som trengs — du kan endre alt senere.': 'Uploaded. Fix anything that needs it — you can change it all later.',
+    'Navn': 'Name', 'Toneart': 'Key', 'Steg': 'Stage', 'Legg i album': 'Add to album', 'Ingen': 'None', 'Finnes automatisk': 'Detected automatically',
+    'Gjør offentlig på Explore': 'Make public on Explore', 'Alle kan høre låten. Skjer når lydfilen er ferdig lastet opp.': 'Anyone can listen. Happens once the audio file has finished uploading.',
+    'Hopp over': 'Skip', 'Lukk': 'Close', 'Lagre': 'Save', 'Lagre og neste': 'Save and next' });
+  I.pat([['{0} av {1}', '{0} of {1}'], ['«{0}» er offentlig på Explore', '“{0}” is public on Explore']]);
 })(window.mvI18n);
