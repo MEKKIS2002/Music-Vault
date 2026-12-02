@@ -658,3 +658,12 @@ html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD
 #integrationsTab .content-panel{ display: flex; flex-direction: column; }
 #integrationsTab #dangerZoneCard{ order: 99; }
 
+/* Lyst tema: CD-en får en mørkere kant og skygge, så sølv ikke forsvinner mot papiret */
+:root[data-theme="light"] .mv-cd{ box-shadow: 0 0 0 1px rgb(60 40 25 / .22), 0 6px 14px -6px rgb(60 40 25 / .45); }
+/* Albumkort: steg og fremdrift vises som i radene */
+#albumBeatList.album-beat-grid .ab-stage{ display: inline-flex; flex-basis: 100%; order: 9; }   /* egen linje under tittelen, så tittelen ikke kuttes */
+#albumBeatList.album-beat-grid .ab-body > div > div:first-child{ flex-wrap: wrap; row-gap: 4px; }
+/* Integrasjoner: overskrift og knapper i faresonen */
+#integrationsTab .integr-title{ margin-bottom: 8px; }
+.mv-danger-actions{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+

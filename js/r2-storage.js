@@ -179,8 +179,9 @@
   const R2_MAX_BYTES = R2_MAX_GB * 1024 * 1024 * 1024;
 
   function fmt(bytes) {
-    if (bytes >= 1e9) return (bytes / 1e9).toFixed(2) + ' GB';
-    if (bytes >= 1e6) return (bytes / 1e6).toFixed(1) + ' MB';
+    const dec = s => (window.mvI18n && window.mvI18n.lang === 'en') ? s : s.replace('.', ',');   // norsk desimalkomma
+    if (bytes >= 1e9) return dec((bytes / 1e9).toFixed(2)) + ' GB';
+    if (bytes >= 1e6) return dec((bytes / 1e6).toFixed(1)) + ' MB';
     if (bytes >= 1e3) return (bytes / 1e3).toFixed(0) + ' KB';
     return bytes + ' B';
   }

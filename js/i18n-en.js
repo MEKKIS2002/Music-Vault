@@ -2191,4 +2191,11 @@
   I.add({ 'Synk med skyen': 'Sync with the cloud', '↓ Hent fra skyen': '↓ Fetch from the cloud', '↑ Send endringer til skyen': '↑ Send changes to the cloud', 'Lagring i skyen': 'Cloud storage',
     'Send alt til skyen': 'Send everything to the cloud', 'Avansert': 'Advanced', 'Sikkerhetskopi': 'Backup', 'Last opp låter': 'Upload songs', 'Last inn demo-data': 'Load demo data' });
   I.pat([['Flytt «{0}» til steg', 'Move “{0}” to stage']]);
+  // Kritikk 21
+  I.add({ 'Integrasjoner': 'Integrations', 'Overskriv skyen med denne enheten': 'Overwrite the cloud with this device', 'Overskrive skyen?': 'Overwrite the cloud?',
+    'Alt i skyen erstattes med det som ligger på denne enheten. Bruk «Send endringer til skyen» for vanlig synk.': 'Everything in the cloud is replaced with what’s on this device. Use “Send changes to the cloud” for normal sync.',
+    'Overskriv skyen': 'Overwrite the cloud', 'Laste inn demo-data?': 'Load demo data?', 'Eksempel-låter, album og mixtapes legges til i biblioteket ditt.': 'Sample songs, albums and mixtapes are added to your library.',
+    'Last inn': 'Load', 'Handlinger som ikke kan angres. Ta backup først.': 'Actions that can’t be undone. Back up first.', 'Kun nødvendig for private låter.': 'Only needed for private songs.',
+    'Opptak': 'Takes', 'Endringslogg': 'Changelog', 'Åpne låten i Oversikt': 'Open the song in Overview' });
+  I.pat([['{0} % snitt ferdig', '{0}% average done']]);
 })(window.mvI18n);
