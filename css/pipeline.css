@@ -467,5 +467,5 @@
 
 /* Board: stegvelgeren vises på kortet du er på (mus eller tastatur) — kolonnen viser allerede steget. Alltid synlig på berøring. */
 @media (hover: hover){
-  #pipelineTab .pl3-bcard:not(:hover):not(:focus-within) .pl3-bcard-stage{ visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+  #pipelineTab .pl3-bcard:not(:hover):not(:focus-within) .pl3-bcard-stage{ visibility: hidden; }   /* plassen beholdes: ingen hopp når du flytter musen */
 }

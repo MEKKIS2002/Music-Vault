@@ -748,7 +748,7 @@ function renderDashboard(){
       const ab=(a.beatIds||[]).map(id=>beats.find(b=>b.id===id)).filter(Boolean);
       const pct=ab.length?Math.round(ab.reduce((s,b)=>s+Number(b.done||0),0)/ab.length):0;
       const col=mvPctColor(pct);
-      return `<div class="prog-row"><div class="prog-top"><div class="prog-name">${esc(a.name)}</div><div class="prog-pct" style="color:${col}">${pct}%</div></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div></div>`;
+      return `<div class="prog-row"><div class="prog-top"><div class="prog-name">${esc(a.name)}</div><div class="prog-pct" style="color:${col}">${window.mvStages?mvStages.fmt(pct):pct+'%'}</div></div><div class="prog-track"><div class="prog-fill" style="width:${pct}%;background:${col}"></div></div></div>`;
     }).join('');}
   }
   // Gate the mobile "Flere sider" links (Label/Admin) to match desktop tab visibility.
@@ -1795,7 +1795,7 @@ function renderPipeline(){
       return`<div class="pipeline-beat-row">
         <div class="pipeline-beat-name">${esc(b.name)}</div>
         <div class="pipeline-beat-bar"><div style="width:${pct}%;background:${col}"></div></div>
-        <div class="pipeline-beat-pct">${pct}%</div>
+        <div class="pipeline-beat-pct">${window.mvStages?mvStages.fmt(pct):pct+'%'}</div>
       </div>`;
     }).join("");
     return`<div class="pipeline-album-section">

@@ -226,7 +226,7 @@
           ${(()=>{ if(!window.mvStages) return ''; const bs=(album.beatIds||[]).map(id=>state.beats.find(b=>b.id===id)).filter(b=>b&&!b.archived); if(!bs.length) return '';
             const cnt=mvStages.list.map(s=>({s,n:bs.filter(b=>mvStages.of(b).key===s.key).length})).filter(x=>x.n);
             return `<div class="album-stage-dist" role="img" aria-label="${cnt.map(x=>x.n+' '+x.s.label).join(', ')}">${cnt.map(x=>`<i style="flex:${x.n};background:${x.s.color}"></i>`).join('')}</div>
-              <div class="album-stage-legend">${cnt.slice().reverse().map(x=>`<span><i style="background:${x.s.color}"></i>${x.n} ${esc(x.s.label)}</span>`).join('')}</div>`; })()}
+              <div class="album-stage-legend">${cnt.map(x=>`<span><i style="background:${x.s.color}"></i>${x.n} ${esc(x.s.label)}</span>`).join('')}</div>`; })()}
           <div class="album-avg-lbl"><span>Låtene i snitt</span><b>${avg} % ferdig</b></div>
           <div class="progress-bar" role="progressbar" aria-valuenow="${avg}" aria-valuemin="0" aria-valuemax="100" aria-label="Låtene i snitt ${avg} % ferdig"><div style="width:${avg}%"></div></div>`; })()}
         </aside>

@@ -19,7 +19,7 @@
   const FLOW = [
     { key: 'idea',    label: 'Idé',          color: 'var(--stage-idea)' },
     { key: 'writing', label: 'Skriving',     color: 'var(--stage-writing)' },
-    { key: 'record',  label: 'Innspilling',  color: 'var(--muted)' },
+    { key: 'record',  label: 'Innspilling',  color: 'var(--stage-record)' },
     { key: 'mix',     label: 'Miks',         color: 'var(--accent-ink)' },
     { key: 'master',  label: 'Master',       color: 'var(--stage-master)' },
     { key: 'done',    label: 'Ferdig',       color: 'var(--ok)' },
@@ -98,7 +98,7 @@
       return { txt: 'Spill inn / skisse', kind: 'record', why };
     }
     if (i === 2) return { txt: 'Spill inn vokal', kind: 'record', why };
-    if (i === 3) return { txt: 'Miks ferdig',     kind: 'mix',    why };
+    if (i === 3) return { txt: 'Gjør ferdig miksen', kind: 'mix',  why };
     return { txt: 'Master låten',               kind: 'master', why };   // en studiooppgave, ikke «sett prosent»
   }
 
@@ -227,6 +227,7 @@
 
     wireBoardDrag(board, project);
     window.mvRouter && mvRouter.setSub && mvRouter.setSub('pipeline', encodeURIComponent(project.ref) + (subtab === 'board' ? '/board' : ''));
+    setTimeout(() => { window.mvRouter && mvRouter.setName && mvRouter.setName('pipeline', project.obj && project.obj.name); }, 0);   // etter at sidebyttet har satt standardtittelen
 
     // Kom du fra «Board ›» i et album/mixtape? Vis veien tilbake, og start ved boardet (Pipeline er ellers en rapport)
     const from = window.__plFrom;
@@ -298,7 +299,7 @@
           <div class="pl3-hero-metrics">
             <div class="pl3-metric">
               <div class="pl3-ring" style="background:conic-gradient(${avgCol} ${m.avg*3.6}deg, rgba(255,255,255,.08) 0)">
-                <div class="pl3-ring-hole"><b style="color:${avgCol}">${m.avg}%</b></div>
+                <div class="pl3-ring-hole"><b style="color:${avgCol}">${window.mvStages ? mvStages.fmt(m.avg) : m.avg + '%'}</b></div>
               </div>
               <div class="pl3-metric-lbl"><b>Total fremgang</b><span>Snittet av låtenes fremdrift</span><span>${m.done} på 100 % · ${m.wip} i arbeid · ${m.todo} ikke startet</span></div>
             </div>

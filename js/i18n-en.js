@@ -2210,4 +2210,6 @@
     'Gjør offentlig på Explore': 'Make public on Explore', 'Alle kan høre låten. Skjer når lydfilen er ferdig lastet opp.': 'Anyone can listen. Happens once the audio file has finished uploading.',
     'Hopp over': 'Skip', 'Lukk': 'Close', 'Lagre': 'Save', 'Lagre og neste': 'Save and next' });
   I.pat([['{0} av {1}', '{0} of {1}'], ['«{0}» er offentlig på Explore', '“{0}” is public on Explore']]);
+  // Kritikk 25
+  I.add({ 'Gjør ferdig miksen': 'Finish the mix' });
 })(window.mvI18n);
