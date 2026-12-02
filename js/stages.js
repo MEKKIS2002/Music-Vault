@@ -76,6 +76,8 @@
   // hvor regnbueglansen står, en svak fargetone (sølv, varm, gull, blå, grønn — som CD-R),
   // klart eller frostet nav, og hvor den svake brennringen ligger.
   const TINTS = ['transparent', 'rgb(255 232 196 / .10)', 'rgb(236 200 120 / .16)', 'rgb(150 190 235 / .13)', 'rgb(160 210 180 / .12)', 'rgb(235 205 230 / .10)'];
+  // Trykt ring rundt midten (som på en CD-R) — én av seks farger i appens palett, så platene skilles også i små størrelser
+  const LABELS = ['rgb(214 129 85 / .55)', 'rgb(201 166 92 / .55)', 'rgb(132 160 120 / .55)', 'rgb(110 140 170 / .55)', 'rgb(150 110 140 / .5)', 'rgb(176 150 120 / .5)'];
   function hash(str){ let h = 2166136261; for (const ch of String(str || '')) { h ^= ch.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; }
   window.mvCdStyle = function(id){
     const h = hash(id);
@@ -83,6 +85,7 @@
     const tint = TINTS[(h >>> 9) % TINTS.length];
     const hub = ((h >>> 13) & 1) ? 'rgb(255 255 255 / .62)' : 'rgb(214 220 226 / .4)';
     const burn = 58 + ((h >>> 17) % 30);                 // 58–87 %
-    return `--cd-from:${from}deg;--cd-tint:${tint};--cd-hub:${hub};--cd-burn:${burn}%`;
+    const label = LABELS[(h >>> 21) % LABELS.length];
+    return `--cd-from:${from}deg;--cd-tint:${tint};--cd-hub:${hub};--cd-burn:${burn}%;--cd-label:${label}`;
   };
 })();

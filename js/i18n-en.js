@@ -2180,4 +2180,10 @@
   I.add({ 'Hva er nytt': 'What’s new', 'Settes av deg — låtene har egne steg:': 'Set by you — the songs have their own stages:', 'Merk ferdig': 'Mark done', '✓ Ferdig': '✓ Done',
     'Fremdrift. Klikk for å skrive inn': 'Progress. Click to type a value', 'Fremdrift i prosent': 'Progress in percent' });
   I.pat([['✓ Fremdrift: {0} % ({1})', '✓ Progress: {0}% ({1})']]);
+  // Kritikk 19
+  I.add({ 'Finn automatisk': 'Detect automatically', ' Analyserer …': ' Analysing …', 'Leser lyden og fyller inn det som mangler. Verdier du har satt selv røres ikke.': 'Reads the audio and fills in what’s missing. Values you set yourself are never changed.',
+    'Velg lydfiler': 'Choose audio files', 'Låtnavn': 'Song name', 'Faresone': 'Danger zone', 'Sletter alt som er lagret i denne nettleseren (ikke i skyen). Ta backup først.': 'Deletes everything stored in this browser (not in the cloud). Back up first.',
+    'Slett lokal data': 'Delete local data', 'Slette all lokal data?': 'Delete all local data?', 'Alt som er lagret i denne nettleseren slettes, og du logges ut. Det som er lagret i skyen påvirkes ikke.': 'Everything stored in this browser is deleted and you are signed out. What’s stored in the cloud is not affected.',
+    'Eldre versjoner': 'Older versions' });
+  I.pat([['Eldre versjoner ({0})', 'Older versions ({0})']]);
 })(window.mvI18n);

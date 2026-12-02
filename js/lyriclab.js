@@ -482,7 +482,7 @@
         </div>
       </div>
       ${knobsHTML(beat)}
-      <div class="ll-knob-pop" id="llKnobPop" role="dialog" aria-label="Låtinfo" hidden><span class="ll-more-lbl">Låtinfo</span><div class="ll-more-fields"><label class="ll-ctrl-field" title="${beat.bpmSource==='fil'?'Hentet fra lydfilen':beat.bpmSource==='filnavn'?'Hentet fra filnavnet':beat.bpmSource==='manuell'?'Satt for hånd':'Ikke funnet'} — skriv for å rette"><span>BPM</span><input class="ll-bpm-input" type="number" inputmode="numeric" min="40" max="300" step="1" value="${Number(beat.bpm)>0?esc(String(beat.bpm)):''}" placeholder="–" aria-label="BPM for ${esc(beat.name)}" onchange="if(window.mvSetBpm&&mvSetBpm('${esc(beat.id)}',this.value)===false){this.value='${Number(beat.bpm)>0?esc(String(beat.bpm)):''}'}else{llRefreshMeta()}"></label><label class="ll-ctrl-field"><span>Toneart</span><select class="ll-key-select" aria-label="Toneart for ${esc(beat.name)}" onchange="llSetKey('${esc(beat.id)}',this.value)"><option value=""${beat.key?'':' selected'}>–</option>${keyOpts.map(([v,l])=>`<option value="${esc(v)}"${v===beat.key?' selected':''}>${esc(l)}</option>`).join('')}</select></label></div></div>
+      <div class="ll-knob-pop" id="llKnobPop" role="dialog" aria-label="Låtinfo" hidden><span class="ll-more-lbl">Låtinfo</span><div class="ll-more-fields"><label class="ll-ctrl-field" title="${beat.bpmSource==='fil'?'Hentet fra lydfilen':beat.bpmSource==='filnavn'?'Hentet fra filnavnet':beat.bpmSource==='manuell'?'Satt for hånd':'Ikke funnet'} — skriv for å rette"><span>BPM</span><input class="ll-bpm-input" type="number" inputmode="numeric" min="40" max="300" step="1" value="${Number(beat.bpm)>0?esc(String(beat.bpm)):''}" placeholder="–" aria-label="BPM for ${esc(beat.name)}" onchange="if(window.mvSetBpm&&mvSetBpm('${esc(beat.id)}',this.value)===false){this.value='${Number(beat.bpm)>0?esc(String(beat.bpm)):''}'}else{llRefreshMeta()}"></label><label class="ll-ctrl-field"><span>Toneart</span><select class="ll-key-select" aria-label="Toneart for ${esc(beat.name)}" onchange="llSetKey('${esc(beat.id)}',this.value)"><option value=""${beat.key?'':' selected'}>–</option>${keyOpts.map(([v,l])=>`<option value="${esc(v)}"${v===beat.key?' selected':''}>${esc(l)}</option>`).join('')}</select></label></div>${window.mvAnalysis ? `<button type="button" class="ll-auto-detect" onclick="llAutoDetect(this)"><span class="ic ic-wave" aria-hidden="true"></span> Finn automatisk</button><p class="ll-auto-hint">Leser lyden og fyller inn det som mangler. Verdier du har satt selv røres ikke.</p>` : ''}</div>
     </div>
 
     <div class="ll-editor-header">
@@ -949,6 +949,15 @@
   window.llDeleteMemo = function(beatId, idx) {
     const beat = getBeat(beatId); if(!beat||!beat.memos) return;
     softDelete(beat.memos, idx, 'Memo ' + (idx + 1), renderMemoList);
+  };
+
+  // «Finn automatisk» i BPM/toneart-vinduet (samme analyse som i Beats-menyen)
+  window.llAutoDetect = async function(btn) {
+    const id = window.currentLyricLabBeatId; if (!id || !window.mvAnalysis) return;
+    if (btn) { btn.disabled = true; btn.lastChild.textContent = ' Analyserer …'; }
+    try { await mvAnalysis.reanalyse(id); } finally {
+      if (typeof renderLyricLab === 'function' && window.currentLyricLabBeatId === id) renderLyricLab();
+    }
   };
 
   // Fremdrift kan endres her også (samme −/+ og «skriv inn» som i Pipeline), med Angre

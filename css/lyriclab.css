@@ -1114,3 +1114,14 @@ select.ll-status-pill.mv-stage-pill option{ text-transform: none; }
 .ll-pct-edit{ all: unset; cursor: text; min-width: 46px; text-align: center; font-weight: 700; font-variant-numeric: tabular-nums; border-bottom: 1px dashed rgb(var(--ink-rgb) / .35); padding: 2px 2px; }
 .ll-pct-input{ width: 56px; text-align: center; font: inherit; font-weight: 700; padding: 2px 4px; border-radius: 6px; border: 1px solid var(--accent); background: var(--surface-1, var(--panel)); color: var(--text); }
 
+/* «Slett seksjon»: rød tekst under en skillelinje — ikke det mest fremtredende valget i menyen */
+html body .ll-section-menu button.danger{ background: none !important; color: var(--danger) !important; border: 0 !important; border-top: 1px solid var(--line) !important; border-radius: 0 !important; margin-top: 4px; padding-top: 8px; box-shadow: none !important; }
+html body .ll-section-menu button.danger:hover{ background: rgb(var(--danger-rgb) / .08) !important; }
+
+/* «Finn automatisk» i BPM/toneart-vinduet */
+.ll-auto-detect{ display: inline-flex; align-items: center; gap: 6px; margin-top: 12px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13px/1.2 var(--font-ui, system-ui), sans-serif; cursor: pointer; }
+.ll-auto-detect:hover:not(:disabled){ background: rgb(var(--ink-rgb) / .08); }
+.ll-auto-detect:disabled{ opacity: .6; cursor: progress; }
+.ll-auto-detect:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.ll-auto-hint{ margin: 6px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); max-width: 260px; }
+

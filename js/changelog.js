@@ -769,16 +769,22 @@
     btn.textContent = open ? 'Skjul ▴' : 'Vis alle versjoner ▾';
   };
 
-  // «Hva er nytt» i tannhjulmenyen: åpner endringsloggen (den ligger i Integrasjoner) og ruller dit
+  // «Hva er nytt» i tannhjulmenyen: eget vindu (før sendte den deg ned i Integrasjoner)
   window.mvShowChangelog = function () {
     document.getElementById('mvGearMenu')?.classList.remove('open');
-    document.querySelector('.tab-btn[data-tab="integrations"]')?.click();
-    setTimeout(() => {
-      install();
-      const body = document.getElementById('clBody'), btn = document.getElementById('clToggleBtn');
-      if (body && body.style.display === 'none') { body.style.display = 'block'; if (btn) btn.textContent = 'Skjul ▴'; }
-      document.getElementById('changelogPanel')?.scrollIntoView({ block: 'start' });
-    }, 150);
+    document.getElementById('mvChangelog')?.remove();
+    const ret = document.activeElement, w = document.createElement('div');
+    w.id = 'mvChangelog'; w.className = 'mv-confirm mv-cl-sheet';
+    const ver = (v, open) => `<details class="mv-cl-ver"${open ? ' open' : ''}><summary><span class="mv-cl-v">${v.version}</span><b>${v.label}</b><span class="mv-cl-d">${v.date}</span></summary><ul>${v.changes.map(c => `<li>${c}</li>`).join('')}</ul></details>`;
+    w.innerHTML = `<div class="mv-confirm-card mv-cl-card" role="dialog" aria-modal="true" aria-labelledby="mvClT">
+      <div class="mv-cl-hd"><h2 id="mvClT">Hva er nytt</h2><button type="button" class="mv-cl-x" data-close aria-label="Lukk">✕</button></div>
+      <div class="mv-cl-body">${VERSIONS.slice(0, 3).map(v => ver(v, true)).join('')}${VERSIONS.length > 3 ? `<details class="mv-cl-older"><summary>Eldre versjoner (${VERSIONS.length - 3})</summary>${VERSIONS.slice(3).map(v => ver(v, false)).join('')}</details>` : ''}</div></div>`;
+    const done = () => { w.remove(); removeEventListener('keydown', key, true); ret && ret.focus && ret.focus(); };
+    const key = e => { if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(); } };
+    w.addEventListener('click', e => { if (e.target === w || e.target.closest('[data-close]')) done(); });
+    addEventListener('keydown', key, true);
+    document.body.appendChild(w);
+    w.querySelector('[data-close]').focus();
   };
 
   function install() {
