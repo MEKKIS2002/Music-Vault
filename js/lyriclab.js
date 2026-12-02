@@ -565,7 +565,7 @@
     </div>
     <div class="ll-rail-panel" id="llRailRec" role="tabpanel" aria-labelledby="llRailTabRec">
     <div class="ll-card ll-side-card">
-      <div class="ll-side-hd"><h3 class="ll-side-title">Takes <span class="ll-count-badge" id="llTakeCount"></span></h3><button class="ll-side-btn" id="llTakeBtn" onclick="llRecordTake()" title="Spill inn vokal over beaten"><span class="ic ic-plus" aria-hidden="true"></span> Ny take</button></div>
+      <div class="ll-side-hd"><h3 class="ll-side-title">Opptak <span class="ll-count-badge" id="llTakeCount"></span></h3><button class="ll-side-btn" id="llTakeBtn" onclick="llRecordTake()" title="Spill inn vokal over beaten"><span class="ic ic-plus" aria-hidden="true"></span> Ny take</button></div>
       <div class="ll-mic">
         <label class="ll-mic-row"><span class="ic ic-mic" aria-hidden="true"></span>
           <select id="llMicSelect" aria-label="Mikrofon" onchange="llMicChanged(this)"><option value="">Standardmikrofon</option></select>

@@ -471,13 +471,13 @@
       <div class="pl3-bcard" draggable="true" data-beat-id="${esc(b.id)}">
         <div class="pl3-bcard-top">
           <span class="pl3-bcard-thumb">${thumb}</span>
-          <span class="pl3-bcard-name" data-no-i18n lang="nb">${esc(b.name || 'Uten navn')}</span>
+          <button type="button" class="pl3-bcard-name" data-no-i18n lang="nb" onclick="event.stopPropagation();plFocusGoto('${esc(b.id)}','progress')" title="Åpne låten i Oversikt">${esc(b.name || 'Uten navn')}</button>
         </div>
         <button type="button" class="pl3-bcard-play" draggable="false" title="Spill" aria-label="Spill ${esc(b.name || '')}"
           onclick="event.stopPropagation();if(typeof playSingleBeat==='function')playSingleBeat('${esc(b.id)}')"><span class="ic ic-play" aria-hidden="true"></span></button>
         <div class="pl3-bcard-meter"><div class="pl3-bcard-bar"><i style="width:${pct}%"></i></div><span class="pl3-bcard-pct"><small>Fremdrift</small> ${fmt(pct)}</span></div>
         ${window.mvStages && mvStages.pill ? `<div class="pl3-bcard-stage" onclick="event.stopPropagation()" ondragstart="event.preventDefault()">${mvStages.pill({ value: mvStages.of(b).key, label: 'Flytt «' + (b.name || 'låten') + '» til steg', onchange: `plSongStage('${esc(b.id)}',this.value)` })}</div>` : ''}
-        ${step ? `<div class="pl3-bcard-next">→ ${esc(step.txt)}${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>` : '<div class="pl3-bcard-next done">✓ Ferdig</div>'}
+        ${step ? `<div class="pl3-bcard-next"><button type="button" class="pl3-bcard-step" onclick="event.stopPropagation();${(step.kind === 'lyrics' || step.kind === 'record') ? `plDoStep('${esc(b.id)}','${step.kind}')` : `plFocusGoto('${esc(b.id)}','progress')`}">→ ${esc(step.txt)}</button>${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>` : '<div class="pl3-bcard-next done">✓ Ferdig</div>'}
       </div>`;
   }
 

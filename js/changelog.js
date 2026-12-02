@@ -736,7 +736,7 @@
     el.innerHTML = `
       <div class="cl-header">
         <div>
-          <h2 style="margin:0 0 4px">Changelog</h2>
+          <h2 style="margin:0 0 4px">Endringslogg</h2>
           <p class="hint" style="margin:0">Siste: <strong style="color:var(--accent-ink)">${latest.version} — ${latest.label}</strong> · ${latest.date}</p>
         </div>
         <button class="ghost-btn cl-toggle" onclick="changelogToggle()" id="clToggleBtn">
