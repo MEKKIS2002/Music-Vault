@@ -88,4 +88,11 @@
     const label = LABELS[(h >>> 21) % LABELS.length];
     return `--cd-from:${from}deg;--cd-tint:${tint};--cd-hub:${hub};--cd-burn:${burn}%;--cd-label:${label}`;
   };
+  // Låtens CD med bildet trykt på etiketten (låtens cover, ellers albumets) — samme «ansikt» overalt
+  const cssUrl = u => String(u).replace(/["'\\()\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
+  window.mvCdHtml = function(b, cls, art){
+    if (!b) return '';
+    const pic = art || b.cover || '';
+    return `<span class="mv-cd ${cls || ''}" aria-hidden="true" style="${window.mvCdStyle(b.id)}">${pic ? `<i class="mv-cd-art" style="background-image:url('${cssUrl(pic)}')"></i>` : ''}</span>`;
+  };
 })();

@@ -1179,6 +1179,8 @@
   function missingCardHTML(beat) {
     const missing = missingSections(beat);
     const anyEmpty = (getSections(beat) || []).some(s => !(s.text || '').trim());
+    const anyText = (getSections(beat) || []).some(s => (s.text || '').trim());
+    if (!anyText) return `<h3 class="ll-side-title">Struktur</h3><p class="ll-side-note">Begynn å skrive i en seksjon. Her ser du etter hvert hva som gjenstår.</p>`;
     if (!missing.length && !anyEmpty) {
       return `<h3 class="ll-side-title">Struktur</h3>
         <div class="ll-struct-ok">✓ Alle hoveddeler er med</div>`;

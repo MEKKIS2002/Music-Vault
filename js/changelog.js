@@ -771,7 +771,7 @@
 
   // «Hva er nytt» i tannhjulmenyen: eget vindu (før sendte den deg ned i Integrasjoner)
   window.mvShowChangelog = function () {
-    document.getElementById('mvGearMenu')?.classList.remove('open');
+    { const gm = document.getElementById('mvGearMenu'); if (gm) { gm.classList.remove('open'); gm.style.display = 'none'; } }
     document.getElementById('mvChangelog')?.remove();
     const ret = document.activeElement, w = document.createElement('div');
     w.id = 'mvChangelog'; w.className = 'mv-confirm mv-cl-sheet';

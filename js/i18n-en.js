@@ -2186,4 +2186,9 @@
     'Slett lokal data': 'Delete local data', 'Slette all lokal data?': 'Delete all local data?', 'Alt som er lagret i denne nettleseren slettes, og du logges ut. Det som er lagret i skyen påvirkes ikke.': 'Everything stored in this browser is deleted and you are signed out. What’s stored in the cloud is not affected.',
     'Eldre versjoner': 'Older versions' });
   I.pat([['Eldre versjoner ({0})', 'Older versions ({0})']]);
+  // Kritikk 20
+  I.add({ 'Visning': 'View', 'Begynn å skrive i en seksjon. Her ser du etter hvert hva som gjenstår.': 'Start writing in a section. This is where you’ll see what’s left.' });
+  I.add({ 'Synk med skyen': 'Sync with the cloud', '↓ Hent fra skyen': '↓ Fetch from the cloud', '↑ Send endringer til skyen': '↑ Send changes to the cloud', 'Lagring i skyen': 'Cloud storage',
+    'Send alt til skyen': 'Send everything to the cloud', 'Avansert': 'Advanced', 'Sikkerhetskopi': 'Backup', 'Last opp låter': 'Upload songs', 'Last inn demo-data': 'Load demo data' });
+  I.pat([['Flytt «{0}» til steg', 'Move “{0}” to stage']]);
 })(window.mvI18n);

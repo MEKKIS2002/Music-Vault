@@ -2138,3 +2138,23 @@ html body .ll-section-done-btn{ width: auto !important; height: auto !important;
 html body .ll-section-done-btn:hover{ border-color: rgb(var(--ok-rgb) / .6) !important; color: var(--ok) !important; opacity: 1; }
 html body .ll-section-done-btn.done{ border-color: rgb(var(--ok-rgb) / .5) !important; background: rgb(var(--ok-rgb) / .12) !important; color: var(--ok) !important; opacity: 1; }
 
+/* Lyric Lab: «Visning ▾» samler Stavelser, Stavekontroll, Fokus og hurtigtaster */
+html body .ll-view-menu{ position: relative; }
+html body .ll-view-menu > summary{ list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+html body .ll-view-menu > summary::-webkit-details-marker{ display: none; }
+html body .ll-view-menu[open] > summary{ background: var(--raised) !important; }
+html body .ll-view-menu > .ll-view-tools{ position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; display: grid !important; gap: 4px; min-width: 200px; padding: 6px;
+  background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgb(0 0 0 / .35); width: auto !important; overflow: visible !important; }
+html body .ll-view-menu .ll-view-btn{ width: 100% !important; justify-content: flex-start; text-align: left; padding: 8px 10px !important; }
+html body .ll-view-menu .ll-view-btn[aria-pressed]::after{ content: ""; margin-left: auto; }
+html body .ll-view-menu .ll-view-btn[aria-pressed="true"]::after{ content: "✓"; color: var(--accent-ink); font-weight: 800; }
+html body .ll-view-menu .ll-view-btn{ display: flex !important; align-items: center; gap: 8px; }
+
+/* Seksjonshodet: tellingen, ⋯ og «Merk ferdig» vises når du er i seksjonen (mus eller tastatur);
+   «✓ Ferdig» vises alltid. På berøringsskjerm vises alt som før. */
+@media (hover: hover){
+  html body #llSections .ll-section:not(:hover):not(:focus-within) :is(.ll-section-line-count, .ll-section-menu-btn, .ll-section-done-btn:not(.done)){ opacity: 0 !important; }
+}
+
+
+html body .ll-view-menu:not([open]) > .ll-view-tools{ display: none !important; }

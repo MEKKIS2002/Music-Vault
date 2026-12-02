@@ -231,7 +231,7 @@
       el.innerHTML = `
         <div class="r2-widget-header">
           <span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span>
-          <span class="r2-widget-title">R2 Lagring</span>
+          <span class="r2-widget-title">Lagring i skyen</span>
           <span class="r2-widget-status r2-status-warn">Ikke tilkoblet</span>
         </div>
         <p class="r2-widget-hint">${data.error}</p>`;
@@ -242,7 +242,7 @@
       el.innerHTML = `
         <div class="r2-widget-header">
           <span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span>
-          <span class="r2-widget-title">R2 Lagring</span>
+          <span class="r2-widget-title">Lagring i skyen</span>
           <span class="r2-widget-status r2-status-ok">Tilkoblet</span>
         </div>
         <p class="r2-widget-hint">${data.fileCount} lydfiler i R2 · Oppdater for eksakt størrelse</p>
@@ -258,7 +258,7 @@
     el.innerHTML = `
       <div class="r2-widget-header">
         <span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span>
-        <span class="r2-widget-title">R2 Lagring</span>
+        <span class="r2-widget-title">Lagring i skyen</span>
         <span class="r2-widget-status r2-status-ok">Tilkoblet</span>
         <button class="r2-refresh-btn ghost-btn" onclick="window.r2StorageWidget.refresh()" title="Oppdater" aria-label="Oppdater lagringsstatus">↻</button>
       </div>
@@ -287,7 +287,7 @@
 
   async function refresh() {
     const el = document.getElementById('r2StorageWidget');
-    if (el) el.innerHTML = `<div class="r2-widget-header"><span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span><span class="r2-widget-title">R2 Lagring</span><span class="r2-widget-status" style="opacity:.5">Laster...</span></div>`;
+    if (el) el.innerHTML = `<div class="r2-widget-header"><span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span><span class="r2-widget-title">Lagring i skyen</span><span class="r2-widget-status" style="opacity:.5">Laster...</span></div>`;
     try {
       const data = await fetchStats();
       renderWidget(data);
@@ -314,7 +314,7 @@
     const card = document.createElement('div');
     card.className = 'settings-card r2-storage-card';
     card.id = 'r2StorageWidget';
-    card.innerHTML = `<div class="r2-widget-header"><span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span><span class="r2-widget-title">R2 Lagring</span></div>`;
+    card.innerHTML = `<div class="r2-widget-header"><span class="r2-widget-icon"><span class="ic ic-cloud" aria-hidden="true"></span></span><span class="r2-widget-title">Lagring i skyen</span></div>`;
 
     // Insert before Supabase sync panel if it exists, else append
     const syncPanel = document.getElementById('supabaseDataSyncPanel');

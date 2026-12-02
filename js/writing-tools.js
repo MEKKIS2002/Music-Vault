@@ -198,7 +198,13 @@
       <button type="button" class="ll-view-btn" data-v="focus" aria-pressed="${document.body.classList.contains('ll-focus')}" title="Fokusmodus (${MOD}+Shift+F)">Fokus</button>
       <button type="button" class="ll-view-btn ll-view-help" data-v="help" title="Hurtigtaster (${MOD}+/)" aria-label="Vis hurtigtaster"><span aria-hidden="true">${MOD === '⌘' ? '⌘' : 'Ctrl'}</span> Taster</button>`;
     const add = hd.querySelector('.ll-tool-btn.primary');
-    hd.insertBefore(t, add || null);
+    // Visningsvalgene ligger i én liten meny («Visning ▾»), så verktøylinjen er roligere
+    const menu = document.createElement('details'); menu.className = 'll-view-menu';
+    menu.innerHTML = '<summary class="ll-tool-btn ll-view-sum">Visning <span aria-hidden="true">▾</span></summary>';
+    menu.appendChild(t);
+    hd.insertBefore(menu, add || null);
+    document.addEventListener('click', e => { if (menu.open && !menu.contains(e.target)) menu.open = false; });
+    menu.addEventListener('keydown', e => { if (e.key === 'Escape' && menu.open){ e.preventDefault(); e.stopPropagation(); menu.open = false; menu.querySelector('summary')?.focus(); } });
     t.addEventListener('click', e=>{ const b = e.target.closest('[data-v]'); if (!b) return;
       const v = b.dataset.v;
       if (v === 'syl'){ llPrefs.syl = !llPrefs.syl; LS.set('mv_ll_syl', llPrefs.syl?'1':'0'); drawAllSyllables(); }

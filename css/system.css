@@ -643,3 +643,17 @@ html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD
 @media (max-width: 768px){ .last-beat-cover .last-beat-cd{ transform: translateX(16%); } html body #dashLastBeat .last-beat-cover{ margin-right: 16%; } }
 @media (prefers-reduced-motion: reduce){ .last-beat-cover .last-beat-cd{ transition: none; } }
 
+/* Låtens CD med bildet trykt på etiketten: bildet dekker midtpartiet, med nav og hull i midten (som en trykt CD) */
+.mv-cd{ position: relative; }
+.mv-cd-art{ position: absolute; inset: 17%; border-radius: 50%; background: center / cover no-repeat;
+  -webkit-mask: radial-gradient(circle, transparent 0 27%, #000 28%); mask: radial-gradient(circle, transparent 0 27%, #000 28%);
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / .18); }
+.mv-cd-art::after{ content: ""; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / .22), transparent 55%); }
+/* Board-kort: CD-en er miniatyrbildet */
+#pipelineTab .pl3-bcard-thumb:has(.pl3-bcard-cd){ background: none !important; }
+#pipelineTab .pl3-bcard-cd{ width: 100%; height: 100%; }
+
+/* Integrasjoner: faresonen står alltid sist */
+#integrationsTab .content-panel{ display: flex; flex-direction: column; }
+#integrationsTab #dangerZoneCard{ order: 99; }
+
