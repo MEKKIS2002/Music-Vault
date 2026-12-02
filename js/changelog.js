@@ -14,7 +14,7 @@
         'Hver låt har sin egen sølv-CD — nye låter ruller inn i Beats med «Skriv tekst» i to døgn',
         'Pipeline: masterbåndet viser albumets fremdrift, og «Klar for release» lister låtene som ikke er 100 % ferdige',
         'Pipeline har Oversikt og Board; fremdrift endres med −/+ eller ved å skrive inn tallet',
-        'Lyric Lab: dekket er avspilleren (spilleren nederst er en smal stripe), valnøtt i lyst tema',
+        'Lyric Lab: dekket er avspilleren (spilleren nederst er en smal stripe), valnøtt i både lyst og mørkt tema',
         '«Kom i gang»: kort veiledning i fem steg, og «?» som forklarer steg, fremdrift og release',
         'Angre på det meste; det som ikke kan angres får en tydelig bekreftelse, og feilmeldinger sier hva du kan gjøre',
         'Én stegvelger overalt, og steg og fremdrift vises i albumradene',

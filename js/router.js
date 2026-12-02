@@ -109,12 +109,13 @@
     if (location.href.endsWith(url)) return;
     history.replaceState({ mvTab: tab, sub: sub || null }, '', url);
   }
+  // Fanen i nettleseren viser hva som er åpent: «Kobber · Lyric Lab · Music Vault»
+  const setName = (tab, name) => { if (name && activeTab() === tab) document.title = name + ' · ' + (label(tab) || tab) + ' · ' + TITLE; else if (activeTab() === tab) setTitle(tab); };
   const setAlbum = id => {
     setSub('albums', id ? encodeURIComponent(id) : '');
-    // Fanen i nettleseren viser albumnavnet når et album er åpent
     const st = typeof state !== 'undefined' ? state : window.state;   // state er en global «let», ikke på window
     const a = id && st && (st.albums || []).find(x => String(x.id) === String(id));
-    if (a && a.name && activeTab() === 'albums') document.title = a.name + ' · ' + TITLE; else if (activeTab() === 'albums') setTitle('albums');
+    setName('albums', a && a.name);
   };
 
   // Første visning etter innlogging: følg adressen hvis den peker på en side
@@ -144,5 +145,5 @@
     start();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
-  window.mvRouter = { goTo, slug: t => SLUG[t], setAlbum, setSub };
+  window.mvRouter = { goTo, slug: t => SLUG[t], setAlbum, setSub, setName };
 })();

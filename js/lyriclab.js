@@ -385,7 +385,7 @@
     const beatId = window.currentLyricLabBeatId;
     const beat   = beatId ? getBeat(beatId) : null;
     // Låten står i adressen (#lyric-lab/<id>), så oppdatering og lenker åpner samme låt
-    setTimeout(() => { window.mvRouter && mvRouter.setSub && mvRouter.setSub('lyriclab', beat ? encodeURIComponent(beat.id) : ''); }, 0);
+    setTimeout(() => { window.mvRouter && mvRouter.setSub && mvRouter.setSub('lyriclab', beat ? encodeURIComponent(beat.id) : ''); window.mvRouter && mvRouter.setName && mvRouter.setName('lyriclab', beat && beat.name); }, 0);
 
     if (!beat) {
       renderEmptyState(container);
@@ -765,12 +765,23 @@
     // markøren ved åpning, og ikke for knapper og menyer. Det blir smalt til du bytter låt eller side,
     // eller klikker på dekket, så ingenting hopper når du klikker utenfor teksten.
     const isText = el => !!(el && el.closest && el.closest('#llSections [contenteditable="true"], #llSections textarea, .ll-inline-sections [contenteditable="true"], .ll-inline-sections textarea'));
-    const anchored = (el, fn) => { const before = el.getBoundingClientRect().top; fn(); const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) > 1) window.scrollBy(0, shift); };
+    // Hold teksten i ro: scroll tilsvarende. Går ikke det (øverst på siden), glir teksten rolig på plass i stedet for å hoppe.
+    const anchored = (el, fn) => {
+      const before = el.getBoundingClientRect().top; fn();
+      let shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return;
+      const y0 = window.scrollY; window.scrollBy(0, shift); shift -= (window.scrollY - y0);
+      const box = document.getElementById('llSections');
+      if (Math.abs(shift) > 1 && box && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+        box.style.transition = 'none'; box.style.transform = `translateY(${-shift}px)`; void box.offsetHeight;
+        box.style.transition = 'transform .24s cubic-bezier(.2,.7,.2,1)'; box.style.transform = '';
+        setTimeout(() => { box.style.transition = ''; }, 300);
+      }
+    };
     const compact = el => { if (!document.body.classList.contains('ll-writing')) anchored(el, () => document.body.classList.add('ll-writing')); };
     window.llExpandDeck = () => document.body.classList.remove('ll-writing');
+    document.addEventListener('click', e => { if (isText(e.target)) compact(e.target); }, true);
     document.addEventListener('pointerdown', e => {
-      if (isText(e.target)) compact(e.target);
-      else if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);
+      if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);
     }, true);
     document.addEventListener('keydown', e => { if (isText(e.target) && e.key.length === 1) compact(e.target); }, true);
     document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab-btn, .mv-mob-btn')) window.llExpandDeck(); }, true);
