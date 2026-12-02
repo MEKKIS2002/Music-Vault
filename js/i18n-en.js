@@ -2201,4 +2201,7 @@
   // Kritikk 22
   I.add({ 'Dager på rad du har åpnet prosjektet': 'Days in a row you opened the project' });
   I.pat([['Åpnet {0} dager på rad', 'Opened {0} days in a row'], ['Åpnet {0} dag på rad', 'Opened {0} day in a row']]);
+  // Kritikk 23
+  I.add({ 'Fjern alle farger': 'Clear all colours', 'Notater': 'Notes' });
+  I.add({ 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du igjen i innstillingsmenyen her, under Kom i gang.': 'Tap ? wherever you see it for a short explanation. You can find this guide again in the settings menu here, under Get started.' });
 })(window.mvI18n);

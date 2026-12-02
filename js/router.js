@@ -109,7 +109,13 @@
     if (location.href.endsWith(url)) return;
     history.replaceState({ mvTab: tab, sub: sub || null }, '', url);
   }
-  const setAlbum = id => setSub('albums', id ? encodeURIComponent(id) : '');
+  const setAlbum = id => {
+    setSub('albums', id ? encodeURIComponent(id) : '');
+    // Fanen i nettleseren viser albumnavnet når et album er åpent
+    const st = typeof state !== 'undefined' ? state : window.state;   // state er en global «let», ikke på window
+    const a = id && st && (st.albums || []).find(x => String(x.id) === String(id));
+    if (a && a.name && activeTab() === 'albums') document.title = a.name + ' · ' + TITLE; else if (activeTab() === 'albums') setTitle('albums');
+  };
 
   // Første visning etter innlogging: følg adressen hvis den peker på en side
   let started = false;

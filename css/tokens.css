@@ -50,6 +50,7 @@
   --info:            #bfb2a6;
   --stage-idea:      #8b8794;   /* pipeline-stadier med egen farge */
   --stage-writing:   #a78bfa;
+  --stage-record:    #6fb3b0;   /* støvete turkis — innspilling */
   --stage-master:    #d4a94e;   /* messinggull — skiller Master fra Mix (rust) */
 
   /* ── RGB-tripler for gjennomsiktighet: rgb(var(--ink-rgb) / .12) ───── */
@@ -168,6 +169,7 @@
   --info:            #5e5148;
   --stage-idea:      #625f6b;
   --stage-writing:   #6247b8;
+  --stage-record:    #2f7472;
   --stage-master:    #8a6416;
   --warn:            #a65a1e;
 

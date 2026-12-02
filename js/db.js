@@ -1217,7 +1217,7 @@ function renderAlbumBeats(beats,mode,customEl){
             <div style="display:flex;align-items:center;gap:8px;min-width:0;flex:1">
               <span style="font-size:11px;color:rgb(var(--ink-rgb) / calc(.25 + (1 - .25) * var(--ink-boost)));font-variant-numeric:tabular-nums;font-weight:700;flex-shrink:0">${String(idx+1).padStart(2,'0')}</span>
               <div class="ab-title" id="abt-${b.id}" style="min-width:0;flex:1">${esc(b.name)}</div>
-              ${listMode==="album"&&window.mvStages?(()=>{const s=mvStages.of(b);return `<span class="ab-stage" style="--stage-c:${s.color}" title="Låtens steg og fremdrift"><i aria-hidden="true"></i>${esc(s.label)} · ${mvStages.fmt(mvStages.pct(b))}</span>`;})():""}
+              ${listMode==="album"&&window.mvStages?(()=>{const s=mvStages.of(b);return `<span class="ab-stage" style="--stage-c:${s.color}" title="Låtens steg"><i aria-hidden="true"></i>${esc(s.label)}</span>`;})():""}
               <span class="ab-playcount${(Number(b.playCount)||0)?'':' empty'}" data-pc-id="${b.id}" title="${esc(playCountTitle(b))}"><span class="ic ic-headphones" aria-hidden="true"></span> ${Number(b.playCount)||0}</span>
               ${(window.mvUploaderName?mvUploaderName(b):b.uploadedBy)?`<span class="ab-uploader" style="font-size:10px;font-weight:700;letter-spacing:.06em;color:var(--accent-ink);opacity:.8;white-space:nowrap"><span class="ic ic-user" aria-hidden="true"></span> ${esc((window.mvUploaderName?mvUploaderName(b):b.uploadedBy))}</span>`:''}
             </div>
@@ -1230,7 +1230,7 @@ function renderAlbumBeats(beats,mode,customEl){
           </div>
           <div class="ab-stars" onclick="event.stopPropagation()">${stars}</div>
           ${listMode==="album"?`<div class="progress-wrap" onclick="event.stopPropagation()">
-            <div class="progress-label"><span>Fremdrift</span><strong id="abidone-${b.id}">${b.done||0}%</strong><button type="button" class="ab-progress-edit" aria-controls="abirange-${b.id}" aria-expanded="false" onclick="mvToggleProgressEdit(this,'${b.id}')">Endre</button></div>
+            <div class="progress-label"><span>Fremdrift</span><strong id="abidone-${b.id}">${window.mvStages?mvStages.fmt(b.done||0):(b.done||0)+'%'}</strong><button type="button" class="ab-progress-edit" aria-controls="abirange-${b.id}" aria-expanded="false" onclick="mvToggleProgressEdit(this,'${b.id}')">Endre</button></div>
             <input type="range" class="ab-progress-range" id="abirange-${b.id}" min="0" max="100" value="${b.done||0}" style="--pct:${b.done||0}%" disabled aria-label="Fremdrift for ${esc(b.name)}" oninput="setAlbumBeatDone('${b.id}',this.value)">
           </div>`:""}
         </div>
@@ -1530,7 +1530,7 @@ function setAlbumBeatRating(id,r){
 function setAlbumBeatDone(id,val){
   const b=state.beats.find(x=>x.id===id);if(!b)return;
   b.done=clamp(val);saveState();
-  const lbl=document.getElementById(`abidone-${id}`);if(lbl)lbl.textContent=b.done+"%";
+  const lbl=document.getElementById(`abidone-${id}`);if(lbl)lbl.textContent=window.mvStages?mvStages.fmt(b.done||0):b.done+"%";
   // V11: one combined bar — the range input itself shows the fill via --pct.
   const rng=document.getElementById(`abirange-${id}`);if(rng){rng.value=b.done;rng.style.setProperty('--pct',b.done+'%');}
 }
