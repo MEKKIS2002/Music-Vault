@@ -667,3 +667,6 @@ html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD
 #integrationsTab .integr-title{ margin-bottom: 8px; }
 .mv-danger-actions{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
 
+/* Beats: coveret dekker CD-en helt i hvile (tett bakgrunn også for låter uten cover og gjennomsiktige bilder) */
+.bl-cover .bl-cover-img, .bl-cover .bl-cover-ph{ background-color: var(--raised) !important; }
+
