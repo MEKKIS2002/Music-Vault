@@ -13,11 +13,11 @@
 
 :root{
   /* ── Grunnflater ────────────────────────────────────────────────────── */
-  --bg:              #181615;   /* appens bunn (Studio × Platebutikken) */
-  --surface-1:       #211d1a;   /* panel / kort  (= --panel) */
-  --surface-2:       #2a231e;   /* hevet: hover  (= --raised) */
+  --bg:              #1a1512;   /* appens bunn (Studio × Platebutikken) — varm «studio om natten» */
+  --surface-1:       #241d18;   /* panel / kort  (= --panel) */
+  --surface-2:       #2d241d;   /* hevet: hover  (= --raised) */
   --surface-3:       #33291f;   /* aktiv / trykket */
-  --surface-sunken:  #141210;   /* innfelt: felt, bølgeform */
+  --surface-sunken:  #15110e;   /* innfelt: felt, bølgeform */
 
   /* ── Linjer ─────────────────────────────────────────────────────────── */
   /* Én hårstrek til alt. --line-strong kun der noe MÅ avgrenses tydelig. */
@@ -190,7 +190,7 @@
 /* Låseskjermen er et mørkt vinyl-motiv — den holder seg mørk i lys modus. */
 :root[data-theme="light"] #lockScreen{
   color-scheme: dark;
-  --bg:#181615; --surface-1:#211d1a; --surface-2:#2a231e; --surface-3:#33291f; --surface-sunken:#141210;
+  --bg:#1a1512; --surface-1:#241d18; --surface-2:#2d241d; --surface-3:#33291f; --surface-sunken:#15110e;
   --line:#40362f; --line-strong:#897567;
   --text:#f4eadc; --muted:#bfb2a6; --faint:#a89a8d;
   --accent2:#f0a579; --accent2-rgb:240 165 121; --accent-soft:#39271e;

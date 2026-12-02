@@ -435,7 +435,7 @@
           </span>
         </div>
         <div class="pl3-card-actions">
-          ${pct < 100 ? `<button class="pl3-cardbtn pl3-mark-done" onclick="plSaveBeat('${esc(b.id)}',100)"><span class="ic ic-check" aria-hidden="true"></span> Marker som 100 % ferdig</button>` : ''}
+          ${pct < 100 ? `<button class="pl3-cardbtn ghost pl3-mark-done" onclick="plSaveBeat('${esc(b.id)}',100)"><span class="ic ic-check" aria-hidden="true"></span> Marker som 100 % ferdig</button>` : ''}
           <button class="pl3-cardbtn ghost pl3-open-lab" onclick="plOpenLyric('${esc(b.id)}')"><span class="ic ic-pen" aria-hidden="true"></span> Åpne i Lyric Lab</button>
         </div>
       </div>`;

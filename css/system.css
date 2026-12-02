@@ -490,6 +490,7 @@ html body #_toast.is-hiding{ transition: transform .18s cubic-bezier(.4,0,1,1), 
   display: block; aspect-ratio: 1; border-radius: 50%;
   background:
     radial-gradient(circle, rgb(255 255 255 / .55) 0 15.5%, var(--cd-hub, rgb(190 198 206 / .55)) 16% 22%, transparent 22.5%),
+    radial-gradient(circle, transparent 0 23%, var(--cd-label, transparent) 23.5% 34%, transparent 34.5%),
     radial-gradient(circle, transparent 0 46%, rgb(255 255 255 / .18) 46.5% 47.5%, transparent 48% 97%, rgb(0 0 0 / .18) 98%),
     radial-gradient(circle, transparent 0 calc(var(--cd-burn, 72%) - .8%), rgb(0 0 0 / .07) var(--cd-burn, 72%), transparent calc(var(--cd-burn, 72%) + .8%)),
     radial-gradient(circle, transparent 0 22.5%, var(--cd-tint, transparent) 23% 97%),
@@ -600,9 +601,45 @@ body.mv-solo .ab-uploader{ display: none !important; }
 .album-stage-legend span{ display: inline-flex; align-items: center; gap: 6px; }
 .album-stage-legend i{ width: 8px; height: 8px; border-radius: 50%; }
 
-/* Kortvisning i albumet: CD-en erstatter et gjentatt albumcover (bare i kortvisning; rader viser coveret) */
+/* I albumet: låtens CD i stedet for albumcoveret (kort og rader) */
 .ab-cd-face{ display: none; }
-.album-beat-grid .ab-cover-wrap:has(.ab-cd-face){ display: grid; place-items: center; background: rgb(var(--ink-rgb) / .04); }
-.album-beat-grid .ab-cd-face{ display: block; width: 72%; }
-.album-beat-grid .ab-cd-face ~ .ab-cover, .album-beat-grid .ab-cd-face ~ .ab-cover-ph{ display: none !important; }
+#albumBeatList .ab-cover-wrap:has(.ab-cd-face){ display: grid; place-items: center; background: rgb(var(--ink-rgb) / .04); }
+#albumBeatList .ab-cd-face{ display: block; width: 72%; }
+#albumBeatList.album-beat-listmode .ab-cd-face{ width: 88%; }
+#albumBeatList .ab-cd-face ~ .ab-cover, #albumBeatList .ab-cd-face ~ .ab-cover-ph{ display: none !important; }
+
+/* «Hva er nytt»: eget vindu */
+.mv-cl-card{ width: min(560px, 100%); max-height: min(80vh, 720px); display: flex; flex-direction: column; padding: 0 !important; }
+.mv-cl-hd{ display: flex; align-items: center; justify-content: space-between; padding: 18px 22px 12px; border-bottom: 1px solid var(--line); }
+.mv-cl-hd h2{ margin: 0 !important; }
+.mv-cl-x{ all: unset; cursor: pointer; width: 32px; height: 32px; display: grid; place-items: center; border-radius: 8px; color: var(--muted); }
+.mv-cl-x:hover{ background: rgb(var(--ink-rgb) / .08); color: var(--text); }
+.mv-cl-x:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+.mv-cl-body{ overflow: auto; padding: 8px 22px 20px; }
+.mv-cl-ver{ border-bottom: 1px solid var(--line); padding: 12px 0; }
+.mv-cl-ver > summary, .mv-cl-older > summary{ cursor: pointer; list-style: none; display: flex; align-items: baseline; gap: 10px; }
+.mv-cl-ver > summary::-webkit-details-marker, .mv-cl-older > summary::-webkit-details-marker{ display: none; }
+.mv-cl-v{ font-weight: 800; color: var(--accent-ink); font-variant-numeric: tabular-nums; }
+.mv-cl-d{ margin-left: auto; color: var(--muted); font-size: 13px; white-space: nowrap; }
+.mv-cl-ver ul{ margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: 14px; line-height: 1.5; }
+.mv-cl-older{ padding: 14px 0 0; }
+.mv-cl-older > summary{ color: var(--muted); font-weight: 700; font-size: 14px; }
+
+/* Integrasjoner: opplasting som vanlig knapp; faresone for sletting; ekstra «Logg ut» fjernet (den står i tannhjulet) */
+.mv-file-btn{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; width: 100%; }
+.mv-danger-zone{ border-color: rgb(var(--danger-rgb) / .35) !important; }
+.mv-danger-zone h2{ color: var(--danger); }
+#integrationsTab .ghost-btn.danger{ color: var(--danger) !important; border-color: rgb(var(--danger-rgb) / .45) !important; }
+#adminLogoutBtn{ display: none !important; }
+
+/* Hjem, «Fortsett der du slapp»: låtens CD stikker ut bak coveret (som i Lyric Lab) */
+.last-beat-cover{ position: relative; overflow: visible !important; }
+.last-beat-cover .last-beat-sleeve{ position: relative; z-index: 1; width: 100%; height: 100%; border-radius: inherit; overflow: hidden;
+  display: grid; place-items: center; background: var(--raised); box-shadow: 4px 0 10px -4px rgb(0 0 0 / .45); }
+.last-beat-cover .last-beat-sleeve img{ width: 100%; height: 100%; object-fit: cover; display: block; }
+.last-beat-cover .last-beat-cd{ position: absolute; z-index: 0; top: 6%; left: 6%; width: 88%; transform: translateX(20%); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
+.dash-last-beat:hover .last-beat-cd, .last-beat-card:hover .last-beat-cd, #dashLastBeat:hover .last-beat-cd{ transform: translateX(26%) rotate(18deg); }
+html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD-en, så den ikke dekker tittelen */
+@media (max-width: 768px){ .last-beat-cover .last-beat-cd{ transform: translateX(16%); } html body #dashLastBeat .last-beat-cover{ margin-right: 16%; } }
+@media (prefers-reduced-motion: reduce){ .last-beat-cover .last-beat-cd{ transition: none; } }
 
