@@ -744,8 +744,23 @@
 
   window.llToggleSectionMenu = function(id) {
     document.querySelectorAll('.ll-section-menu.open').forEach(m=>{ if(m.id!==`llmenu-${id}`) m.classList.remove('open'); });
-    document.getElementById(`llmenu-${id}`)?.classList.toggle('open');
+    const menu = document.getElementById(`llmenu-${id}`); if (!menu) return;
+    menu.classList.remove('up');
+    menu.classList.toggle('open');
+    // Åpne oppover hvis menyen ellers havner under spilleren nederst
+    if (menu.classList.contains('open')) {
+      const bp = document.getElementById('bottomPlayer');
+      const limit = (bp && bp.offsetParent) ? bp.getBoundingClientRect().top : innerHeight;
+      if (menu.getBoundingClientRect().bottom > limit - 8) menu.classList.add('up');
+    }
   };
+  // Mens du skriver i en seksjon krymper dekket (bare avspilling og bølgeform), så teksten får plass
+  if (!window._llWritingBound) {
+    window._llWritingBound = true;
+    const inSections = el => !!(el && el.closest && el.closest('#llSections, .ll-inline-sections'));
+    document.addEventListener('focusin', e => { if (inSections(e.target)) document.body.classList.add('ll-writing'); });
+    document.addEventListener('focusout', () => setTimeout(() => { if (!inSections(document.activeElement)) document.body.classList.remove('ll-writing'); }, 0));
+  }
   // Only add the close-listener once
   if (!window._llMenuListenerAttached) {
     window._llMenuListenerAttached = true;

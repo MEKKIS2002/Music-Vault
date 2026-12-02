@@ -787,6 +787,7 @@
     w.querySelector('[data-close]').focus();
   };
 
+  // Endringsloggen vises i «Hva er nytt»-vinduet (tannhjulet); den legges ikke lenger inn i Integrasjoner
   function install() {
     const panel = document.querySelector('#integrationsTab .content-panel');
     if (!panel || document.getElementById('changelogPanel')) return;
@@ -815,9 +816,6 @@
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('.tab-btn[data-tab="integrations"]')) setTimeout(install, 80);
   });
 
-  if (document.readyState !== 'loading') setTimeout(install, 800);
-  else document.addEventListener('DOMContentLoaded', () => setTimeout(install, 800));
 })();

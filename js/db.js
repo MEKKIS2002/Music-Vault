@@ -688,7 +688,7 @@ function renderDashboard(){
       const pct=pB.length?Math.round(pB.reduce((s,b)=>s+Number(b.done||0),0)/pB.length):0;
       const col=mvPctColor(pct);
       const count=pB.length;
-      const cover=p.cover?`<img src="${esc(p.cover)}" alt="" style="width:100%;height:100%;object-fit:cover">`:`<span style="font-size:28px">${isAlbum?'<span class="ic ic-disc" aria-hidden="true"></span>':'<span class="ic ic-cassette" aria-hidden="true"></span>'}</span>`;
+      const cover=p.cover?`<img src="${esc(p.cover)}" alt="" style="width:100%;height:100%;object-fit:cover">`:(isAlbum?'<span class="dash-mini-vinyl" aria-hidden="true"></span>':'<span class="dash-mini-cassette" aria-hidden="true"><span class="ic ic-cassette"></span></span>');
       // Uten cover: prosjektets egen farge (kassettfargen for mixtapes) i stedet for en grå rute
       const tint=!p.cover&&p.color?` style="background:linear-gradient(135deg,${esc(p.color)},color-mix(in srgb,${esc(p.color)} 55%,#000))"`:'';
       // Mixtapes har ingen steg → ingen prosent. Album på 0 % sier «ikke startet», ikke «0%».

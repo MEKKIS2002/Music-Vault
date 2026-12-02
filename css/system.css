@@ -639,8 +639,7 @@ body.mv-solo .ab-uploader{ display: none !important; }
 .last-beat-cover .last-beat-sleeve img{ width: 100%; height: 100%; object-fit: cover; display: block; }
 .last-beat-cover .last-beat-cd{ position: absolute; z-index: 0; top: 6%; left: 6%; width: 88%; transform: translateX(20%); transition: transform .5s cubic-bezier(.16, 1, .3, 1); }
 .dash-last-beat:hover .last-beat-cd, .last-beat-card:hover .last-beat-cd, #dashLastBeat:hover .last-beat-cd{ transform: translateX(26%) rotate(18deg); }
-html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD-en, så den ikke dekker tittelen */
-@media (max-width: 768px){ .last-beat-cover .last-beat-cd{ transform: translateX(16%); } html body #dashLastBeat .last-beat-cover{ margin-right: 16%; } }
+@media (max-width: 768px){ .last-beat-cover .last-beat-cd{ transform: translateX(16%); } }
 @media (prefers-reduced-motion: reduce){ .last-beat-cover .last-beat-cd{ transition: none; } }
 
 /* Låtens CD med bildet trykt på etiketten: bildet dekker midtpartiet, med nav og hull i midten (som en trykt CD) */
@@ -669,4 +668,19 @@ html body #dashLastBeat .last-beat-cover{ margin-right: 22%; }   /* plass til CD
 
 /* Beats: coveret dekker CD-en helt i hvile (tett bakgrunn også for låter uten cover og gjennomsiktige bilder) */
 .bl-cover .bl-cover-img, .bl-cover .bl-cover-ph{ background-color: var(--raised) !important; }
+
+/* Integrasjoner: luft mellom kortene */
+#integrationsTab .content-panel{ gap: 16px; }
+/* Hjem, «Siste prosjekter» uten cover: album som vinyl, mixtape som kassett */
+.dash-mini-vinyl{ width: 74%; aspect-ratio: 1; border-radius: 50%; display: block; margin: auto;
+  background: radial-gradient(circle, var(--accent) 0 17%, #1a1411 17.5% 19%, transparent 19.5%), repeating-radial-gradient(circle, #141010 0 1.4px, #221a15 1.6px 3px), #141010;
+  box-shadow: 0 6px 14px -6px rgb(0 0 0 / .6); }
+.dash-mini-cassette{ display: grid; place-items: center; width: 100%; height: 100%; }
+.dash-mini-cassette .ic{ width: 56%; height: 56%; background-color: rgb(255 255 255 / .9); }
+/* «Fortsett der du slapp»: CD-en stikker lenger ut så etiketten synes; teksten flyttes tilsvarende */
+html body #dashLastBeat .last-beat-cover .last-beat-cd{ transform: translateX(32%); }
+html body #dashLastBeat:hover .last-beat-cover .last-beat-cd{ transform: translateX(38%) rotate(18deg); }
+html body #dashLastBeat .last-beat-info{ padding-left: clamp(2.2rem, 4.4vw, 3.6rem); }
+@media (max-width: 768px){ html body #dashLastBeat .last-beat-info{ padding-left: 1.6rem; } }
+@media (max-width: 768px){ html body #dashLastBeat .last-beat-cover .last-beat-cd{ transform: translateX(22%); } }
 

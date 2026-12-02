@@ -464,3 +464,8 @@
 #pipelineTab .pl3-bcard-step:hover{ text-decoration: underline; text-underline-offset: 3px; }
 #pipelineTab :is(button.pl3-bcard-name, .pl3-bcard-step):focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 3px; }
 
+
+/* Board: stegvelgeren vises på kortet du er på (mus eller tastatur) — kolonnen viser allerede steget. Alltid synlig på berøring. */
+@media (hover: hover){
+  #pipelineTab .pl3-bcard:not(:hover):not(:focus-within) .pl3-bcard-stage{ visibility: hidden; height: 0; margin: 0; overflow: hidden; }
+}
