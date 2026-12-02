@@ -197,7 +197,7 @@
             <span>•</span>
             <span>${(()=>{const s=beats.reduce((t,b)=>t+Number(b.duration||0),0);const m=Math.floor(s/60),sec=Math.floor(s%60);return s>0?m+':'+String(sec).padStart(2,'0'):'--:--';})()}</span>
             <span>•</span>
-            <span>${avg}% ferdig</span>
+            <span>${avg} % ferdig</span>
           </p>
           <div class="album-detail-actions">
             ${beats.length ? `<button class="primary-btn" id="playAlbumBtn" onclick="playAlbumFromStart('${album.id}')"><span class="ic ic-play" aria-hidden="true"></span> Spill fra start</button>` : ''}
@@ -798,7 +798,7 @@ loadComments();
     set('favCount',mixtapeBeats.filter(b=>b.favorite).length);
     set('demoCount',albumDemos.length);
     const avg=albumDemos.length?Math.round(albumDemos.reduce((s,d)=>s+Number(d.done||0),0)/albumDemos.length):0;
-    set('avgDone',avg+'%');
+    set('avgDone',window.mvStages?mvStages.fmt(avg):avg+'%');
   };
 
   function withFilteredCollections(kind,fn){
