@@ -735,3 +735,27 @@ input.ab-progress-range[style*="--range-c"]::-moz-range-progress{ background: va
 .mv-updlg-warn{ margin: 0 !important; padding: 8px 12px; border-radius: var(--radius, 10px); background: color-mix(in srgb, var(--warn, #f0a579) 16%, transparent); color: var(--text) !important; font-size: 14px !important; }
 
 .mv-updlg-f[hidden], .mv-updlg-warn[hidden]{ display: none !important; }
+
+/* Integrasjoner: tre grupper og faresonen nederst, én kolonne med lik overskriftsstil */
+#integrationsTab .integr-groups{ display: grid; gap: clamp(1.5rem, 3vw, 2.25rem); max-width: 64rem; }
+#integrationsTab .integr-group-t{ margin: 0 0 .75rem; font-size: 12px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+#integrationsTab .integr-group-body{ display: grid !important; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 16px !important; padding: 0 !important; background: transparent !important; border: 0 !important; align-items: start; }
+#integrationsTab .integr-group-body > .settings-card{ margin: 0 !important; }
+#integrationsTab .settings-card h2, #integrationsTab .r2-widget-title{ font-family: var(--font-display, Georgia, serif) !important; font-size: 1.25rem !important; font-weight: 400 !important; letter-spacing: 0 !important; text-transform: none !important; color: var(--text) !important; display: flex; align-items: center; gap: .5rem; margin: 0 0 .4rem !important; }
+#integrationsTab .settings-card h2 .ic{ width: 18px; height: 18px; color: var(--muted); }
+#integrationsTab #backupCard > div, #integrationsTab #urlCard .input-group{ margin-top: 10px; }
+#integrationsTab .integr-group-danger{ padding: 0 !important; background: transparent !important; border: 0 !important; }
+
+/* Tannhjulmenyen: label-medlemskap under brukernavnet (ikke ved «Logg ut») */
+.mv-gear-label{ align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13px; color: var(--muted); }
+.mv-gear-label b{ color: var(--text); font-weight: 700; }
+.mv-gear-label-leave{ all: unset; cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); padding: 2px 6px; border-radius: 6px; }
+.mv-gear-label-leave:hover{ color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, transparent); }
+.mv-gear-label-leave:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+#integrationsTab .integr-title{ margin-bottom: 1.25rem !important; }
+#integrationsTab .settings-card{ min-width: 0; overflow-wrap: anywhere; }
+#integrationsTab .settings-card button, #integrationsTab .settings-card label.ghost-btn{ max-width: 100%; white-space: normal !important; height: auto !important; min-height: 40px; text-align: left; }
+.mv-gear-label{ flex-wrap: wrap; }
+
+.mv-gear-label{ flex-direction: column; align-items: flex-start !important; gap: 4px !important; white-space: normal; }
+.mv-gear-label-leave{ margin-left: -6px; }

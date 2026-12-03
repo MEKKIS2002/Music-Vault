@@ -83,6 +83,7 @@
     if (!secs.length) return hasLyrics(b) ? 'skrevet' : '0 seksjoner';
     return `${secs.filter(s => s.done || (s.text && s.text.trim())).length}/${secs.length} seksjoner`;
   }
+  window.plNextStep = b => { try { return nextStep(b); } catch (e) { return null; } };   // brukes av «Neste» på Hjem
   function nextStep(b) {
     const i = flowIndex(b);
     if (i >= 5) return null;                                            // Ferdig — ingen oppgave

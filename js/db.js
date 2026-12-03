@@ -699,15 +699,20 @@ function renderDashboard(){
   }
   const lastEl=document.getElementById('dashLastBeat');
   if(lastEl){
+    // «Neste»: låten du sist jobbet med — eller, er den ferdig, den nyeste som ikke er ferdig
     const lastId=sessionStorage.getItem('mv_last_beat');
+    const notDone=x=>(Number(x.done)||0)<100;
     const b=lastId?beats.find(x=>x.id===lastId):null;
-    const recent=b||beats.slice().sort((a,b2)=>(b2.createdAt||b2.id||0)-(a.createdAt||a.id||0))[0];
+    const byNew=beats.slice().sort((a,b2)=>(b2.createdAt||b2.id||0)-(a.createdAt||a.id||0));
+    const recent=(b&&notDone(b)?b:null)||byNew.find(notDone)||b||byNew[0];
+    const step=recent&&typeof window.plNextStep==='function'?window.plNextStep(recent):null;
+    const isLyr=step&&step.kind==='lyrics';
     if(recent){
       const cover=recent.cover?`<img src="${esc(recent.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:'<span style="font-size:36px"><span class="ic ic-music" aria-hidden="true"></span></span>';
       const dur=recent.duration?Math.floor(recent.duration/60)+':'+String(Math.floor(recent.duration%60)).padStart(2,'0'):'';
       const meta=[recent.bpm?recent.bpm+' BPM':'',recent.key||'',dur].filter(Boolean).join(' · ');
       lastEl.dataset.cmBeat=recent.id;
-      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdHtml?mvCdHtml(recent,'last-beat-cd'):''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();openInLyricLab('${recent.id}')"><span class="ic ic-pen" aria-hidden="true"></span> Åpne i Lyric Lab</button></div></div>`;
+      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdHtml?mvCdHtml(recent,'last-beat-cd'):''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();${isLyr?`mvWriteLyrics('${recent.id}')`:`openInLyricLab('${recent.id}')`}"><span class="ic ic-pen" aria-hidden="true"></span> ${isLyr?esc(step.txt):'Åpne i Lyric Lab'}</button></div>${step&&!isLyr?`<div class="last-beat-next"><span>Neste steg</span> ${esc(step.txt)}${step.why?` <small>· ${esc(step.why)}</small>`:''}</div>`:''}</div>`;
     } else {lastEl.innerHTML='<div class="dash-empty">Ingen låter enn\u00e5.</div>';}
   }
   const actEl=document.getElementById('dashActivity');
