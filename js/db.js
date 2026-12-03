@@ -510,6 +510,9 @@ async function createBeatFromFileIDB(file){
   const b={id:uid(),name:file.name.replace(/\.[^/.]+$/,""),url:"",source:"local",favorite:false,lyrics:"",rating:0,cover:"",done:0,createdAt:Date.now()};
   await audioDB.save(b.id,file);
   b.url=b.id+":idb";
+  // Lengde fra filen med en gang (vises i Beats; før ble den bare lagret når låten ble spilt)
+  try{ b.duration=await new Promise(res=>{ const u=URL.createObjectURL(file), a=new Audio(); a.preload='metadata';
+    const end=v=>{ URL.revokeObjectURL(u); res(v); }; a.onloadedmetadata=()=>end(isFinite(a.duration)&&a.duration>0?a.duration:0); a.onerror=()=>end(0); setTimeout(()=>end(0),8000); a.src=u; })||undefined; }catch(e){}
   await mvApplyBpm(b,{file,name:file.name});
   // Cover/toneart fra filen, ellers analyse av lyden (analysis.js) — i bakgrunnen
   if(window.mvAnalysis)setTimeout(()=>window.mvAnalysis.enrich(b,file).catch(()=>{}),400);
@@ -1291,7 +1294,7 @@ function renderAlbumBeats(beats,mode,customEl){
   // (ofte en kopi per låt) gjentatt på hvert kort.
   const _albArt=listMode==="album"&&typeof currentAlbumId!=="undefined"?((state.albums.find(a=>a.id===currentAlbumId)||{}).cover||""):"";
   el.innerHTML=hint+beats.map((b,idx)=>{
-    const _cd=listMode==="album"&&window.mvCdHtml?mvCdHtml(b,'ab-cd-face',b.cover||_albArt):"";
+    const _cd=listMode==="album"&&window.mvCdHtml?mvCdHtml(b,'ab-cd-face',b.cover||_albArt,{track:idx+1,ring:window.mvStages?mvStages.of(b).color:''}):"";
     const coverHtml=_cd+(b.cover
       ?`<img class="ab-cover" src="${esc(b.cover)}" alt="${esc(b.name)}" draggable="false">`
       :`<div class="ab-cover-ph" draggable="false" style="user-select:none;-webkit-user-select:none"><span class="ic ic-music" aria-hidden="true"></span></div>`);

@@ -95,9 +95,13 @@
   };
   // Låtens CD med bildet trykt på etiketten (låtens cover, ellers albumets) — samme «ansikt» overalt
   const cssUrl = u => String(u).replace(/["'\\()\s]/g, c => '%' + c.charCodeAt(0).toString(16).padStart(2, '0'));
-  window.mvCdHtml = function(b, cls, art){
+  // opts.track: spornummer trykt på platen; opts.ring: kant i låtens stegfarge (i albumet, der coverne ofte er like)
+  window.mvCdHtml = function(b, cls, art, opts){
     if (!b) return '';
     const pic = art || b.cover || '';
-    return `<span class="mv-cd ${cls || ''}" aria-hidden="true" style="${window.mvCdStyle(b.id)}">${pic ? `<i class="mv-cd-art" style="background-image:url('${cssUrl(pic)}')"></i>` : ''}</span>`;
+    const o = opts || {};
+    const ring = o.ring ? `<i class="mv-cd-ring" style="--cd-ring:${o.ring}"></i>` : '';
+    const no = o.track ? `<b class="mv-cd-no">${String(o.track).padStart(2, '0')}</b>` : '';
+    return `<span class="mv-cd ${cls || ''}" aria-hidden="true" style="${window.mvCdStyle(b.id)}">${pic ? `<i class="mv-cd-art" style="background-image:url('${cssUrl(pic)}')"></i>` : ''}${ring}${no}</span>`;
   };
 })();
