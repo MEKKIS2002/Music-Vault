@@ -2221,4 +2221,8 @@
     'Du har endringer som ikke er lagret. Trykk Escape igjen for å forkaste dem, eller Lagre.': 'You have unsaved changes. Press Escape again to discard them, or Save.' });
   I.add({ 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».': 'Press here and choose an audio file. Fix the name if you like, then press “Save and write lyrics”.',
     '+ Ny ▾': '+ New ▾', 'Lag nytt album eller ny mixtape': 'Create a new album or mixtape', 'Nytt album': 'New album', 'Ny mixtape': 'New mixtape' });
+  // Integrasjoner i grupper, «Neste» på Hjem, label i tannhjulet
+  I.add({ 'Neste': 'Next', 'Påminnelser': 'Reminders', 'Neste steg': 'Next step', 'Konto, lagring og synk': 'Account, storage and sync', 'Verktøy': 'Tools', 'Tilkoblinger': 'Connections',
+    'Sikkerhetskopi': 'Backup', 'Last ned alt som en fil, eller hent det inn igjen.': 'Download everything as a file, or bring it back in.', 'Legg til via URL': 'Add by URL',
+    'Legg til en låt som ligger på nett, med lenke til lydfilen.': 'Add a song that lives online, with a link to the audio file.', 'Medlem av': 'Member of', 'Forlat …': 'Leave …', 'Faresone': 'Danger zone' });
 })(window.mvI18n);

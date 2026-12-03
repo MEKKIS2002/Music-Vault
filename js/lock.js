@@ -374,6 +374,8 @@ function injectUserCorner(role){
         <div class="mv-gear-header">
           <div class="mv-gear-username">${username}</div>
           ${!isAdmin ? '<div class="mv-gear-pkg">'+pkgLabel+'</div>' : ''}
+          <!-- Label-medlemskap står her, langt fra «Logg ut»; å forlate krever bekreftelse -->
+          <div id="mvGearLabelItem" class="mv-gear-label" style="display:none"><span>Medlem av <b id="mvGearLabelName"></b></span><button type="button" class="mv-gear-label-leave" onclick="mvGearLeaveLabel()">Forlat …</button></div>
         </div>
         <div class="mv-gear-divider"></div>
         <div id="mvGearAppearance" class="mv-gear-appearance"></div>
@@ -381,11 +383,6 @@ function injectUserCorner(role){
         <button class="mv-gear-item" onclick="window.mvStartTour&&mvStartTour()"><span class="ic ic-bolt" aria-hidden="true"></span> Kom i gang</button>
         <button class="mv-gear-item" onclick="window.mvShowChangelog&&mvShowChangelog()"><span class="ic ic-list" aria-hidden="true"></span> Hva er nytt</button>
         <button class="mv-gear-item" onclick="mvLogout()"><span class="ic ic-logout" aria-hidden="true"></span> Logg ut</button>
-        <!-- «Forlat label» er en alvorlig handling: egen seksjon nederst, adskilt fra «Logg ut» -->
-        <div id="mvGearLabelItem" style="display:none">
-          <div class="mv-gear-divider"></div>
-          <button class="mv-gear-item mv-gear-danger" onclick="mvGearLeaveLabel()">Forlat label</button>
-        </div>
       </div>
     </div>`);
 
@@ -467,7 +464,8 @@ window.mvToggleGearMenu = function(e){
 window.mvUpdateGearMenu = function(labelId, labelName){
   const item = document.getElementById('mvGearLabelItem');
   if(!item) return;
-  item.style.display = 'block';
+  item.style.display = 'flex';
+  const nm = document.getElementById('mvGearLabelName'); if (nm) nm.textContent = labelName || 'label';
   item.querySelector('button').onclick = () => window.leaveLabel(labelId, labelName);
 };
 
