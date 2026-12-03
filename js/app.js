@@ -869,6 +869,7 @@ loadComments();
     const item=(arr||[]).find(x=>x.id===id);
     if(!item)return;
     item.archived=!item.archived;
+    if(item.archived&&type!=='album'&&type!=='mixtape'&&typeof window.mvUnpublishBeat==='function') window.mvUnpublishBeat(item.id);   // arkivert = ikke offentlig
     saveState();
     renderAll();
     if(isArchiveTab())renderArchiveView();

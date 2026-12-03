@@ -361,8 +361,16 @@
     if(typeof saveState==='function') saveState();
     llRefreshMeta();
   };
+  // BPM og toneart i det smale dekket, så de ikke forsvinner mens du skriver
+  function llMiniInfo(beat){
+    if(!beat) return '';
+    const bpm = Number(beat.bpm)>0 ? esc(String(Math.round(beat.bpm)))+' BPM' : '– BPM';
+    const key = beat.key ? esc(llKeyLabel(beat.key)) : 'Ingen toneart';
+    return `<span>${bpm}</span><span class="ll-dot" aria-hidden="true">·</span><span>${key}</span>`;
+  }
   window.llRefreshMeta = function(){
     const beat = getBeat(window.currentLyricLabBeatId); const el = document.getElementById('llSongMeta');
+    { const mi = document.getElementById('llDeckMiniInfo'); if (mi && beat) mi.innerHTML = llMiniInfo(beat); }
     try { refreshConsole(beat); } catch(e) {}
     if(!beat || !el) return;
     const bits = [beat.source ? 'prod. '+esc(beat.source) : '', Number(beat.bpm)>0 ? esc(String(beat.bpm))+' BPM' : '', beat.key ? esc(llKeyLabel(beat.key)) : '', (/\d/.test(fmtDur(beat.duration)||'') ? fmtDur(beat.duration) : ''), beat.mood ? esc(beat.mood) : ''].filter(Boolean);
@@ -461,6 +469,10 @@
       <div class="ll-deck-transport">
         <button class="ll-play-main" id="llWavePlayBtn" onclick="llWavePlay()" aria-label="Spill av / pause" title="Spill av — fra starten av markeringen når loop er på"><span class="ic ic-play" aria-hidden="true"></span></button>
         <button class="ll-deck-btn" id="llWaveLoopBtn" onclick="llToggleLoop()" title="Loop av/på — dra over bølgeformen for å markere"><span class="ic ic-refresh" aria-hidden="true"></span> Loop</button>
+      </div>
+      <div class="ll-deck-mini" aria-label="Låtinfo">
+        <button type="button" class="ll-deck-mini-info" id="llDeckMiniInfo" onclick="llExpandDeck()" title="Vis hele dekket (BPM, toneart, VU)">${llMiniInfo(beat)}</button>
+        <button type="button" class="ll-deck-mini-btn" onclick="llExpandDeck()" aria-label="Vis hele dekket">Vis dekk ▾</button>
       </div>
       <div class="ll-wave-col">
         <div id="llWaveSurfer" class="ll-wave"></div>
@@ -780,7 +792,7 @@
       pending = ok ? null : el;
     };
     addEventListener('scroll', () => { if (pending && pending.isConnected) compact(pending); }, { passive: true });
-    window.llExpandDeck = () => { pending = null; document.body.classList.remove('ll-writing'); };
+    window.llExpandDeck = () => { pending = null; if (!document.body.classList.contains('ll-writing')) return; document.body.classList.remove('ll-writing'); document.getElementById('llWavePlayBtn')?.focus({ preventScroll: true }); };
     document.addEventListener('click', e => { if (isText(e.target)) compact(e.target); }, true);
     document.addEventListener('pointerdown', e => {
       if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);

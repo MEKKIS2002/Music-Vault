@@ -721,4 +721,17 @@ input.ab-progress-range[style*="--range-c"]::-moz-range-progress{ background: va
 /* Album-kort: tittelen får alltid to linjer plass, så fremdrift og knapper står på linje i hele raden */
 .album-beat-grid:not(.album-beat-listmode) .album-beat-card:not(.expanded) .ab-title{ min-height: calc(2em * var(--lh-tight, 1.2)); }
 .fa-arrows[hidden]{ display: none !important; }
+/* «Om låten»: flere detaljer og advarsel */
+.mv-updlg-more{ border: 1px solid var(--line); border-radius: var(--radius, 10px); padding: 0; }
+.mv-updlg-more > summary{ cursor: pointer; list-style: none; padding: 10px 14px; font-weight: 700; font-size: 14px; display: flex; align-items: baseline; gap: 8px; }
+.mv-updlg-more > summary::-webkit-details-marker{ display: none; }
+.mv-updlg-more > summary::before{ content: '▸'; color: var(--muted); transition: transform .15s ease; }
+.mv-updlg-more[open] > summary::before{ transform: rotate(90deg); }
+.mv-updlg-more > summary small{ font-weight: 500; color: var(--muted); font-size: 13px; }
+.mv-updlg-more > summary:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--radius, 10px); }
+.mv-updlg-more-body{ display: grid; grid-template-columns: 1fr 1fr; gap: 14px; padding: 4px 14px 14px; }
+.mv-updlg-more-body > .mv-updlg-pub{ grid-column: 1 / -1; }
+@media (max-width: 480px){ .mv-updlg-more-body{ grid-template-columns: 1fr; } }
+.mv-updlg-warn{ margin: 0 !important; padding: 8px 12px; border-radius: var(--radius, 10px); background: color-mix(in srgb, var(--warn, #f0a579) 16%, transparent); color: var(--text) !important; font-size: 14px !important; }
 
+.mv-updlg-f[hidden], .mv-updlg-warn[hidden]{ display: none !important; }

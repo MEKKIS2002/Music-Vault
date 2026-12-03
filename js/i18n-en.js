@@ -2215,4 +2215,10 @@
   // Kritikk 26
   I.add({ 'Søk i låter …': 'Search songs …', 'Legg i mixtape': 'Add to mixtape', 'Lagre og skriv tekst': 'Save and write lyrics' });
   I.add({ 'Uthev i aksentfarge': 'Highlight in accent colour', 'Uthev i lys aksentfarge': 'Highlight in light accent colour' });
+  // Kritikk 27
+  I.add({ 'Vis dekk ▾': 'Show deck ▾', 'Vis hele dekket': 'Show the full deck', 'Vis hele dekket (BPM, toneart, VU)': 'Show the full deck (BPM, key, VU)', 'Ingen toneart': 'No key', 'Låtinfo': 'Song info' });
+  I.add({ '+ Nytt album …': '+ New album …', 'Navn på nytt album': 'New album name', 'F.eks. Sommer 2027': 'E.g. Summer 2027', 'Flere detaljer': 'More details', 'BPM, toneart, mixtape, offentlig': 'BPM, key, mixtape, public',
+    'Du har endringer som ikke er lagret. Trykk Escape igjen for å forkaste dem, eller Lagre.': 'You have unsaved changes. Press Escape again to discard them, or Save.' });
+  I.add({ 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».': 'Press here and choose an audio file. Fix the name if you like, then press “Save and write lyrics”.',
+    '+ Ny ▾': '+ New ▾', 'Lag nytt album eller ny mixtape': 'Create a new album or mixtape', 'Nytt album': 'New album', 'Ny mixtape': 'New mixtape' });
 })(window.mvI18n);

@@ -80,14 +80,14 @@ AKTIVE BRUKERE:
   <!-- tokens.css MAA lastes foerst: alle andre stilark bruker variablene derfra. -->
   <link rel="stylesheet" href="css/tokens.css?v=a89cb9f7e9">
   <link rel="stylesheet" href="css/icons.css?v=ac1e03a377">
-  <link rel="stylesheet" href="css/lyriclab.css?v=1d5274b1fc">
+  <link rel="stylesheet" href="css/lyriclab.css?v=cb153c0131">
   <link rel="stylesheet" href="css/pipeline.css?v=cfee6b0887">
   <link rel="stylesheet" href="css/main.css?v=45a17fb265">
   <link rel="stylesheet" href="css/ui.css?v=c6948254b0">
   <link rel="stylesheet" href="css/track-cards.css?v=4e5d21b447">
   <link rel="stylesheet" href="css/archive.css?v=92a5d546e0">
   <link rel="stylesheet" href="css/mixtape.css?v=b3fcaea4c5">
-  <link rel="stylesheet" href="css/docs.css?v=e32927f42c">
+  <link rel="stylesheet" href="css/docs.css?v=8f97f2206d">
   <link rel="stylesheet" href="css/player.css?v=772775ccbf">
   <!-- Mobile/phone layout — must load LAST so it overrides desktop rules -->
   <!-- refine.css nest sist: flat-uttrykket overstyrer de gamle rammene.
@@ -95,9 +95,9 @@ AKTIVE BRUKERE:
   <link rel="stylesheet" href="css/refine.css?v=aca3e09523">
   <!-- home.css er et sidespesifikt lag OPPÅ refine.css — derfor etter den.
        mobile.css er fortsatt aller sist (FINDINGS §11). -->
-  <link rel="stylesheet" href="css/home.css?v=55be7d7c83">
+  <link rel="stylesheet" href="css/home.css?v=e7edb9443d">
   <!-- system.css: felles knapper, ikonknapper, felt, lister og flater (etter home.css, før mobile.css) -->
-  <link rel="stylesheet" href="css/system.css?v=38239b3bbf">
+  <link rel="stylesheet" href="css/system.css?v=7f579664a4">
   <link rel="stylesheet" href="css/mobile.css?v=6eeb33ffbe">
   <link rel="stylesheet" href="css/studio.css?v=0a25129ccf">
   <link rel="stylesheet" href="css/artist-page.css?v=100eeb6446">
@@ -369,8 +369,13 @@ html[lang="no"] #lockScreen .lk-lang button[lang="no"], html[lang="en"] #lockScr
         </div>
         <div class="dash-quick">
           <button class="dq-btn accent" onclick="dashUploadTrigger()"><span class="ic ic-upload" aria-hidden="true"></span> Last opp låt</button>
-          <button class="dq-btn" onclick="dashNewAlbum()">+ Nytt album</button>
-          <button class="dq-btn" onclick="dashNewMixtape()">+ Ny mixtape</button>
+          <details class="dq-new">
+            <summary class="dq-btn" aria-label="Lag nytt album eller ny mixtape">+ Ny ▾</summary>
+            <div class="dq-new-menu" role="menu">
+              <button type="button" role="menuitem" onclick="this.closest('details').open=false;dashNewAlbum()"><span class="ic ic-disc" aria-hidden="true"></span> Nytt album</button>
+              <button type="button" role="menuitem" onclick="this.closest('details').open=false;dashNewMixtape()"><span class="ic ic-cassette" aria-hidden="true"></span> Ny mixtape</button>
+            </div>
+          </details>
           <button class="dq-btn mv-mob-hide" onclick="dashOpenLyricLab()">Lyric Lab</button>
           <input type="file" accept="audio/*" multiple hidden id="dashUploadInput" onchange="dashUpload(this.files)">
         </div>
@@ -1012,7 +1017,7 @@ window.addEventListener('load', () => {
 
   <!-- Supabase CDN -->
   <script src="js/i18n.js?v=63ab828394"></script>
-  <script src="js/i18n-en.js?v=ffd440d853"></script>
+  <script src="js/i18n-en.js?v=3399e713e4"></script>
   <script src="js/config.js?v=a6abb28894"></script>
   <script src="js/impersonate.js?v=59e3623bd6"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.118.0"></script>
@@ -1024,8 +1029,8 @@ window.addEventListener('load', () => {
   <script src="js/lock.js?v=b198fdc619"></script>
   <script src="js/stages.js?v=8f8b311fd6"></script>
   <script src="js/pipeline.js?v=63cc88829c"></script>
-  <script src="js/lyriclab.js?v=de0184d18f"></script>
-  <script src="js/app.js?v=f65e291e25"></script>
+  <script src="js/lyriclab.js?v=6f5647b5f2"></script>
+  <script src="js/app.js?v=f57a5c7241"></script>
   <script src="js/track-cards.js?v=cf31e93102"></script>
   <script src="js/r2-storage.js?v=b6843b10ec"></script>
   <script src="js/archive.js?v=cf34ec6ad0"></script>
@@ -1034,7 +1039,7 @@ window.addEventListener('load', () => {
   <script src="js/beats-tab.js?v=a9787d3c98"></script>
   <script src="js/supabase.js?v=3cc4c8c5f4"></script>
   <script src="js/bpm.js?v=4bfbb47164"></script>
-  <script src="js/db.js?v=f4516d0d08"></script>
+  <script src="js/db.js?v=d981f38ef7"></script>
   <script src="js/home-comments.js?v=1832b8cc40"></script>
   <script src="js/cover-offload.js?v=297ea66969"></script>
   <script src="js/cover-viewer.js?v=b11dcaf7b9"></script>
@@ -1065,11 +1070,11 @@ window.addEventListener('load', () => {
   <script src="js/theme.js?v=36706adffd"></script>
   <script src="js/label.js?v=5dd9ebe072"></script>
   <script src="js/admin-panel.js?v=ac7b80ce1f"></script>
-  <script src="js/share-song.js?v=12763e100d"></script>
+  <script src="js/share-song.js?v=f668fc5c26"></script>
   <script src="js/artist-render.js?v=e81dc4857b"></script>
   <!-- Masterbånd (Pipeline) og prøvepressing (artistside) — kan fjernes sammen med fila -->
   <script src="js/tape-pressing.js?v=2e661c964c"></script>
-  <script src="js/tour.js?v=b12c8dfe56"></script>
+  <script src="js/tour.js?v=eda59816de"></script>
   <script src="js/artist-studio.js?v=64e9759839"></script>
   <script src="js/explore.js?v=db84de95c9"></script>
   <script src="js/docs.js?v=a4f22e2662"></script>
