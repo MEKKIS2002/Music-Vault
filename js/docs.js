@@ -186,12 +186,12 @@
         <button data-cmd="insertUnorderedList" title="Punktliste" aria-label="Punktliste">•</button>
         <button data-cmd="insertOrderedList" title="Nummerert liste" aria-label="Nummerert liste">1.</button>
         <span class="docs-tb-sep"></span>
-        <button class="docs-hl-btn" data-hl="#d68155" style="background:var(--accent)" title="Uthev kobber" aria-label="Uthev kobber"></button>
-        <button class="docs-hl-btn" data-hl="#a6be8b" style="background:var(--ok)" title="Uthev grønn" aria-label="Uthev grønn"></button>
-        <button class="docs-hl-btn" data-hl="#bfb2a6" style="background:var(--muted)" title="Uthev grå" aria-label="Uthev grå"></button>
-        <button class="docs-hl-btn" data-hl="#ec4899" style="background:#ec4899" title="Uthev rosa" aria-label="Uthev rosa"></button>
-        <button class="docs-hl-btn" data-hl="#ffaaa3" style="background:var(--danger)" title="Uthev rød" aria-label="Uthev rød"></button>
-        <button class="docs-hl-btn" data-hl="#f0a579" style="background:var(--accent2)" title="Uthev lys kobber" aria-label="Uthev lys kobber"></button>
+        <button class="docs-hl-btn" data-hl="accent" title="Uthev i aksentfarge" aria-label="Uthev i aksentfarge"></button>
+        <button class="docs-hl-btn" data-hl="ok" title="Uthev grønn" aria-label="Uthev grønn"></button>
+        <button class="docs-hl-btn" data-hl="muted" title="Uthev grå" aria-label="Uthev grå"></button>
+        <button class="docs-hl-btn" data-hl="pink" title="Uthev rosa" aria-label="Uthev rosa"></button>
+        <button class="docs-hl-btn" data-hl="danger" title="Uthev rød" aria-label="Uthev rød"></button>
+        <button class="docs-hl-btn" data-hl="accent2" title="Uthev i lys aksentfarge" aria-label="Uthev i lys aksentfarge"></button>
         <button class="docs-hl-btn docs-hl-clear" data-hl="" title="Fjern uthevning" aria-label="Fjern uthevning">✕</button>
       </div>
         <span class="docs-bar-spacer"></span>
@@ -205,6 +205,7 @@
       </div>`;
 
     const titleEl = el('docsTitle'), bodyEl = el('docsBody'), tb = el('docsToolbar');
+    migrateMarks(bodyEl);
 
     titleEl.addEventListener('input', ()=>scheduleSave());
     titleEl.addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); bodyEl.focus(); } });
@@ -269,6 +270,7 @@
       Array.from(node.attributes).forEach(attr=>{
         const name = attr.name.toLowerCase();
         if(tag==='A' && name==='href') return;            // keep links
+        if(tag==='MARK' && name==='data-c' && /^(accent2?|ok|muted|pink|danger)$/.test(attr.value)) return;   // vår uthevning
         if(name==='style'){
           // Keep ONLY a background colour on <mark> (our highlight); drop every text colour.
           const bg = node.style.backgroundColor || '';
@@ -295,7 +297,7 @@
     // Selection sits fully inside one existing highlight → just recolour it.
     const host = range.commonAncestorContainer;
     const inMark = (host.nodeType===3 ? host.parentElement : host)?.closest?.('mark');
-    if(inMark && bodyEl.contains(inMark)){ inMark.style.background = color; scheduleSave(); return; }
+    if(inMark && bodyEl.contains(inMark)){ inMark.removeAttribute('style'); inMark.dataset.c = color; scheduleSave(); return; }
 
     // Otherwise drop any overlapping marks, then wrap a fresh one.
     unwrapDocsMarks(bodyEl, range);
@@ -303,13 +305,26 @@
     if(range.collapsed){ scheduleSave(); return; }
     const mark = document.createElement('mark');
     mark.className = 'docs-hl';
-    mark.style.background = color;
+    mark.dataset.c = color;
     try { range.surroundContents(mark); }
     catch(_){ const frag = range.extractContents(); mark.appendChild(frag); range.insertNode(mark); }
     const r = document.createRange(); r.selectNodeContents(mark);
     sel.removeAllRanges(); sel.addRange(r);
     bodyEl.normalize();
     scheduleSave();
+  }
+  // Eldre uthevinger hadde fast farge (style="background:#d68155"). Gjør dem om til fargenavn,
+  // så de følger lyst/mørkt tema og aksentfargen. Ukjente farger beholdes som de er.
+  const OLD_HL = { 'd68155':'accent', 'a6be8b':'ok', 'bfb2a6':'muted', 'ec4899':'pink', 'ffaaa3':'danger', 'f0a579':'accent2' };
+  function migrateMarks(root){
+    if(!root) return;
+    root.querySelectorAll('mark[style]').forEach(m=>{
+      const bg = (m.getAttribute('style')||'').toLowerCase();
+      const hex = (bg.match(/#([0-9a-f]{6})/)||[])[1];
+      const rgb = bg.match(/rgb\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/);
+      const h = hex || (rgb ? rgb.slice(1,4).map(n=>(+n).toString(16).padStart(2,'0')).join('') : '');
+      if(OLD_HL[h]){ m.removeAttribute('style'); m.dataset.c = OLD_HL[h]; }
+    });
   }
   function unwrapDocsMarks(editor, range){
     Array.from(editor.querySelectorAll('mark')).forEach(mark=>{
