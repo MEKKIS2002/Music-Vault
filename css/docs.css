@@ -104,3 +104,20 @@
   .docs-editor{ min-height:54vh; }
   .docs-ed-body{ padding-bottom:40px; }
 }
+
+/* Uthevingsfarger: knapp og tekst bruker samme navn, og fargen følger tema og aksentfarge */
+.docs-toolbar, .docs-ed-body{ --hl-accent: var(--accent); --hl-ok: var(--ok); --hl-muted: var(--muted); --hl-pink: #e0559a; --hl-danger: var(--danger); --hl-accent2: var(--accent2); }
+html body .docs-toolbar .docs-hl-btn[data-hl="accent"]{ background: var(--hl-accent) !important; }
+html body .docs-toolbar .docs-hl-btn[data-hl="ok"]{ background: var(--hl-ok) !important; }
+html body .docs-toolbar .docs-hl-btn[data-hl="muted"]{ background: var(--hl-muted) !important; }
+html body .docs-toolbar .docs-hl-btn[data-hl="pink"]{ background: var(--hl-pink) !important; }
+html body .docs-toolbar .docs-hl-btn[data-hl="danger"]{ background: var(--hl-danger) !important; }
+html body .docs-toolbar .docs-hl-btn[data-hl="accent2"]{ background: var(--hl-accent2) !important; }
+.docs-ed-body mark[data-c]{ color: var(--text); background: color-mix(in srgb, var(--hl-c) 34%, transparent); box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--hl-c) 70%, transparent); }
+.docs-ed-body mark[data-c="accent"]{ --hl-c: var(--hl-accent); }
+.docs-ed-body mark[data-c="ok"]{ --hl-c: var(--hl-ok); }
+.docs-ed-body mark[data-c="muted"]{ --hl-c: var(--hl-muted); }
+.docs-ed-body mark[data-c="pink"]{ --hl-c: var(--hl-pink); }
+.docs-ed-body mark[data-c="danger"]{ --hl-c: var(--hl-danger); }
+.docs-ed-body mark[data-c="accent2"]{ --hl-c: var(--hl-accent2); }
+

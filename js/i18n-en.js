@@ -2214,4 +2214,5 @@
   I.add({ 'Gjør ferdig miksen': 'Finish the mix' });
   // Kritikk 26
   I.add({ 'Søk i låter …': 'Search songs …', 'Legg i mixtape': 'Add to mixtape', 'Lagre og skriv tekst': 'Save and write lyrics' });
+  I.add({ 'Uthev i aksentfarge': 'Highlight in accent colour', 'Uthev i lys aksentfarge': 'Highlight in light accent colour' });
 })(window.mvI18n);
