@@ -706,3 +706,19 @@ html body .docs-editor{ overflow: clip !important; }
 html body .docs-editor > .docs-ed-bar, html body .docs-ed-bar{ position: sticky !important; top: 0px !important; z-index: 5 !important; background: var(--panel) !important; border-radius: var(--radius-panel) var(--radius-panel) 0 0; }
 
 @media (max-width: 768px){ html body .docs-editor > .docs-ed-bar, html body .docs-ed-bar{ top: 54px !important; } }
+/* «Om låten» på mobil: ark fra bunnen, knappene alltid synlige */
+@media (max-width: 640px){
+  .mv-updlg{ place-items: end stretch !important; padding: 0 !important; }
+  .mv-updlg-card{ width: 100% !important; border-radius: 18px 18px 0 0 !important; padding-bottom: calc(18px + env(safe-area-inset-bottom)) !important; max-height: 92dvh; }
+  .mv-updlg-card > .mv-confirm-btns{ position: sticky; bottom: 0; background: inherit; padding-top: 10px; flex-wrap: wrap; }
+  .mv-updlg-card > .mv-confirm-btns .primary-btn{ flex: 1 1 100%; order: -1; }
+}
+/* Stegfarge på albumkort (Albumer) og fremdriftsstolper */
+html body .album-card .album-info span.mv-stage-chip, html body .mv-stage-chip.mv-stage-chip{ font-size: 11px !important; font-weight: 800 !important; padding: 2px 8px !important; border-radius: 999px !important; color: var(--chip-c) !important; background: color-mix(in srgb, var(--chip-c) 15%, transparent) !important; border: 1px solid color-mix(in srgb, var(--chip-c) 35%, transparent) !important; }
+input.ab-progress-range[style*="--range-c"]{ accent-color: var(--range-c); }
+input.ab-progress-range[style*="--range-c"]::-webkit-slider-runnable-track{ background: linear-gradient(to right, var(--range-c) 0 var(--pct, 0%), rgb(var(--ink-rgb) / .16) var(--pct, 0%) 100%) !important; }
+input.ab-progress-range[style*="--range-c"]::-moz-range-progress{ background: var(--range-c) !important; }
+/* Album-kort: tittelen får alltid to linjer plass, så fremdrift og knapper står på linje i hele raden */
+.album-beat-grid:not(.album-beat-listmode) .album-beat-card:not(.expanded) .ab-title{ min-height: calc(2em * var(--lh-tight, 1.2)); }
+.fa-arrows[hidden]{ display: none !important; }
+

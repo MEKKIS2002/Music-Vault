@@ -765,20 +765,22 @@
     // markøren ved åpning, og ikke for knapper og menyer. Det blir smalt til du bytter låt eller side,
     // eller klikker på dekket, så ingenting hopper når du klikker utenfor teksten.
     const isText = el => !!(el && el.closest && el.closest('#llSections [contenteditable="true"], #llSections textarea, .ll-inline-sections [contenteditable="true"], .ll-inline-sections textarea'));
-    // Hold teksten i ro: scroll tilsvarende. Går ikke det (øverst på siden), glir teksten rolig på plass i stedet for å hoppe.
-    const anchored = (el, fn) => {
+    // Hold teksten i ro. Kan ikke siden scrolle opp nok til å veie opp for at dekket blir lavere
+    // (øverst på siden), venter dekket med å krympe til du har scrollet langt nok ned — da skjer det usynlig.
+    let pending = null;
+    const anchored = (el, fn, undo) => {
       const before = el.getBoundingClientRect().top; fn();
-      let shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return;
-      const y0 = window.scrollY; window.scrollBy(0, shift); shift -= (window.scrollY - y0);
-      const box = document.getElementById('llSections');
-      if (Math.abs(shift) > 1 && box && !matchMedia('(prefers-reduced-motion: reduce)').matches){
-        box.style.transition = 'none'; box.style.transform = `translateY(${-shift}px)`; void box.offsetHeight;
-        box.style.transition = 'transform .24s cubic-bezier(.2,.7,.2,1)'; box.style.transform = '';
-        setTimeout(() => { box.style.transition = ''; }, 300);
-      }
+      const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return true;
+      if (shift < 0 && window.scrollY + shift < 0 && undo){ undo(); return false; }   // ville flyttet teksten: angre før noe tegnes
+      window.scrollBy(0, shift); return true;
     };
-    const compact = el => { if (!document.body.classList.contains('ll-writing')) anchored(el, () => document.body.classList.add('ll-writing')); };
-    window.llExpandDeck = () => document.body.classList.remove('ll-writing');
+    const compact = el => {
+      if (document.body.classList.contains('ll-writing')) return;
+      const ok = anchored(el, () => document.body.classList.add('ll-writing'), () => document.body.classList.remove('ll-writing'));
+      pending = ok ? null : el;
+    };
+    addEventListener('scroll', () => { if (pending && pending.isConnected) compact(pending); }, { passive: true });
+    window.llExpandDeck = () => { pending = null; document.body.classList.remove('ll-writing'); };
     document.addEventListener('click', e => { if (isText(e.target)) compact(e.target); }, true);
     document.addEventListener('pointerdown', e => {
       if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);
