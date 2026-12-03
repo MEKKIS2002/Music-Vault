@@ -2225,4 +2225,8 @@
   I.add({ 'Neste': 'Next', 'Påminnelser': 'Reminders', 'Neste steg': 'Next step', 'Konto, lagring og synk': 'Account, storage and sync', 'Verktøy': 'Tools', 'Tilkoblinger': 'Connections',
     'Sikkerhetskopi': 'Backup', 'Last ned alt som en fil, eller hent det inn igjen.': 'Download everything as a file, or bring it back in.', 'Legg til via URL': 'Add by URL',
     'Legg til en låt som ligger på nett, med lenke til lydfilen.': 'Add a song that lives online, with a link to the audio file.', 'Medlem av': 'Member of', 'Forlat …': 'Leave …', 'Faresone': 'Danger zone' });
+  // Runde 28
+  I.add({ 'Sett BPM og toneart': 'Set BPM and key', 'Sett BPM': 'Set BPM', 'Sett toneart': 'Set key', 'Åpne i Pipeline ›': 'Open in Pipeline ›', 'Skriv et navn på albumet': 'Type a name for the album',
+    'Sist jobbet med': 'Last worked on', 'Nylig lastet opp': 'Recently uploaded', 'Åpne albumet i Pipeline-boardet — flytt låter mellom steg': 'Open the album in the Pipeline board — move songs between stages' });
+  I.pat([['Nærmest release i «{0}»', 'Closest to release in “{0}”']]);
 })(window.mvI18n);

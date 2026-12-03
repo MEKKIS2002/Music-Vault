@@ -364,8 +364,10 @@
   // BPM og toneart i det smale dekket, så de ikke forsvinner mens du skriver
   function llMiniInfo(beat){
     if(!beat) return '';
-    const bpm = Number(beat.bpm)>0 ? esc(String(Math.round(beat.bpm)))+' BPM' : '– BPM';
-    const key = beat.key ? esc(llKeyLabel(beat.key)) : 'Ingen toneart';
+    const hasB = Number(beat.bpm)>0, hasK = !!beat.key;
+    if (!hasB && !hasK) return '<span>Sett BPM og toneart</span>';
+    const bpm = hasB ? esc(String(Math.round(beat.bpm)))+' BPM' : 'Sett BPM';
+    const key = hasK ? esc(llKeyLabel(beat.key)) : 'Sett toneart';
     return `<span>${bpm}</span><span class="ll-dot" aria-hidden="true">·</span><span>${key}</span>`;
   }
   window.llRefreshMeta = function(){
@@ -784,21 +786,41 @@
       const before = el.getBoundingClientRect().top; fn();
       const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return true;
       if (shift < 0 && window.scrollY + shift < 0 && undo){ undo(); return false; }   // ville flyttet teksten: angre før noe tegnes
-      window.scrollBy(0, shift); return true;
+      window.scrollBy(0, shift);
+      // Nederst på siden er det ikke plass til å scrolle videre: legg til luft under, så teksten likevel står i ro
+      const left = el.getBoundingClientRect().top - before;
+      if (left > 1){ const cur = parseFloat(document.body.style.paddingBottom) || 0; document.body.style.paddingBottom = (cur + left) + 'px'; window.scrollBy(0, left); }
+      return true;
     };
+    const resetPad = () => { document.body.style.paddingBottom = ''; };
     const compact = el => {
       if (document.body.classList.contains('ll-writing')) return;
       const ok = anchored(el, () => document.body.classList.add('ll-writing'), () => document.body.classList.remove('ll-writing'));
       pending = ok ? null : el;
     };
     addEventListener('scroll', () => { if (pending && pending.isConnected) compact(pending); }, { passive: true });
-    window.llExpandDeck = () => { pending = null; if (!document.body.classList.contains('ll-writing')) return; document.body.classList.remove('ll-writing'); document.getElementById('llWavePlayBtn')?.focus({ preventScroll: true }); };
+    window.llExpandDeck = () => {
+      pending = null; if (!document.body.classList.contains('ll-writing')) return;
+      const box = document.getElementById('llSections');
+      if (box){
+        const want = box.getBoundingClientRect().top;
+        anchored(box, () => document.body.classList.remove('ll-writing'));   // teksten står i ro
+        // Bølgeformen tegnes på nytt litt etterpå og kan endre høyden — juster igjen når den har satt seg
+        const fix = () => {
+          let d = box.getBoundingClientRect().top - want; if (Math.abs(d) <= 1) return;
+          window.scrollBy(0, d); d = box.getBoundingClientRect().top - want;
+          if (d > 1){ const cur = parseFloat(document.body.style.paddingBottom) || 0; document.body.style.paddingBottom = (cur + d) + 'px'; window.scrollBy(0, d); }
+        };
+        requestAnimationFrame(() => requestAnimationFrame(fix)); setTimeout(fix, 200); setTimeout(fix, 450);
+      } else document.body.classList.remove('ll-writing');
+      document.getElementById('llWavePlayBtn')?.focus({ preventScroll: true });
+    };
     document.addEventListener('click', e => { if (isText(e.target)) compact(e.target); }, true);
     document.addEventListener('pointerdown', e => {
-      if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck')) anchored(e.target, window.llExpandDeck);
+      if (document.body.classList.contains('ll-writing') && e.target.closest && e.target.closest('.ll-wave-panel.ll-deck') && !e.target.closest('.ll-deck-mini')) window.llExpandDeck();
     }, true);
     document.addEventListener('keydown', e => { if (isText(e.target) && e.key.length === 1) compact(e.target); }, true);
-    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab-btn, .mv-mob-btn')) window.llExpandDeck(); }, true);
+    document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.tab-btn, .mv-mob-btn')) { window.llExpandDeck(); resetPad(); } }, true);
   }
   // Only add the close-listener once
   if (!window._llMenuListenerAttached) {
@@ -2280,7 +2302,7 @@
 
   // ── Public entry point ────────────────────────────────────────────────────
   window.openInLyricLab = function(beatId) {
-    document.body.classList.remove('ll-writing');   // ny låt: dekket i full størrelse
+    document.body.classList.remove('ll-writing'); document.body.style.paddingBottom = '';   // ny låt: dekket i full størrelse
     window.currentLyricLabBeatId = beatId;
     const btn = document.querySelector('.tab-btn[data-tab="lyriclab"]');
     if (btn) btn.click();

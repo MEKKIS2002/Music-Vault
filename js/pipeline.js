@@ -635,6 +635,25 @@
     if (typeof showToast === 'function') showToast('✓ Albumets steg: ' + val, 'Angre', () => { a.status = prev; save(); render(); });
   };
 
+  // Felles «hva nå?» for Hjem og Dagens fokus: samme prosjekt og samme rangering, så de aldri sier hver sin ting.
+  // Prosjektet er det du sist hadde åpent i Pipeline (ellers det første med uferdige låter).
+  window.plHomeNext = function () {
+    const ps = getProjects(); if (!ps.length) return null;
+    const ref = getSelectedRef(ps);
+    const order = [ps.find(p => p.ref === ref)].concat(ps.filter(p => p.ref !== ref)).filter(Boolean);
+    for (const p of order) {
+      const f = todaysFocus(projectBeats(p));
+      if (f.length) return { b: f[0].b, step: f[0].step, ref: p.ref, project: p.obj.name || 'Uten navn', type: p.type };
+    }
+    return null;
+  };
+  // Fra Hjem: tekst åpner Lyric Lab; annet arbeid åpner låten i Pipeline (samme som Dagens fokus)
+  window.plHomeGoto = function (ref, beatId, kind) {
+    if (kind === 'lyrics') { window.mvWriteLyrics ? mvWriteLyrics(beatId) : window.plOpenLyric(beatId); return; }
+    try { localStorage.setItem('mv_pl_project', ref); localStorage.setItem('mv_pl_subtab', 'oversikt'); } catch (e) {}
+    document.querySelector('.tab-btn[data-tab="pipeline"]')?.click();
+    setTimeout(() => window.plFocusGoto(beatId, kind), 250);
+  };
   window.plFocusGoto = function (beatId, kind) {
     if (kind === 'lyrics') { window.plOpenLyric(beatId); return; }
     // ensure Oversikt is visible, then scroll + flash the card

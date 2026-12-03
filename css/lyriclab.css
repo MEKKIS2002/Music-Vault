@@ -1130,7 +1130,7 @@ html body .ll-section-menu button.danger:hover{ background: rgb(var(--danger-rgb
 body.ll-writing .ll-v2 .ll-wave-panel.ll-deck{ grid-template-columns: auto minmax(0, 1fr) !important; grid-template-areas: "play wave" !important; padding: 8px 14px !important; gap: 12px !important; }
 body.ll-writing .ll-v2 .ll-wave-panel.ll-deck :is(.ll-vu, .ll-knobs, .ll-player-row, .ll-player-hint){ display: none !important; }
 body.ll-writing .ll-v2 .ll-deck .ll-deck-transport .ll-deck-btn{ display: none !important; }
-@media (prefers-reduced-motion: no-preference){ .ll-v2 .ll-wave-panel.ll-deck{ transition: padding .2s ease; } }
+/* (ingen overgang på dekkets høyde: teksten holdes i ro ved å måle høyden med en gang) */
 
 /* Seksjonsmenyen åpner oppover nær bunnen (ikke under spilleren) */
 .ll-section-menu.up{ top: auto !important; bottom: calc(100% + 4px) !important; }

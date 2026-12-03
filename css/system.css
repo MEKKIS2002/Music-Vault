@@ -772,3 +772,23 @@ input.ab-progress-range[style*="--range-c"]::-moz-range-progress{ background: va
   color: #1b130e; background: rgb(255 255 255 / .82); font-variant-numeric: tabular-nums; pointer-events: none; }
 
 .album-beat-listmode .mv-cd-no{ display: none; }   /* rader har nummeret foran tittelen */
+
+/* Runde 28 */
+/* Hjem: «Last opp låt» med omriss — bare Neste-knappen er fylt */
+html body .dash-quick .dq-btn.dq-upload{ background: transparent !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+html body .dash-quick .dq-btn.dq-upload:hover{ background: var(--raised, rgb(var(--ink-rgb) / .06)) !important; }
+html body .dash-quick .dq-btn.dq-upload .ic{ color: var(--accent-ink); }
+html body #dashLastBeat.last-beat-card .last-beat-actions .last-beat-play{ background: transparent !important; color: var(--text) !important; border: 1px solid var(--line) !important; }
+.last-beat-next{ color: var(--muted) !important; font-size: 13px !important; }
+/* Albumkort: «Endre» bare på kortet du er på (alltid på berøring); tykkere stegkant på CD-en */
+@media (hover: hover){
+  .album-beat-card:not(:hover):not(:focus-within) .ab-progress-edit{ opacity: 0; }
+  .ab-progress-edit{ transition: opacity .15s ease; }
+}
+.mv-cd-ring{ box-shadow: inset 0 0 0 5px var(--cd-ring) !important; opacity: 1 !important; }
+.album-beat-listmode .mv-cd-ring{ box-shadow: inset 0 0 0 2.5px var(--cd-ring) !important; }
+/* Slippsonen: bare når du drar filer inn, eller albumet er tomt */
+html body:not(.mv-file-drag) #albumsTab:not(:has(#albumBeatList > .empty)) #albumDrop.drop-zone{ display: none !important; }
+/* «Åpne i Pipeline» ved siden av visningsbryteren */
+.album-board-link{ margin-left: 8px; white-space: nowrap; }
+
