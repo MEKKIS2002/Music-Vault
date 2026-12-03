@@ -702,20 +702,28 @@ function renderDashboard(){
   }
   const lastEl=document.getElementById('dashLastBeat');
   if(lastEl){
-    // «Neste»: låten du sist jobbet med — eller, er den ferdig, den nyeste som ikke er ferdig
-    const lastId=sessionStorage.getItem('mv_last_beat');
+    // «Neste»: samme valg som Dagens fokus i Pipeline (låten nærmest release i prosjektet ditt).
+    // Har ingen prosjekter uferdige låter: låten du sist jobbet med, ellers den nyeste som ikke er ferdig.
     const notDone=x=>(Number(x.done)||0)<100;
-    const b=lastId?beats.find(x=>x.id===lastId):null;
-    const byNew=beats.slice().sort((a,b2)=>(b2.createdAt||b2.id||0)-(a.createdAt||a.id||0));
-    const recent=(b&&notDone(b)?b:null)||byNew.find(notDone)||b||byNew[0];
-    const step=recent&&typeof window.plNextStep==='function'?window.plNextStep(recent):null;
+    const hn=typeof window.plHomeNext==='function'?window.plHomeNext():null;
+    let recent, step, why, goto;
+    if(hn){ recent=hn.b; step=hn.step; why=`Nærmest release i «${hn.project}»`; goto=`plHomeGoto('${esc(hn.ref)}','${esc(recent.id)}','${step.kind}')`; }
+    else{
+      const lastId=sessionStorage.getItem('mv_last_beat');
+      const b=lastId?beats.find(x=>x.id===lastId):null;
+      const byNew=beats.slice().sort((a,b2)=>(b2.createdAt||b2.id||0)-(a.createdAt||a.id||0));
+      recent=(b&&notDone(b)?b:null)||byNew.find(notDone)||b||byNew[0];
+      step=recent&&typeof window.plNextStep==='function'?window.plNextStep(recent):null;
+      why=recent&&b&&recent.id===b.id?'Sist jobbet med':'Nylig lastet opp';
+      goto=recent?(step&&step.kind==='lyrics'?`mvWriteLyrics('${recent.id}')`:`openInLyricLab('${recent.id}')`):'';
+    }
     const isLyr=step&&step.kind==='lyrics';
     if(recent){
       const cover=recent.cover?`<img src="${esc(recent.cover)}" alt="" style="width:100%;height:100%;object-fit:cover;border-radius:10px">`:'<span style="font-size:36px"><span class="ic ic-music" aria-hidden="true"></span></span>';
       const dur=recent.duration?Math.floor(recent.duration/60)+':'+String(Math.floor(recent.duration%60)).padStart(2,'0'):'';
       const meta=[recent.bpm?recent.bpm+' BPM':'',recent.key||'',dur].filter(Boolean).join(' · ');
       lastEl.dataset.cmBeat=recent.id;
-      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdHtml?mvCdHtml(recent,'last-beat-cd'):''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();${isLyr?`mvWriteLyrics('${recent.id}')`:`openInLyricLab('${recent.id}')`}"><span class="ic ic-pen" aria-hidden="true"></span> ${isLyr?esc(step.txt):'Åpne i Lyric Lab'}</button></div>${step&&!isLyr?`<div class="last-beat-next"><span>Neste steg</span> ${esc(step.txt)}${step.why?` <small>· ${esc(step.why)}</small>`:''}</div>`:''}</div>`;
+      lastEl.innerHTML=`<div class="last-beat-cover">${window.mvCdHtml?mvCdHtml(recent,'last-beat-cd'):''}<div class="last-beat-sleeve">${cover}</div></div><div class="last-beat-info"><div class="last-beat-name">${esc(recent.name)}</div>${meta?`<div class="last-beat-dur">${esc(meta)}</div>`:''}<div class="last-beat-actions"><button class="last-beat-play" aria-label="Spill ${esc(recent.name)}" title="Spill" onclick="event.stopPropagation();playSingleBeat('${recent.id}');sessionStorage.setItem('mv_last_beat','${recent.id}')"><span class="ic ic-play" aria-hidden="true"></span></button><button class="last-beat-lab" onclick="event.stopPropagation();${goto}"><span class="ic ic-${({lyrics:'pen',record:'mic',mix:'sliders',master:'level',audio:'upload'})[step&&step.kind]||'pen'}" aria-hidden="true"></span> ${step?esc(step.txt):'Åpne i Lyric Lab'}</button></div><div class="last-beat-next">${esc(why)}${step&&step.why?` · ${esc(step.why)}`:''}</div></div>`;
     } else {lastEl.innerHTML='<div class="dash-empty">Ingen låter enn\u00e5.</div>';}
   }
   const actEl=document.getElementById('dashActivity');
@@ -858,9 +866,10 @@ window.mvUploadDetails=function(beats){
       </form>`;
       if(window.mvI18n&&typeof mvI18n.translate==='function'){ try{ mvI18n.translate(w); }catch(e){} }
       const f=w.querySelector('form');
-      f.addEventListener('submit',e=>{ e.preventDefault(); if(!multi) result={write:b.id}; next(true); });
+      const needsName=()=>{ const s=f.querySelector('[name="album"]'), n=f.querySelector('[name="newalbum"]'); if(s&&s.value==='__new'&&!n.value.trim()){ n.setAttribute('aria-invalid','true'); n.placeholder='Skriv et navn på albumet'; n.focus(); return true; } return false; };
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(needsName()) return; if(!multi) result={write:b.id}; next(true); });
       w.querySelector('[data-a="skip"]').onclick=()=>next(false);
-      const sv=w.querySelector('[data-a="save"]'); if(sv) sv.onclick=()=>next(true);
+      const sv=w.querySelector('[data-a="save"]'); if(sv) sv.onclick=()=>{ if(!needsName()) next(true); };
       dirty=false; warned=false;
       f.addEventListener('input',()=>{ dirty=true; }); f.addEventListener('change',()=>{ dirty=true; });
       const alSel=f.querySelector('[name="album"]'), na=f.querySelector('[data-newalbum]');
@@ -1147,6 +1156,10 @@ function endCardDrag(){
   if(cardDrag.id&&!cardDrag.moved)cardDrag={type:null,id:null,moved:false};
 }
 
+document.addEventListener('dragenter',e=>{ if([...(e.dataTransfer?.types||[])].includes('Files')) document.body.classList.add('mv-file-drag'); });
+document.addEventListener('dragleave',e=>{ if(!e.relatedTarget) document.body.classList.remove('mv-file-drag'); });
+document.addEventListener('drop',()=>document.body.classList.remove('mv-file-drag'));
+document.addEventListener('dragend',()=>document.body.classList.remove('mv-file-drag'));
 function openAlbum(id){currentAlbumId=id;renderAlbumDetail();setTimeout(()=>showDropZone("albumDrop"),50);window.mvRouter&&mvRouter.setAlbum&&mvRouter.setAlbum(state.albums.some(a=>a.id===id)?id:null);}
 
 function renderAlbumDetail(){

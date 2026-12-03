@@ -779,7 +779,7 @@ setTimeout(updateAdminUi, 50);
       lastPushAt = Date.now();
       _setPending(false);
       _pushFailCount = 0;
-      say(`Lagret ${new Date(lastPushAt).toLocaleTimeString()}.`, 'success');
+      say(`Lagret ${new Date(lastPushAt).toLocaleTimeString(window.mvI18n&&mvI18n.lang==='en'?'en-GB':'nb-NO',{hour:'2-digit',minute:'2-digit'})}.`, 'success');
       _updateSyncIndicator('saved');
       if(manual) toast('\u2713 Lokale data migrert til Supabase');
       return true;
@@ -836,7 +836,7 @@ setTimeout(updateAdminUi, 50);
   // Prikken skal fortelle SANNHETEN. Før lyste den grønt også når pushen
   // stille ble nektet, fordi den bare ble oppdatert inne i push-funksjonen.
   const SYNC_STATES = {
-    saved:   { color:'#a6be8b', text:()=>'Lagret i skyen ' + new Date(lastPushAt||Date.now()).toLocaleTimeString() },
+    saved:   { color:'#a6be8b', text:()=>'Lagret i skyen ' + new Date(lastPushAt||Date.now()).toLocaleTimeString(window.mvI18n&&mvI18n.lang==='en'?'en-GB':'nb-NO',{hour:'2-digit',minute:'2-digit'}) },
     saving:  { color:'#bfb2a6', text:()=>'Lagrer…' },
     pending: { color:'#f0a579', text:()=>'Ulagrede endringer — lagrer straks' },
     blocked: { color:'#ffaaa3', text:()=>'IKKE lagret i skyen — mangler skrivetilgang. Klikk for å prøve igjen.' },

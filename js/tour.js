@@ -14,7 +14,7 @@
   // Hvert steg: tittel, kort tekst, og hva som lyses opp (desktop / mobil)
   const STEPS = [
     { title: 'Last opp en låt', body: 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».',
-      target: () => first(['.dash-quick .dq-btn.accent', '#mvMobFab', '.beats-upload-btn']) },
+      target: () => first(['.dash-quick .dq-upload', '#mvMobFab', '.beats-upload-btn']) },
     { title: 'Skriv tekst', body: 'Åpne Lyric Lab, velg låten og skriv teksten i seksjonene.',
       target: () => first(mobile() ? ['.mv-mob-btn[data-mob-tab="lyriclab"]'] : ['.mv-tabs .tab-btn[data-tab="lyriclab"]']) },
     { title: 'Lag et album', body: 'Samle låtene dine i et album her.',
