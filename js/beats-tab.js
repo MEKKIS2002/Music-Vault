@@ -214,7 +214,7 @@
               <input
                 id="beatsSearchInput"
                 class="beats-search"
-                placeholder="Søk etter navn, album, mixtape..."
+                placeholder="Søk i låter …"
                 value="${esc(searchQ)}"
                 oninput="beatsTab.onSearch(this.value)"
               />

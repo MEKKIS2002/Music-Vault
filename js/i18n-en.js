@@ -2212,4 +2212,6 @@
   I.pat([['{0} av {1}', '{0} of {1}'], ['«{0}» er offentlig på Explore', '“{0}” is public on Explore']]);
   // Kritikk 25
   I.add({ 'Gjør ferdig miksen': 'Finish the mix' });
+  // Kritikk 26
+  I.add({ 'Søk i låter …': 'Search songs …', 'Legg i mixtape': 'Add to mixtape', 'Lagre og skriv tekst': 'Save and write lyrics' });
 })(window.mvI18n);

@@ -811,7 +811,7 @@ setTimeout(updateAdminUi, 50);
       <div id="supabaseDataSyncPanel" class="settings-card supabase-sync-card">
         <h2><span class="ic ic-cloud" aria-hidden="true"></span> Synk med skyen</h2>
         <div class="sync-actions">
-          <button class="primary-btn" id="pullSupabaseBtn">↓ Hent fra skyen</button>
+          <button class="ghost-btn" id="pullSupabaseBtn">↓ Hent fra skyen</button>
           <button class="ghost-btn" id="pushSupabaseBtn">↑ Send endringer til skyen</button>
         </div>
         <p id="supabaseSyncStatus" class="hint sync-status">Ikke synket ennå.</p>

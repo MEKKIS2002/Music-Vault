@@ -799,7 +799,8 @@ window.dashUpload=async function(files){
   try{renderDashboard();}catch(e){}
   try{window.beatsTab&&beatsTab.renderBeatsTab();}catch(e){}
   // Vindu der du kan rette navn, BPM, toneart, steg, album og offentlig — én låt om gangen
-  if(typeof window.mvUploadDetails==='function') await window.mvUploadDetails(added);
+  const res=typeof window.mvUploadDetails==='function'?await window.mvUploadDetails(added):null;
+  if(res&&res.write){ window.mvFresh&&mvFresh.add([res.write]); window.mvWriteLyrics(res.write); return; }
   mvUploadedToast(added);
 };
 
@@ -812,16 +813,17 @@ window.mvUploadDetails=function(beats){
   const keys=[];notes.forEach(n=>{keys.push([n,n+'-dur']);keys.push([n+'m',n+'-moll']);});
   const stages=window.mvStages?mvStages.list:[];
   return new Promise(resolve=>{
-    let i=0; const ret=document.activeElement;
+    let i=0, result=null; const ret=document.activeElement;
+    const last={album:'',mixtape:'',stage:''};   // valgene følger med til neste låt når du laster opp flere
     const w=document.createElement('div'); w.id='mvUpDlg'; w.className='mv-confirm mv-updlg';
     document.body.appendChild(w);
-    const close=()=>{ w.remove(); removeEventListener('keydown',key,true); ret&&ret.focus&&ret.focus(); resolve(); };
+    const close=()=>{ w.remove(); removeEventListener('keydown',key,true); if(!result) ret&&ret.focus&&ret.focus(); resolve(result); };
     const key=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); next(false); }
       if(e.key==='Tab'){ const f=[...w.querySelectorAll('input,select,button')].filter(x=>!x.disabled&&x.offsetParent), j=f.indexOf(document.activeElement); e.preventDefault(); f[(j+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } };
     addEventListener('keydown',key,true);
     function render(){
       const b=beats[i], multi=beats.length>1;
-      const st=window.mvStages?mvStages.of(b).key:'idea';
+      const st=last.stage||(window.mvStages?mvStages.of(b).key:'idea');
       const kOpts=(b.key&&!keys.some(k=>k[0]===b.key)?[[b.key,b.key]]:[]).concat(keys);
       // Navneforslag uten «92bpm», «(Am)» o.l. fra filnavnet — de har egne felt
       const nm=String(b.name||'').replace(/[\s_\-–(\[]*\b\d{2,3}\s?bpm\b[)\]]*/ig,'').replace(/[_]+/g,' ').replace(/\s{2,}/g,' ').trim()||b.name||'';
@@ -832,15 +834,21 @@ window.mvUploadDetails=function(beats){
         <label class="mv-updlg-f"><span>BPM</span><input name="bpm" type="number" inputmode="numeric" min="40" max="260" step="1" value="${Number(b.bpm)>0?Math.round(b.bpm):''}" placeholder="Finnes automatisk"></label>
         <label class="mv-updlg-f"><span>Toneart</span><select name="key"><option value="">${b.key?'–':'Finnes automatisk'}</option>${kOpts.map(([v,l])=>`<option value="${esc(v)}"${v===b.key?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
         ${stages.length?`<label class="mv-updlg-f"><span>Steg</span><select name="stage">${stages.map(s=>`<option value="${s.key}"${s.key===st?' selected':''}>${esc(s.label)}</option>`).join('')}</select></label>`:''}
-        <label class="mv-updlg-f"><span>Legg i album</span><select name="album"><option value="">Ingen</option>${(state.albums||[]).filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}">${esc(a.name||'Uten navn')}</option>`).join('')}</select></label>
+        <label class="mv-updlg-f"><span>Legg i album</span><select name="album"><option value="">Ingen</option>${(state.albums||[]).filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}"${String(a.id)===last.album?' selected':''}>${esc(a.name||'Uten navn')}</option>`).join('')}</select></label>
+        ${(state.mixtapes||[]).some(m=>!m.archived)?`<label class="mv-updlg-f"><span>Legg i mixtape</span><select name="mixtape"><option value="">Ingen</option>${(state.mixtapes||[]).filter(m=>!m.archived).map(m=>`<option value="${esc(m.id)}"${String(m.id)===last.mixtape?' selected':''}>${esc(m.name||'Uten navn')}</option>`).join('')}</select></label>`:''}
         <label class="mv-updlg-pub mv-updlg-wide"><input name="pub" type="checkbox"${b.isPublic?' checked':''}><span><b>Gjør offentlig på Explore</b><small>Alle kan høre låten. Skjer når lydfilen er ferdig lastet opp.</small></span></label>
-        <div class="mv-confirm-btns"><button type="button" class="ghost-btn" data-a="skip">${multi&&i<beats.length-1?'Hopp over':'Lukk'}</button><button type="submit" class="primary-btn">${multi&&i<beats.length-1?'Lagre og neste':'Lagre'}</button></div>
+        <div class="mv-confirm-btns">${multi
+          ?`<button type="button" class="ghost-btn" data-a="skip">${i<beats.length-1?'Hopp over':'Lukk'}</button><button type="submit" class="primary-btn">${i<beats.length-1?'Lagre og neste':'Lagre'}</button>`
+          :`<button type="button" class="ghost-btn" data-a="skip">Lukk</button><button type="button" class="ghost-btn" data-a="save">Lagre</button><button type="submit" class="primary-btn">Lagre og skriv tekst</button>`}</div>
       </form>`;
       if(window.mvI18n&&typeof mvI18n.translate==='function'){ try{ mvI18n.translate(w); }catch(e){} }
       const f=w.querySelector('form');
-      f.addEventListener('submit',e=>{ e.preventDefault(); next(true); });
+      f.addEventListener('submit',e=>{ e.preventDefault(); if(!multi) result={write:b.id}; next(true); });
       w.querySelector('[data-a="skip"]').onclick=()=>next(false);
-      const n=f.querySelector('[name="name"]'); n.focus(); n.select();
+      const sv=w.querySelector('[data-a="save"]'); if(sv) sv.onclick=()=>next(true);
+      // På berøringsskjerm åpnes ikke tastaturet av seg selv (det dekker knappene)
+      if(matchMedia('(pointer: coarse)').matches) f.querySelector('button[type="submit"]').focus();
+      else { const n=f.querySelector('[name="name"]'); n.focus(); n.select(); }
     }
     function apply(){
       const b=beats[i], f=w.querySelector('form'); if(!b||!f) return;
@@ -852,6 +860,9 @@ window.mvUploadDetails=function(beats){
       const sv=v('stage'); if(sv&&window.mvStages&&sv.value!==mvStages.of(b).key) mvStages.set(b,sv.value);
       const al=v('album').value&&(state.albums||[]).find(a=>String(a.id)===v('album').value);
       if(al){ al.beatIds=al.beatIds||[]; if(!al.beatIds.includes(b.id)) al.beatIds.push(b.id); if(typeof inheritCollectionCover==='function') inheritCollectionCover(b,al,'album'); }
+      const mv=v('mixtape'), mt=mv&&mv.value&&(state.mixtapes||[]).find(m=>String(m.id)===mv.value);
+      if(mt){ mt.beatIds=mt.beatIds||[]; if(!mt.beatIds.includes(b.id)) mt.beatIds.push(b.id); if(!al&&typeof inheritCollectionCover==='function') inheritCollectionCover(b,mt,'mixtape'); }
+      last.album=v('album').value; last.mixtape=mv?mv.value:''; last.stage=sv?sv.value:'';
       if(v('pub').checked&&!b.isPublic) mvPublishWhenUploaded(b.id);
       saveState();
     }
@@ -1028,7 +1039,10 @@ function renderAlbums(){
         <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:3px">
           <span style="font-size:11px;color:var(--muted)">${n} låt${n===1?'':'er'}</span>
           ${(()=>{const totalSec=(a.beatIds||[]).reduce((s,id)=>{const b=state.beats.find(x=>x.id===id);return s+(b&&!b.archived?Number(b.duration||0):0);},0);const m=Math.floor(totalSec/60),sec=Math.floor(totalSec%60);return totalSec>0?`<span style="font-size:11px;color:var(--faint)">•</span><span style="font-size:11px;color:var(--muted)">${m}:${String(sec).padStart(2,'0')}</span>`:'';})()}
-          ${(()=>{const STATUS_COLORS={'Idé':'rgba(214,129,85,.6)','Skriving':'rgba(191,178,166,.6)','Innspilling':'rgba(214,129,85,.7)','Miks':'rgba(214,129,85,.7)','Master':'rgba(214,129,85,.7)','Klar for release':'rgba(166,190,139,.7)','Ferdig':'rgba(166,190,139,.7)'};const s=window.mvStages?mvStages.normalizeAlbum(a.status):(a.status||'Idé');const c=STATUS_COLORS[s]||'rgba(244,234,220,.7)';return`<span style="font-size:10px;font-weight:800;padding:2px 8px;border-radius:999px;background:${c.replace('.6','.15').replace('.7','.15')};color:${c};border:1px solid ${c.replace('.6','.3').replace('.7','.3')}">${s}</span>`;})()}
+          ${(()=>{ // albumets steg med stegets egen farge (samme som i albumet og Pipeline)
+            const lbl=window.mvStages?mvStages.normalizeAlbum(a.status):(a.status||'Idé');
+            const st=window.mvStages?(mvStages.list.find(x=>x.label===lbl)||mvStages.list[0]):null; const c=st?st.color:'var(--muted)';
+            return`<span class="mv-stage-chip" style="--chip-c:${c}">${esc(lbl)}</span>`;})()}
         </div>
       </div>
       <button class="small-btn" style="margin-top:8px;padding:7px 12px" onclick="event.stopPropagation();playAlbumFromStart('${a.id}')"><span class="ic ic-play" aria-hidden="true"></span> Spill</button>
@@ -1312,7 +1326,7 @@ function renderAlbumBeats(beats,mode,customEl){
           <div class="ab-stars" onclick="event.stopPropagation()">${stars}</div>
           ${listMode==="album"?`<div class="progress-wrap" onclick="event.stopPropagation()">
             <div class="progress-label"><span>Fremdrift</span><strong id="abidone-${b.id}">${window.mvStages?mvStages.fmt(b.done||0):(b.done||0)+'%'}</strong><button type="button" class="ab-progress-edit" aria-controls="abirange-${b.id}" aria-expanded="false" onclick="mvToggleProgressEdit(this,'${b.id}')">Endre</button></div>
-            <input type="range" class="ab-progress-range" id="abirange-${b.id}" min="0" max="100" value="${b.done||0}" style="--pct:${b.done||0}%" disabled aria-label="Fremdrift for ${esc(b.name)}" oninput="setAlbumBeatDone('${b.id}',this.value)">
+            <input type="range" class="ab-progress-range" id="abirange-${b.id}" min="0" max="100" value="${b.done||0}" style="--pct:${b.done||0}%;--range-c:${window.mvStages?mvStages.of(b).color:'var(--accent)'}" disabled aria-label="Fremdrift for ${esc(b.name)}" oninput="setAlbumBeatDone('${b.id}',this.value)">
           </div>`:""}
         </div>
       </div>
@@ -1613,7 +1627,7 @@ function setAlbumBeatDone(id,val){
   b.done=clamp(val);saveState();
   const lbl=document.getElementById(`abidone-${id}`);if(lbl)lbl.textContent=window.mvStages?mvStages.fmt(b.done||0):b.done+"%";
   // V11: one combined bar — the range input itself shows the fill via --pct.
-  const rng=document.getElementById(`abirange-${id}`);if(rng){rng.value=b.done;rng.style.setProperty('--pct',b.done+'%');}
+  const rng=document.getElementById(`abirange-${id}`);if(rng){rng.value=b.done;rng.style.setProperty('--pct',b.done+'%');if(window.mvStages)rng.style.setProperty('--range-c',mvStages.of(b).color);}
 }
 // V14: crop the largest CENTERED square of the source and scale it into a square canvas —
 // no stretch, no over-zoom, no letterbox bars. Shared by every cover upload so they're consistent.

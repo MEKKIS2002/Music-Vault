@@ -307,8 +307,7 @@
     const beats = beatsFromIds(album.beatIds);
     const totalSec = beats.reduce((s,b)=>s+Number(b.duration||0),0);
     const dur = totalSec>0 ? Math.floor(totalSec/60)+':'+String(Math.floor(totalSec%60)).padStart(2,'0') : null;
-    const STATUS_COLORS = {'Idé':'#f0a579','Skriving':'#bfb2a6','Innspilling':'#d68155','Mixing':'#d68155','Miks':'#d68155','Master':'#d68155','Klar for release':'#a6be8b','Ferdig':'#a6be8b'};
-    const stCol = STATUS_COLORS[album.status||'Idé'] || '#d68155';
+    const stCol = (() => { const l = window.mvStages ? mvStages.normalizeAlbum(album.status) : (album.status || 'Idé'); const s = window.mvStages && mvStages.list.find(x => x.label === l); return s ? s.color : 'var(--accent)'; })();
     const mid = Math.ceil(beats.length/2);
     const coverUrl = album.cover || '';
     const PREVIEW_SEC = 17;
