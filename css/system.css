@@ -759,3 +759,16 @@ input.ab-progress-range[style*="--range-c"]::-moz-range-progress{ background: va
 
 .mv-gear-label{ flex-direction: column; align-items: flex-start !important; gap: 4px !important; white-space: normal; }
 .mv-gear-label-leave{ margin-left: -6px; }
+
+/* Beats: steg og fremdrift ved navnet */
+.bl-stage{ display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 1px 8px; border-radius: 999px; font-size: 11px; font-weight: 700; white-space: nowrap; vertical-align: middle;
+  color: var(--chip-c); background: color-mix(in srgb, var(--chip-c) 13%, transparent); border: 1px solid color-mix(in srgb, var(--chip-c) 30%, transparent); font-variant-numeric: tabular-nums; }
+.bl-stage i{ width: 6px; height: 6px; border-radius: 50%; background: var(--chip-c); }
+@media (max-width: 768px){ .bl-stage{ margin-left: 0; margin-top: 2px; } }
+
+/* CD i albumet: spornummer og kant i stegfargen, så like cover kan skilles (posisjon arves — .mv-cd er relative eller absolute) */
+.mv-cd-ring{ position: absolute; inset: 0; border-radius: 50%; box-shadow: inset 0 0 0 3px var(--cd-ring); opacity: .9; pointer-events: none; }
+.mv-cd-no{ position: absolute; left: 50%; top: 4%; transform: translateX(-50%); padding: 1px 6px; border-radius: 999px; font: 800 11px/1.3 var(--font-ui, system-ui), sans-serif; letter-spacing: .04em;
+  color: #1b130e; background: rgb(255 255 255 / .82); font-variant-numeric: tabular-nums; pointer-events: none; }
+
+.album-beat-listmode .mv-cd-no{ display: none; }   /* rader har nummeret foran tittelen */

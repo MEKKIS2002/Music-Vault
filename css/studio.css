@@ -2147,7 +2147,9 @@ html body .ll-view-menu .ll-view-btn{ display: flex !important; align-items: cen
 /* Seksjonshodet: tellingen, ⋯ og «Merk ferdig» vises når du er i seksjonen (mus eller tastatur);
    «✓ Ferdig» vises alltid. På berøringsskjerm vises alt som før. */
 @media (hover: hover){
-  html body #llSections .ll-section:not(:hover):not(:focus-within) :is(.ll-section-line-count, .ll-section-menu-btn, .ll-section-done-btn:not(.done)){ opacity: 0 !important; }
+  /* ⋯ og linjetellingen synes alltid (dempet), så du ser at de finnes; «Merk ferdig» bare når du er i seksjonen */
+  html body #llSections .ll-section:not(:hover):not(:focus-within) .ll-section-done-btn:not(.done){ opacity: 0 !important; }
+  html body #llSections .ll-section:not(:hover):not(:focus-within) :is(.ll-section-line-count, .ll-section-menu-btn){ opacity: .38 !important; }
 }
 
 

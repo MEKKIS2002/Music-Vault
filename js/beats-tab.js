@@ -197,6 +197,7 @@
   function renderBeatsTab() {
     const container = document.getElementById('beatsTabContent');
     if (!container) return;
+    setTimeout(() => { try { fillMissingDurations(); } catch (e) {} }, 1500);
     const beats = getFilteredBeats();
     const total = (typeof state !== 'undefined' ? state : window.state)?.beats?.filter(b => !b.archived).length || 0;
 
@@ -261,7 +262,7 @@
                 <span class="bl-num">${i + 1}</span>
                 <span class="bl-cover"><span class="mv-cd bl-cd" aria-hidden="true" style="${window.mvCdStyle ? mvCdStyle(b.id) : ''}"></span>${coverHtml}</span>
                 <span class="bl-name">
-                  <span class="bl-title">${esc(b.name)}</span>${window.mvIsSongPublic && window.mvIsSongPublic(b.id) ? '<span class="mv-public-badge' + (window.mvBadgeAttrs ? mvBadgeAttrs(b.id) : '') + '" title="Synlig for alle med Music Vault-konto i Explore"><span class="ic ic-globe" aria-hidden="true"></span> Offentlig</span>' : ''}
+                  <span class="bl-title">${esc(b.name)}</span>${window.mvStages ? (() => { const s = mvStages.of(b); return `<span class="bl-stage" style="--chip-c:${s.color}" title="Steg og fremdrift"><i aria-hidden="true"></i>${esc(s.label)} · ${mvStages.fmt(mvStages.pct(b))}</span>`; })() : ''}${window.mvIsSongPublic && window.mvIsSongPublic(b.id) ? '<span class="mv-public-badge' + (window.mvBadgeAttrs ? mvBadgeAttrs(b.id) : '') + '" title="Synlig for alle med Music Vault-konto i Explore"><span class="ic ic-globe" aria-hidden="true"></span> Offentlig</span>' : ''}
                   <span class="ab-playcount${(Number(b.playCount)||0)?'':' empty'}" data-pc-id="${b.id}" title="${esc(typeof playCountTitle==='function'?playCountTitle(b):'')}"><span class="ic ic-headphones" aria-hidden="true"></span> ${Number(b.playCount)||0}</span>
                   ${b.rating ? `<span class="bl-rating">${'★'.repeat(Math.round(b.rating/2))}</span>` : ''}
                   ${fresh(b) ? `<button type="button" class="bl-write" onclick="event.stopPropagation();mvWriteLyrics('${b.id}')" aria-label="Skriv tekst til ${esc(b.name)}"><span class="ic ic-pen" aria-hidden="true"></span>Skriv tekst</button>` : ''}
@@ -269,7 +270,7 @@
                 <span class="bl-collections">${colChips}</span>
                 <span class="bl-uploader">${(window.mvUploaderName?mvUploaderName(b):b.uploadedBy) ? `<span class="bl-uploader-tag"><span class="ic ic-user" aria-hidden="true"></span> ${esc((window.mvUploaderName?mvUploaderName(b):b.uploadedBy))}</span>` : '<span style="color:var(--muted)">—</span>'}</span>
                 <span class="bl-date">${fmtDate(b.createdAt)}</span>
-                <span class="bl-dur">${fmtDur(b.duration)}</span>
+                <span class="bl-dur" data-dur-id="${b.id}">${fmtDur(b.duration)}</span>
                 <span class="bl-actions">
                   <button class="bl-play" onclick="event.stopPropagation();beatsTab.playBeat('${b.id}')" title="Spill" aria-label="Spill ${esc(b.name)}"><span class="ic ic-play" aria-hidden="true"></span></button>
                   <button class="bl-star${b.favorite?' active':''}" data-fav-id="${b.id}" onclick="event.stopPropagation();beatsTab.toggleFav('${b.id}')" title="${b.favorite?'Fjern favoritt':'Legg til favoritt'}" aria-label="${b.favorite?'Fjern favoritt':'Legg til favoritt'}: ${esc(b.name)}" aria-pressed="${b.favorite?'true':'false'}"><span class="ic ic-heart" aria-hidden="true"></span></button>
@@ -523,6 +524,39 @@
     }
   }
   window.beatsTabStoreDuration = tryStoreDuration;
+
+  // Låter uten lengde (lagret før dette fantes): mål lengden i bakgrunnen fra lydfilens metadata,
+  // to om gangen, og bare for låter med lydfil på nett. Lagres på låten, så det skjer bare én gang.
+  let _durBusy = false; const _durTried = new Set();   // bare denne økten, ikke lagret
+  function fillMissingDurations() {
+    if (_durBusy) return;
+    const st = typeof state !== 'undefined' ? state : window.state;
+    const todo = (st?.beats || []).filter(b => !(b.duration > 0) && /^https?:\/\//i.test(b.audio_url || b.url || '') && !_durTried.has(b.id)).slice(0, 40);
+    if (!todo.length) return;
+    _durBusy = true;
+    let i = 0, active = 0, changed = false;
+    const next = () => {
+      if (i >= todo.length && !active) { _durBusy = false; if (changed && typeof saveState === 'function') saveState(); return; }
+      while (active < 2 && i < todo.length) {
+        const b = todo[i++]; _durTried.add(b.id); active++;
+        const a = new Audio(); a.preload = 'metadata';
+        let done = false;
+        const fin = () => { if (done) return; done = true; active--; a.removeAttribute('src'); try { a.load(); } catch (e) {} next(); };
+        a.addEventListener('loadedmetadata', () => {
+          if (isFinite(a.duration) && a.duration > 0) {
+            b.duration = a.duration; changed = true;
+            document.querySelectorAll(`[data-dur-id="${CSS.escape(b.id)}"]`).forEach(el => el.textContent = fmtDur(b.duration));
+          }
+          fin();
+        }, { once: true });
+        a.addEventListener('error', fin, { once: true });
+        setTimeout(fin, 15000);
+        a.src = b.audio_url || b.url;
+      }
+    };
+    next();
+  }
+  window.mvFillDurations = fillMissingDurations;
 
   // ── Init ──────────────────────────────────────────────────────────────────
   function init() {
