@@ -293,6 +293,43 @@ window.mvLoadShareStats = async function(kind, token, el){
     });
     return res.ok;
   };
+  // ── Arkivert eller slettet låt skal ikke være offentlig ───────────────────
+  // Arkiver: låten tas ned fra Explore og artistsiden (is_public=false). Gjenoppretter du den,
+  // er den privat til du gjør den offentlig igjen.
+  // Slett: alle delinger av låten slettes (også lenker), siden låten og lydfilen er borte.
+  window.mvUnpublishBeat = async function(beatId, { remove = false } = {}){
+    if(!beatId) return false;
+    const {token, uid} = await getAuth(); if(!uid) return false;
+    const url = `${SB_URL}/rest/v1/song_shares?beat_id=eq.${encodeURIComponent(beatId)}&owner_id=eq.${uid}`;
+    try{
+      const res = remove
+        ? await fetch(url, { method:'DELETE', headers:{...hdrs(token),'Prefer':'return=minimal'} })
+        : await fetch(url + '&is_public=eq.true', { method:'PATCH', headers:{...hdrs(token),'Prefer':'return=minimal'}, body: JSON.stringify({ is_public:false }) });
+      if(!res.ok){ console.warn('[share] kunne ikke ta ned', beatId, res.status); return false; }
+    }catch(e){ console.warn('[share] kunne ikke ta ned', beatId, e); return false; }
+    const b = getState()?.beats?.find(x=>x.id===beatId);
+    if(b){ b.isPublic = false; if(remove){ delete b.shareToken; b.shareEnabled = false; } if(typeof saveState==='function') saveState(); }
+    return true;
+  };
+  // Rydding ved oppstart: offentlige låter som er slettet eller arkivert i skyen, tas ned.
+  // Skyens låtliste er fasit (ikke den lokale), så en halvlastet lokal liste kan ikke ta ned noe ved en feil.
+  async function cleanupPublicShares(){
+    const {token, uid} = await getAuth(); if(!uid || token === SB_KEY) return;
+    try{
+      const sr = await fetch(`${SB_URL}/rest/v1/song_shares?owner_id=eq.${uid}&is_public=eq.true&select=id,beat_id`, {headers:hdrs(token)});
+      if(!sr.ok) return; const shares = await sr.json(); if(!shares.length) return;
+      const ids = [...new Set(shares.map(s=>s.beat_id).filter(Boolean))]; if(!ids.length) return;
+      const br = await fetch(`${SB_URL}/rest/v1/beats?owner_id=eq.${uid}&id=in.(${ids.map(encodeURIComponent).join(',')})&select=id,archived`, {headers:hdrs(token)});
+      if(!br.ok) return; const rows = await br.json();
+      const live = new Map(rows.map(r=>[r.id, !!r.archived]));
+      for(const id of ids){
+        if(!live.has(id)) await window.mvUnpublishBeat(id);            // slettet: ikke lenger offentlig
+        else if(live.get(id)) await window.mvUnpublishBeat(id);        // arkivert
+      }
+    }catch(e){ console.warn('[share] opprydding feilet', e); }
+  }
+  setTimeout(()=>{ cleanupPublicShares(); }, 9000);
+
   window.deleteSongShare = async function(token){
     const {token:authToken, uid} = await getAuth();
     if(!uid) return false;

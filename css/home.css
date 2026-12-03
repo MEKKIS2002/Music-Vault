@@ -365,3 +365,14 @@
 /* Hjem: prosjekter uten cover får sin egen farge; nye album sier «ikke startet» */
 .dash-proj-cover.is-tinted{ color: rgb(255 255 255 / .85); }
 .dash-proj-new{ color: var(--muted); font-style: italic; }
+
+/* Hjem: «+ Ny ▾» samler nytt album og ny mixtape */
+.dq-new{ position: relative; }
+.dq-new > summary{ list-style: none; cursor: pointer; }
+.dq-new > summary::-webkit-details-marker{ display: none; }
+.dq-new-menu{ position: absolute; top: calc(100% + 6px); right: 0; z-index: 60; min-width: 180px; padding: 6px; display: grid; gap: 2px;
+  background: var(--surface-1, var(--panel)); border: 1px solid var(--line); border-radius: var(--radius, 10px); box-shadow: 0 14px 34px rgb(0 0 0 / .3); }
+.dq-new-menu button{ all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 8px; font-weight: 600; font-size: 14px; color: var(--text); }
+.dq-new-menu button:hover, .dq-new-menu button:focus-visible{ background: var(--raised, rgb(var(--ink-rgb) / .08)); }
+.dq-new-menu .ic{ width: 16px; height: 16px; }
+

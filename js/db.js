@@ -818,7 +818,10 @@ window.mvUploadDetails=function(beats){
     const w=document.createElement('div'); w.id='mvUpDlg'; w.className='mv-confirm mv-updlg';
     document.body.appendChild(w);
     const close=()=>{ w.remove(); removeEventListener('keydown',key,true); if(!result) ret&&ret.focus&&ret.focus(); resolve(result); };
-    const key=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation(); next(false); }
+    let dirty=false, warned=false;
+    const key=e=>{ if(e.key==='Escape'){ e.preventDefault(); e.stopPropagation();
+        if(dirty&&!warned){ warned=true; const wn=w.querySelector('.mv-updlg-warn'); if(wn) wn.hidden=false; w.querySelector('[data-a="save"], button[type="submit"]')?.focus(); return; }
+        next(false); }
       if(e.key==='Tab'){ const f=[...w.querySelectorAll('input,select,button')].filter(x=>!x.disabled&&x.offsetParent), j=f.indexOf(document.activeElement); e.preventDefault(); f[(j+(e.shiftKey?-1:1)+f.length)%f.length].focus(); } };
     addEventListener('keydown',key,true);
     function render(){
@@ -831,21 +834,29 @@ window.mvUploadDetails=function(beats){
         <div class="mv-updlg-hd"><h2 id="mvUpT">Om låten</h2>${multi?`<span class="mv-updlg-count">${i+1} av ${beats.length}</span>`:''}</div>
         <p class="mv-updlg-sub">Lastet opp. Rett det som trengs — du kan endre alt senere.</p>
         <label class="mv-updlg-f mv-updlg-wide"><span>Navn</span><input name="name" type="text" maxlength="120" value="${esc(nm)}" required></label>
+        ${stages.length?`<label class="mv-updlg-f"><span>Steg</span><select name="stage">${stages.map(s=>`<option value="${s.key}"${s.key===st?' selected':''}>${esc(s.label)}</option>`).join('')}</select></label>`:''}
+        <label class="mv-updlg-f"><span>Legg i album</span><select name="album"><option value="">Ingen</option><option value="__new">+ Nytt album …</option>${(state.albums||[]).filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}"${String(a.id)===last.album?' selected':''}>${esc(a.name||'Uten navn')}</option>`).join('')}</select></label>
+        <label class="mv-updlg-f mv-updlg-wide" data-newalbum hidden><span>Navn på nytt album</span><input name="newalbum" type="text" maxlength="120" placeholder="F.eks. Sommer 2027"></label>
+        <details class="mv-updlg-more mv-updlg-wide"><summary>Flere detaljer <small>BPM, toneart, mixtape, offentlig</small></summary><div class="mv-updlg-more-body">
         <label class="mv-updlg-f"><span>BPM</span><input name="bpm" type="number" inputmode="numeric" min="40" max="260" step="1" value="${Number(b.bpm)>0?Math.round(b.bpm):''}" placeholder="Finnes automatisk"></label>
         <label class="mv-updlg-f"><span>Toneart</span><select name="key"><option value="">${b.key?'–':'Finnes automatisk'}</option>${kOpts.map(([v,l])=>`<option value="${esc(v)}"${v===b.key?' selected':''}>${esc(l)}</option>`).join('')}</select></label>
-        ${stages.length?`<label class="mv-updlg-f"><span>Steg</span><select name="stage">${stages.map(s=>`<option value="${s.key}"${s.key===st?' selected':''}>${esc(s.label)}</option>`).join('')}</select></label>`:''}
-        <label class="mv-updlg-f"><span>Legg i album</span><select name="album"><option value="">Ingen</option>${(state.albums||[]).filter(a=>!a.archived).map(a=>`<option value="${esc(a.id)}"${String(a.id)===last.album?' selected':''}>${esc(a.name||'Uten navn')}</option>`).join('')}</select></label>
         ${(state.mixtapes||[]).some(m=>!m.archived)?`<label class="mv-updlg-f"><span>Legg i mixtape</span><select name="mixtape"><option value="">Ingen</option>${(state.mixtapes||[]).filter(m=>!m.archived).map(m=>`<option value="${esc(m.id)}"${String(m.id)===last.mixtape?' selected':''}>${esc(m.name||'Uten navn')}</option>`).join('')}</select></label>`:''}
         <label class="mv-updlg-pub mv-updlg-wide"><input name="pub" type="checkbox"${b.isPublic?' checked':''}><span><b>Gjør offentlig på Explore</b><small>Alle kan høre låten. Skjer når lydfilen er ferdig lastet opp.</small></span></label>
+        </div></details>
+        <p class="mv-updlg-warn mv-updlg-wide" hidden>Du har endringer som ikke er lagret. Trykk Escape igjen for å forkaste dem, eller Lagre.</p>
         <div class="mv-confirm-btns">${multi
           ?`<button type="button" class="ghost-btn" data-a="skip">${i<beats.length-1?'Hopp over':'Lukk'}</button><button type="submit" class="primary-btn">${i<beats.length-1?'Lagre og neste':'Lagre'}</button>`
-          :`<button type="button" class="ghost-btn" data-a="skip">Lukk</button><button type="button" class="ghost-btn" data-a="save">Lagre</button><button type="submit" class="primary-btn">Lagre og skriv tekst</button>`}</div>
+          :`<button type="button" class="ghost-btn" data-a="skip">Hopp over</button><button type="button" class="ghost-btn" data-a="save">Lagre</button><button type="submit" class="primary-btn">Lagre og skriv tekst</button>`}</div>
       </form>`;
       if(window.mvI18n&&typeof mvI18n.translate==='function'){ try{ mvI18n.translate(w); }catch(e){} }
       const f=w.querySelector('form');
       f.addEventListener('submit',e=>{ e.preventDefault(); if(!multi) result={write:b.id}; next(true); });
       w.querySelector('[data-a="skip"]').onclick=()=>next(false);
       const sv=w.querySelector('[data-a="save"]'); if(sv) sv.onclick=()=>next(true);
+      dirty=false; warned=false;
+      f.addEventListener('input',()=>{ dirty=true; }); f.addEventListener('change',()=>{ dirty=true; });
+      const alSel=f.querySelector('[name="album"]'), na=f.querySelector('[data-newalbum]');
+      if(alSel&&na) alSel.addEventListener('change',()=>{ na.hidden=alSel.value!=='__new'; if(!na.hidden) na.querySelector('input').focus(); });
       // På berøringsskjerm åpnes ikke tastaturet av seg selv (det dekker knappene)
       if(matchMedia('(pointer: coarse)').matches) f.querySelector('button[type="submit"]').focus();
       else { const n=f.querySelector('[name="name"]'); n.focus(); n.select(); }
@@ -858,11 +869,12 @@ window.mvUploadDetails=function(beats){
       if(bpm>=40&&bpm<=260&&bpm!==Math.round(Number(b.bpm)||0)){ b.bpm=bpm; b.bpmSource='manuell'; b.bpmChecked=true; }
       const k=v('key').value; if(k&&k!==b.key){ b.key=k; b.keySource='manuell'; }
       const sv=v('stage'); if(sv&&window.mvStages&&sv.value!==mvStages.of(b).key) mvStages.set(b,sv.value);
-      const al=v('album').value&&(state.albums||[]).find(a=>String(a.id)===v('album').value);
+      let al=v('album').value&&(state.albums||[]).find(a=>String(a.id)===v('album').value);
+      if(v('album').value==='__new'){ const nm2=(v('newalbum').value||'').trim(); if(nm2){ al={id:uid(),name:nm2,cover:null,beatIds:[],createdAt:Date.now()}; state.albums.unshift(al); } }
       if(al){ al.beatIds=al.beatIds||[]; if(!al.beatIds.includes(b.id)) al.beatIds.push(b.id); if(typeof inheritCollectionCover==='function') inheritCollectionCover(b,al,'album'); }
       const mv=v('mixtape'), mt=mv&&mv.value&&(state.mixtapes||[]).find(m=>String(m.id)===mv.value);
       if(mt){ mt.beatIds=mt.beatIds||[]; if(!mt.beatIds.includes(b.id)) mt.beatIds.push(b.id); if(!al&&typeof inheritCollectionCover==='function') inheritCollectionCover(b,mt,'mixtape'); }
-      last.album=v('album').value; last.mixtape=mv?mv.value:''; last.stage=sv?sv.value:'';
+      last.album=al?String(al.id):''; last.mixtape=mv?mv.value:''; last.stage=sv?sv.value:'';
       if(v('pub').checked&&!b.isPublic) mvPublishWhenUploaded(b.id);
       saveState();
     }
@@ -986,6 +998,7 @@ async function deleteBeat(id){
   if(!window.isAdminMode){showToast("Kun admin kan slette låter");return;}
   if(!(await mvConfirm({title:'Slette låten for godt?',body:'Låten og lydfilen slettes fra skyen og kan ikke hentes tilbake. Vil du bare ha den bort, kan du arkivere den i stedet.',ok:'Slett for godt',danger:true})))return;
   const beat = state.beats.find(b=>b.id===id);
+  if(typeof window.mvUnpublishBeat==='function') window.mvUnpublishBeat(id,{remove:true});   // ikke lenger offentlig eller delt
   state.beats=state.beats.filter(b=>b.id!==id);
   state.albums.forEach(a=>{a.beatIds=a.beatIds.filter(x=>x!==id);});
   state.mixtapes.forEach(m=>{m.beatIds=m.beatIds.filter(x=>x!==id);});
@@ -2527,3 +2540,7 @@ requestAnimationFrame(()=>{
     document.querySelectorAll('.tab-view:not(.hidden)').forEach(v=>v.classList.add('tab-visible'));
   }
 });
+
+// «+ Ny ▾» på Hjem: lukk ved klikk utenfor og Escape
+document.addEventListener('click',e=>{document.querySelectorAll('details.dq-new[open]').forEach(d=>{if(!d.contains(e.target))d.open=false;});});
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;document.querySelectorAll('details.dq-new[open]').forEach(d=>{d.open=false;d.querySelector('summary')?.focus();});});
