@@ -194,6 +194,8 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sync); else sync();
   })();
   // BPM/toneart redigeres i en liten boble rett ved knappene i dekket (før: i ⋯-menyen langt unna)
+  // BPM/toneart-merket i det smale dekket: åpner feltet som mangler (BPM først), uten å utvide dekket
+  window.llMiniInfoClick = function(){ const b = getBeat(window.currentLyricLabBeatId) || {}; window.llOpenSongInfo(Number(b.bpm) > 0 ? 'key' : 'bpm'); };
   window.llOpenSongInfo = function(field){
     const pop = document.getElementById('llKnobPop'); if (!pop) return;
     setTimeout(() => {                                  // etter klikket, så «klikk utenfor» ikke lukker den med en gang
@@ -342,9 +344,9 @@
         >${llTextToHtml(sec.text)}</div>
       </div>
       <div class="ll-section-menu" id="llmenu-${esc(sec.id)}">
-        <button onclick="llDuplicateSection('${esc(sec.id)}')">⧉ Dupliser</button>
-        <button onclick="llMoveSectionUp('${esc(sec.id)}')">↑ Flytt opp</button>
-        <button onclick="llMoveSectionDown('${esc(sec.id)}')">↓ Flytt ned</button>
+        <button onclick="llDuplicateSection('${esc(sec.id)}')"><span class="ic ic-clipboard" aria-hidden="true"></span> Dupliser</button>
+        <button onclick="llMoveSectionUp('${esc(sec.id)}')"><span class="ic ic-mv-up" aria-hidden="true"></span> Flytt opp</button>
+        <button onclick="llMoveSectionDown('${esc(sec.id)}')"><span class="ic ic-mv-down" aria-hidden="true"></span> Flytt ned</button>
         <button onclick="llSaveVersion('${esc(sec.id)}')"><span class="ic ic-save" aria-hidden="true"></span> Lagre versjon</button>
         <button onclick="llShowHistory('${esc(sec.id)}')"><span class="ic ic-clock" aria-hidden="true"></span> Historikk</button>
         <button class="danger" onclick="llDeleteSection('${esc(sec.id)}')"><span class="ic ic-trash" aria-hidden="true"></span> Slett seksjon</button>
@@ -473,7 +475,7 @@
         <button class="ll-deck-btn" id="llWaveLoopBtn" onclick="llToggleLoop()" title="Loop av/på — dra over bølgeformen for å markere"><span class="ic ic-refresh" aria-hidden="true"></span> Loop</button>
       </div>
       <div class="ll-deck-mini" aria-label="Låtinfo">
-        <button type="button" class="ll-deck-mini-info" id="llDeckMiniInfo" onclick="llExpandDeck()" title="Vis hele dekket (BPM, toneart, VU)">${llMiniInfo(beat)}</button>
+        <button type="button" class="ll-deck-mini-info" id="llDeckMiniInfo" onclick="event.stopPropagation();llMiniInfoClick()" title="Endre BPM og toneart">${llMiniInfo(beat)}</button>
         <button type="button" class="ll-deck-mini-btn" onclick="llExpandDeck()" aria-label="Vis hele dekket">Vis dekk ▾</button>
       </div>
       <div class="ll-wave-col">

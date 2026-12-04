@@ -467,6 +467,20 @@
 
 /* Board: stegvelgeren vises på kortet du er på (mus eller tastatur) — kolonnen viser allerede steget. Alltid synlig på berøring. */
 @media (hover: hover){
-  /* Stegvelgeren er alltid i full styrke (dempet så den ut som deaktivert); bare pilen kommer frem på kortet du er på */
-  #pipelineTab .pl3-bcard:not(:hover):not(:focus-within) .pl3-bcard-stage select.mv-stage-pill{ background-image: none !important; padding-right: 10px !important; }
+  /* Kolonnen viser allerede steget: velgeren kommer frem på kortet du er på (plassen holdes, så ingenting hopper).
+     På berøringsskjerm vises den alltid. */
+  #pipelineTab .pl3-bcard:not(:hover):not(:focus-within) .pl3-bcard-stage{ visibility: hidden; }
 }
+
+/* Neste steg på kortet er en knapp — vis det ved hover og fokus */
+#pipelineTab .pl3-bcard-step{ border-radius: 6px; padding: 2px 6px; margin-left: -6px; }
+#pipelineTab .pl3-bcard-step:hover{ background: color-mix(in srgb, var(--accent) 14%, transparent); text-decoration: none; }
+#pipelineTab .pl3-bcard-step:focus-visible{ outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* Pipeline-toppen: «Klar for release»-linjen er hovedbudskapet; luft før sporlisten */
+#pipelineTab .pl3-release-t{ font-family: var(--font-display, Georgia, serif) !important; font-weight: 400 !important; font-size: clamp(1.15rem, 1.6vw, 1.45rem) !important; line-height: 1.2; color: var(--text); display: flex; align-items: center; gap: 6px; }
+#pipelineTab .pl3-release-t.is-ready{ color: var(--ok); }
+#pipelineTab .pl3-hero-metrics{ display: grid !important; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: start; }
+@media (max-width: 900px){ #pipelineTab .pl3-hero-metrics{ grid-template-columns: 1fr; } }
+#pipelineTab .pl3-focus{ margin-bottom: 1.25rem; }
+

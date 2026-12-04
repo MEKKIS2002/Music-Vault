@@ -11,25 +11,53 @@
   const visible = el => !!el && el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
   const first = sels => sels.map(s => document.querySelector(s)).find(visible) || null;
 
-  // Hvert steg: tittel, kort tekst, og hva som lyses opp (desktop / mobil)
-  const STEPS = [
-    { title: 'Last opp en låt', body: 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».',
-      target: () => first(['.dash-quick .dq-upload', '#mvMobFab', '.beats-upload-btn']) },
-    { title: 'Skriv tekst', body: 'Åpne Lyric Lab, velg låten og skriv teksten i seksjonene.',
-      target: () => first(mobile() ? ['.mv-mob-btn[data-mob-tab="lyriclab"]'] : ['.mv-tabs .tab-btn[data-tab="lyriclab"]']) },
-    { title: 'Lag et album', body: 'Samle låtene dine i et album her.',
-      target: () => first(mobile() ? ['.mv-mob-btn[data-mob-tab="albums"]'] : ['.mv-tabs .tab-btn[data-tab="albums"]']) },
-    { title: 'Følg med mot release', body: 'I Pipeline ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.',
-      mobileBody: 'Under Meny finner du Pipeline. Der ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.',
-      target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="pipeline"]']) },
-    { title: 'Trenger du hjelp?', body: 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du igjen i innstillingsmenyen her, under Kom i gang.',
-      target: () => first(['#mvGearBtn']) },
-  ];
+  // Én veiledning per pakke: hver pakke ser bare sine egne sider (js/packages.js), så stegene peker
+  // alltid på noe som finnes. Hver pakke husker for seg om veiledningen er sett.
+  const PKG = () => { try { return sessionStorage.getItem('mv_package') || (sessionStorage.getItem('mv_role') === 'admin' ? 'admin' : 'artist'); } catch (e) { return 'artist'; } };
+  const KIND = () => ({ admin: 'full', pro: 'full', artist: 'artist', label: 'label', viewer: 'viewer' })[PKG()] || 'artist';
+  const SEEN_KEY = () => KIND() === 'full' ? SEEN : SEEN + ':' + KIND();
+  const tab = t => () => first(mobile() ? [`.mv-mob-btn[data-mob-tab="${t}"]`, '#mvMobMenuBtn'] : [`.mv-tabs .tab-btn[data-tab="${t}"]`]);
+  const upload = () => first(['.dash-quick .dq-upload', '#mvMobFab', '.beats-upload-btn']);
+  const help = { title: 'Trenger du hjelp?', body: 'Trykk på ? der den står for en kort forklaring. Denne veiledningen finner du igjen i innstillingsmenyen her, under Kom i gang.', target: () => first(['#mvGearBtn']) };
+  const TOURS = {
+    full: [
+      { title: 'Last opp en låt', body: 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».', target: upload },
+      { title: 'Skriv tekst', body: 'Åpne Lyric Lab, velg låten og skriv teksten i seksjonene.', target: tab('lyriclab') },
+      { title: 'Lag et album', body: 'Samle låtene dine i et album her.', target: tab('albums') },
+      { title: 'Følg med mot release', body: 'I Pipeline ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.',
+        mobileBody: 'Under Meny finner du Pipeline. Der ser du hvor langt albumet er kommet, og hvilke låter som ikke er ferdige.', target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="pipeline"]']) },
+      help,
+    ],
+    artist: [
+      { title: 'Last opp en låt', body: 'Trykk her og velg en lydfil. Rett navnet om du vil, og trykk «Lagre og skriv tekst».', target: upload },
+      { title: 'Skriv tekst', body: 'Åpne Lyric Lab, velg låten og skriv teksten i seksjonene.', target: tab('lyriclab') },
+      { title: 'Lag et album', body: 'Samle låtene dine i et album. Der ser du også hvor langt hver låt er kommet.', target: tab('albums') },
+      { title: 'Vis frem musikken', body: 'På Artistsiden velger du hvilke låter andre kan høre, og hvordan siden din ser ut.',
+        mobileBody: 'Under Meny finner du Artistsiden. Der velger du hvilke låter andre kan høre.', target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="artistpage"]']) },
+      help,
+    ],
+    label: [
+      { title: 'Oversikten over artistene', body: 'Her ser du artistene dine, hva de jobber med og hva som er nytt.', target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="label"]']) },
+      { title: 'Lytt og gi tilbakemelding', body: 'Åpne et album for å høre låtene og skrive kommentarer til artisten.', target: tab('albums') },
+      { title: 'Følg med mot release', body: 'I Pipeline ser du hvor langt hvert album er kommet, og hvilke låter som ikke er ferdige.',
+        mobileBody: 'Under Meny finner du Pipeline. Der ser du hvor langt hvert album er kommet.', target: () => first(mobile() ? ['#mvMobMenuBtn'] : ['.mv-tabs .tab-btn[data-tab="pipeline"]']) },
+      { title: 'Del og pitch', body: 'Mixtapes er samlinger du kan dele med andre, for eksempel når du pitcher låter.', target: tab('mixtapes') },
+      help,
+    ],
+    viewer: [
+      { title: 'Mixtapes delt med deg', body: 'Her finner du mixtapene du har fått tilgang til. Trykk på en for å høre den.', target: tab('mixtapes') },
+      help,
+    ],
+  };
+  const STEPS_FOR = () => TOURS[KIND()] || TOURS.artist;
+  let STEPS = STEPS_FOR();
 
   let root = null, step = 0, frame = 0, lastFocus = null;
 
+  // Start på pakkens førsteside (Hjem; Label-oversikten for label; Mixtapes for lyttere)
   function goHome() {
-    const t = document.querySelector('.tab-btn[data-tab="hjem"]');
+    const startTab = ({ label: 'label', viewer: 'mixtapes' })[KIND()] || 'hjem';
+    const t = document.querySelector(`.tab-btn[data-tab="${startTab}"]`) || document.querySelector('.tab-btn[data-tab="hjem"]');
     if (t && !t.classList.contains('active')) t.click();
   }
 
@@ -78,13 +106,14 @@
 
   function close() {
     if (!root) return;
-    try { localStorage.setItem(SEEN, '1'); } catch (e) {}
+    try { localStorage.setItem(SEEN_KEY(), '1'); } catch (e) {}
     root.remove(); root = null;
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
 
   function start() {
     { const gm = document.getElementById('mvGearMenu'); if (gm) { gm.classList.remove('open'); gm.style.display = 'none'; } }
+    STEPS = STEPS_FOR();   // pakken kan ha endret seg siden siden ble lastet
     if (root) { step = 0; render(); return; }
     lastFocus = document.activeElement;
     goHome();
@@ -107,13 +136,16 @@
 
   // Første gang: start når appen er låst opp (låseskjermen er borte)
   function autoStart() {
-    let seen = '1'; try { seen = localStorage.getItem(SEEN); } catch (e) {}
-    if (seen) return;
+    // Pakken er først kjent etter innlogging — sjekk «sett» for riktig pakke da
     let tries = 0;
     const t = setInterval(() => {
       const lock = document.getElementById('lockScreen');
       const unlocked = sessionStorage.getItem('mv_unlocked') === '1' && (!lock || getComputedStyle(lock).display === 'none');
-      if (unlocked && document.querySelector('.mv-tabs .tab-btn')) { clearInterval(t); setTimeout(start, 900); }
+      if (unlocked && document.querySelector('.mv-tabs .tab-btn')) {
+        clearInterval(t);
+        let seen = '1'; try { seen = localStorage.getItem(SEEN_KEY()); } catch (e) {}
+        if (!seen) setTimeout(start, 900);
+      }
       else if (++tries > 240) clearInterval(t);   // gi opp etter ~2 min
     }, 500);
   }

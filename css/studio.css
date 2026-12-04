@@ -2141,7 +2141,7 @@ html body .ll-view-menu > .ll-view-tools{ position: absolute; z-index: 40; top: 
   background: var(--surface-1); border: 1px solid var(--line); border-radius: 10px; box-shadow: 0 12px 30px rgb(0 0 0 / .35); width: auto !important; overflow: visible !important; }
 html body .ll-view-menu .ll-view-btn{ width: 100% !important; justify-content: flex-start; text-align: left; padding: 8px 10px !important; }
 html body .ll-view-menu .ll-view-btn[aria-pressed]::after{ content: ""; margin-left: auto; }
-html body .ll-view-menu .ll-view-btn[aria-pressed="true"]::after{ content: "✓"; color: var(--accent-ink); font-weight: 800; }
+html body .ll-view-menu .ll-view-btn[aria-pressed="true"]::after{ content: none; }   /* haken vises i boksen til venstre */
 html body .ll-view-menu .ll-view-btn{ display: flex !important; align-items: center; gap: 8px; }
 
 /* Seksjonshodet: tellingen, ⋯ og «Merk ferdig» vises når du er i seksjonen (mus eller tastatur);
@@ -2185,3 +2185,20 @@ html body .ll-view-menu > .ll-view-tools > .ll-view-btn[aria-pressed="true"]::be
 html body .ll-view-menu > .ll-view-tools > .ll-view-help{ margin-top: 4px; position: relative; color: var(--muted) !important; }
 html body .ll-view-menu > .ll-view-tools > .ll-view-help::before{ content: ""; position: absolute; left: 8px; right: 8px; top: -3px; border-top: 1px solid var(--line); }
 html body :is(.bt-dropdown, .mv-row-menu, .mv-proj-menu-panel, .ll-section-menu, .dq-new-menu, .ll-view-menu > .ll-view-tools) > [hidden]{ display: none !important; }
+
+/* ── Beats-rader: ett tydelig merke (steget), resten rolig (runde 29) ── */
+.mv-sr{ position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+html body .bl-row .mv-public-badge{ padding: 2px !important; margin-left: 6px !important; background: none !important; border: 0 !important; color: var(--muted) !important; }
+html body .bl-row .mv-public-badge .ic{ width: 14px; height: 14px; }
+html body .bl-row .ab-playcount, html body .bl-row .bl-rating{ background: none !important; border: 0 !important; padding: 0 !important; margin-left: 8px !important; color: var(--muted) !important; font-weight: 600 !important; font-size: 12px !important; }
+html body .bl-row .ab-playcount.empty{ display: none !important; }
+html body .bl-row .bl-chip, html body .bl-row .bl-chip.mixtape, html body .bl-row .bl-chip.album{ background: none !important; border: 0 !important; padding: 0 !important; color: var(--muted) !important; font-weight: 500 !important; font-size: 13px !important; }
+html body .bl-row .bl-chip + .bl-chip::before{ content: "· "; }
+/* Skillelinje over avsluttende valg (arkiver) i alle menyer */
+html body :is(.mv-proj-menu-panel, .bt-dropdown, .ll-section-menu) > .mv-menu-sep{ margin-top: 4px; position: relative; }
+html body :is(.mv-proj-menu-panel, .bt-dropdown, .ll-section-menu) > .mv-menu-sep::before{ content: ""; position: absolute; left: 8px; right: 8px; top: -3px; border-top: 1px solid var(--line); }
+/* Pil-ikoner for flytt opp/ned (samme strek som ikonsettet) */
+.ic-mv-up, .ic-mv-down{ --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 19V5M6 11l6-6 6 6'/%3E%3C/svg%3E"); }
+.ic-mv-down{ transform: rotate(180deg); }
+html body .mv-gear-label-leave{ color: var(--error, var(--danger)) !important; }
+

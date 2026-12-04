@@ -305,7 +305,7 @@
               <div class="pl3-metric-lbl"><b>Total fremgang</b><span>Snittet av låtenes fremdrift</span><span>${m.done} på 100 % · ${m.wip} i arbeid · ${m.todo} ikke startet</span></div>
             </div>
             <div class="pl3-metric pl3-cue">
-              <div class="pl3-metric-lbl"><b>${r.passed === r.total ? 'Klar for release' : 'Ikke klar for release ennå'}${window.mvHelpBtn ? mvHelpBtn('release', 'Hva betyr klar for release?') : ''}</b><span>Klar når alle låter er 100 % ferdige</span></div>
+              <div class="pl3-metric-lbl"><b class="pl3-release-t${r.passed === r.total ? ' is-ready' : ''}">${r.passed === r.total ? 'Klar for release' : 'Ikke klar for release ennå'}${window.mvHelpBtn ? mvHelpBtn('release', 'Hva betyr klar for release?') : ''}</b><span>Klar når alle låter er 100 % ferdige</span></div>
               <ul class="pl3-cue-list">${r.gates.map(gateRow).join('')}</ul>
             </div>
           </div>
@@ -477,7 +477,7 @@
         </div>
         <button type="button" class="pl3-bcard-play" draggable="false" title="Spill" aria-label="Spill ${esc(b.name || '')}"
           onclick="event.stopPropagation();if(typeof playSingleBeat==='function')playSingleBeat('${esc(b.id)}')"><span class="ic ic-play" aria-hidden="true"></span></button>
-        <div class="pl3-bcard-meter"><div class="pl3-bcard-bar"><i style="width:${pct}%"></i></div><span class="pl3-bcard-pct"><small>Fremdrift</small> ${fmt(pct)}</span></div>
+        <div class="pl3-bcard-meter"><div class="pl3-bcard-bar"><i style="width:${pct}%"></i></div><span class="pl3-bcard-pct" title="Fremdrift">${fmt(pct)}</span></div>
         ${window.mvStages && mvStages.pill ? `<div class="pl3-bcard-stage" onclick="event.stopPropagation()" ondragstart="event.preventDefault()">${mvStages.pill({ value: mvStages.of(b).key, label: 'Flytt «' + (b.name || 'låten') + '» til steg', onchange: `plSongStage('${esc(b.id)}',this.value)` })}</div>` : ''}
         ${step ? `<div class="pl3-bcard-next"><button type="button" class="pl3-bcard-step" onclick="event.stopPropagation();${(step.kind === 'lyrics' || step.kind === 'record') ? `plDoStep('${esc(b.id)}','${step.kind}')` : `plFocusGoto('${esc(b.id)}','progress')`}">→ ${esc(step.txt)}</button>${step.why ? `<small class="pl3-why">${esc(step.why)}</small>` : ''}</div>` : '<div class="pl3-bcard-next done">✓ Ferdig</div>'}
       </div>`;
