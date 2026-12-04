@@ -2229,4 +2229,15 @@
   I.add({ 'Sett BPM og toneart': 'Set BPM and key', 'Sett BPM': 'Set BPM', 'Sett toneart': 'Set key', 'Åpne i Pipeline ›': 'Open in Pipeline ›', 'Skriv et navn på albumet': 'Type a name for the album',
     'Sist jobbet med': 'Last worked on', 'Nylig lastet opp': 'Recently uploaded', 'Åpne albumet i Pipeline-boardet — flytt låter mellom steg': 'Open the album in the Pipeline board — move songs between stages' });
   I.pat([['Nærmest release i «{0}»', 'Closest to release in “{0}”']]);
+  // Veiledning per pakke
+  I.add({ 'Samle låtene dine i et album. Der ser du også hvor langt hver låt er kommet.': 'Gather your songs in an album. There you can also see how far along each song is.',
+    'Vis frem musikken': 'Show your music', 'På Artistsiden velger du hvilke låter andre kan høre, og hvordan siden din ser ut.': 'On the Artist page you choose which songs others can hear, and how your page looks.',
+    'Under Meny finner du Artistsiden. Der velger du hvilke låter andre kan høre.': 'Under Menu you will find the Artist page. There you choose which songs others can hear.',
+    'Oversikten over artistene': 'Your artists at a glance', 'Her ser du artistene dine, hva de jobber med og hva som er nytt.': 'Here you see your artists, what they are working on and what is new.',
+    'Lytt og gi tilbakemelding': 'Listen and give feedback', 'Åpne et album for å høre låtene og skrive kommentarer til artisten.': 'Open an album to hear the songs and write comments to the artist.',
+    'I Pipeline ser du hvor langt hvert album er kommet, og hvilke låter som ikke er ferdige.': 'In Pipeline you see how far each album has come, and which songs are not done.',
+    'Under Meny finner du Pipeline. Der ser du hvor langt hvert album er kommet.': 'Under Menu you will find Pipeline. There you see how far each album has come.',
+    'Del og pitch': 'Share and pitch', 'Mixtapes er samlinger du kan dele med andre, for eksempel når du pitcher låter.': 'Mixtapes are collections you can share with others, for example when you pitch songs.',
+    'Mixtapes delt med deg': 'Mixtapes shared with you', 'Her finner du mixtapene du har fått tilgang til. Trykk på en for å høre den.': 'Here you find the mixtapes you have access to. Tap one to listen.' });
+  I.add({ 'Endre BPM og toneart': 'Change BPM and key', 'Offentlig — synlig for alle med Music Vault-konto i Explore': 'Public — visible to everyone with a Music Vault account in Explore' });
 })(window.mvI18n);
