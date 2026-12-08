@@ -383,7 +383,7 @@
           <summary class="pl3-trow">
             <span class="pl3-trow-idx">${String(i+1).padStart(2,'0')}</span>
             <span class="pl3-trow-name" data-no-i18n>${esc(b.name || 'Uten navn')}</span>
-            <span class="pl3-trow-stage" style="color:${stage.color}">● ${stage.label}</span>
+            <span class="pl3-trow-stage mv-stage-read" style="--chip-c:${stage.color}"><i aria-hidden="true"></i>${stage.label}</span>
             <span class="pl3-trow-bar"><i style="width:${pct}%;background:${stage.color}"></i></span>
             <span class="pl3-trow-pct">${fmt(pct)}</span>
           </summary>

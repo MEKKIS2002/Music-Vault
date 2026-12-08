@@ -2202,3 +2202,26 @@ html body :is(.mv-proj-menu-panel, .bt-dropdown, .ll-section-menu) > .mv-menu-se
 .ic-mv-down{ transform: rotate(180deg); }
 html body .mv-gear-label-leave{ color: var(--error, var(--danger)) !important; }
 
+/* ── Steget: én lesevisning overalt (prikk + navn [+ %] i stegets farge) — runde 30 ── */
+html body :is(.bl-stage, .ab-stage, .mv-stage-read, .mv-stage-chip){
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 8px !important; border-radius: 999px !important; white-space: nowrap; vertical-align: middle;
+  font: 700 11px/1.6 var(--body) !important; font-variant-numeric: tabular-nums; letter-spacing: 0 !important; text-transform: none !important;
+  color: var(--chip-c, var(--stage-c)) !important; background: color-mix(in srgb, var(--chip-c, var(--stage-c)) 13%, transparent) !important;
+  border: 1px solid color-mix(in srgb, var(--chip-c, var(--stage-c)) 30%, transparent) !important;
+}
+html body :is(.bl-stage, .ab-stage, .mv-stage-read) > i{ width: 6px; height: 6px; border-radius: 50%; background: var(--chip-c, var(--stage-c)); flex-shrink: 0; }
+html body .ab-stage{ --chip-c: var(--stage-c); }
+/* Stegvelgerens meny */
+html body .mv-stage-menu{ min-width: 11rem; }
+.mv-stage-dot{ width: 9px; height: 9px; border-radius: 50%; background: var(--chip-c); flex-shrink: 0; margin: 0 .2rem; }
+.mv-stage-cur{ margin-left: auto; color: var(--accent-ink); font-weight: 800; }
+html body .mv-stage-menu .mv-cm-item.is-current{ background: var(--raised); }
+/* Beats: samlinger brytes i stedet for å kuttes */
+html body .bl-row .bl-chip{ max-width: none !important; overflow: visible !important; text-overflow: clip !important; white-space: normal !important; }
+html body .bl-row .bl-collections{ line-height: 1.35; }
+/* Tannhjulet: «Forlat label» rød i egen gruppe; Docs: slett står for seg selv, langt fra fullskjerm */
+html body .mv-gear-item.mv-gear-danger{ color: var(--error, var(--danger)) !important; }
+html body .mv-gear-item.mv-gear-danger .ic{ color: var(--error, var(--danger)); }
+html body .docs-ed-bar .docs-del-btn{ margin-left: 14px !important; position: relative; }
+html body .docs-ed-bar .docs-del-btn::before{ content: ""; position: absolute; left: -8px; top: 20%; bottom: 20%; border-left: 1px solid var(--line); }
+

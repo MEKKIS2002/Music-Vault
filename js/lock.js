@@ -375,13 +375,19 @@ function injectUserCorner(role){
           <div class="mv-gear-username">${username}</div>
           ${!isAdmin ? '<div class="mv-gear-pkg">'+pkgLabel+'</div>' : ''}
           <!-- Label-medlemskap står her, langt fra «Logg ut»; å forlate krever bekreftelse -->
-          <div id="mvGearLabelItem" class="mv-gear-label" style="display:none"><span>Medlem av <b id="mvGearLabelName"></b></span><button type="button" class="mv-gear-label-leave" onclick="mvGearLeaveLabel()">Forlat …</button></div>
+          <div id="mvGearLabelItem" class="mv-gear-label" style="display:none"><span>Medlem av <b id="mvGearLabelName"></b></span></div>
         </div>
         <div class="mv-gear-divider"></div>
         <div id="mvGearAppearance" class="mv-gear-appearance"></div>
         <div class="mv-gear-divider"></div>
         <button class="mv-gear-item" onclick="window.mvStartTour&&mvStartTour()"><span class="ic ic-bolt" aria-hidden="true"></span> Kom i gang</button>
         <button class="mv-gear-item" onclick="window.mvShowChangelog&&mvShowChangelog()"><span class="ic ic-list" aria-hidden="true"></span> Hva er nytt</button>
+        <!-- Å forlate et label er alvorlig: egen rød gruppe nederst, med skillelinjer rundt (og bekreftelse) -->
+        <div id="mvGearLeaveGroup" style="display:none">
+          <div class="mv-gear-divider"></div>
+          <button class="mv-gear-item mv-gear-danger" onclick="mvGearLeaveLabel()"><span class="ic ic-logout" aria-hidden="true"></span> <span id="mvGearLeaveTxt">Forlat label …</span></button>
+        </div>
+        <div class="mv-gear-divider"></div>
         <button class="mv-gear-item" onclick="mvLogout()"><span class="ic ic-logout" aria-hidden="true"></span> Logg ut</button>
       </div>
     </div>`);
@@ -466,7 +472,8 @@ window.mvUpdateGearMenu = function(labelId, labelName){
   if(!item) return;
   item.style.display = 'flex';
   const nm = document.getElementById('mvGearLabelName'); if (nm) nm.textContent = labelName || 'label';
-  item.querySelector('button').onclick = () => window.leaveLabel(labelId, labelName);
+  const grp = document.getElementById('mvGearLeaveGroup'); if (grp){ grp.style.display = 'block'; grp.querySelector('button').onclick = () => window.leaveLabel(labelId, labelName); }
+  const lt = document.getElementById('mvGearLeaveTxt'); if (lt) lt.textContent = 'Forlat ' + (labelName || 'label') + ' …';
 };
 
 window.mvGearLeaveLabel = function(){

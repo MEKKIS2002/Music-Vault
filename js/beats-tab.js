@@ -264,7 +264,7 @@
                 <span class="bl-name">
                   <span class="bl-title">${esc(b.name)}</span>${window.mvStages ? (() => { const s = mvStages.of(b); return `<span class="bl-stage" style="--chip-c:${s.color}" title="Steg og fremdrift"><i aria-hidden="true"></i>${esc(s.label)}${mvStages.pct(b) > 0 ? ' · ' + mvStages.fmt(mvStages.pct(b)) : ''}</span>`; })() : ''}${window.mvIsSongPublic && window.mvIsSongPublic(b.id) ? '<span class="mv-public-badge' + (window.mvBadgeAttrs ? mvBadgeAttrs(b.id) : '') + '" title="Offentlig — synlig for alle med Music Vault-konto i Explore"><span class="ic ic-globe" aria-hidden="true"></span><span class="mv-sr">Offentlig</span></span>' : ''}
                   <span class="ab-playcount${(Number(b.playCount)||0)?'':' empty'}" data-pc-id="${b.id}" title="${esc(typeof playCountTitle==='function'?playCountTitle(b):'')}"><span class="ic ic-headphones" aria-hidden="true"></span> ${Number(b.playCount)||0}</span>
-                  ${b.rating ? `<span class="bl-rating">${'★'.repeat(Math.round(b.rating/2))}</span>` : ''}
+                  ${b.rating ? `<span class="bl-rating" title="Din vurdering: ${Math.round(b.rating/2)} av 5" aria-label="Vurdering ${Math.round(b.rating/2)} av 5">${'★'.repeat(Math.round(b.rating/2))}</span>` : ''}
                   ${fresh(b) ? `<button type="button" class="bl-write" onclick="event.stopPropagation();mvWriteLyrics('${b.id}')" aria-label="Skriv tekst til ${esc(b.name)}"><span class="ic ic-pen" aria-hidden="true"></span>Skriv tekst</button>` : ''}
                 </span>
                 <span class="bl-collections">${colChips}</span>

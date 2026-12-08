@@ -783,7 +783,6 @@
     const isText = el => !!(el && el.closest && el.closest('#llSections [contenteditable="true"], #llSections textarea, .ll-inline-sections [contenteditable="true"], .ll-inline-sections textarea'));
     // Hold teksten i ro. Kan ikke siden scrolle opp nok til å veie opp for at dekket blir lavere
     // (øverst på siden), venter dekket med å krympe til du har scrollet langt nok ned — da skjer det usynlig.
-    let pending = null;
     const anchored = (el, fn, undo) => {
       const before = el.getBoundingClientRect().top; fn();
       const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return true;
@@ -795,14 +794,34 @@
       return true;
     };
     const resetPad = () => { document.body.style.paddingBottom = ''; };
+    // Øverst på siden kan vi ikke scrolle for å holde teksten i ro. Da fyller et tomrom like høyt som
+    // plassen dekket ga fra seg — teksten står stille, og dekket krymper med en gang du klikker.
+    // Tomrommet fjernes usynlig når det har scrollet ut over toppen (eller når dekket utvides igjen).
+    let spacer = null;
+    const dropSpacer = (keepTextStill) => {
+      if (!spacer) return; const h = spacer.offsetHeight, above = spacer.getBoundingClientRect().bottom <= 0;
+      spacer.remove(); spacer = null; if (keepTextStill && above) window.scrollBy(0, -h);
+    };
     const compact = el => {
       if (document.body.classList.contains('ll-writing')) return;
-      const ok = anchored(el, () => document.body.classList.add('ll-writing'), () => document.body.classList.remove('ll-writing'));
-      pending = ok ? null : el;
+      const before = el.getBoundingClientRect().top;
+      document.body.classList.add('ll-writing');
+      const shift = el.getBoundingClientRect().top - before; if (Math.abs(shift) <= 1) return;
+      const room = window.scrollY;                               // så mye vi kan scrolle opp
+      if (shift < 0 && room < -shift){
+        const deck = document.querySelector('.ll-v2 .ll-wave-panel.ll-deck');
+        spacer = document.createElement('div'); spacer.className = 'll-deck-spacer'; spacer.setAttribute('aria-hidden', 'true');
+        spacer.style.height = (-shift - room) + 'px';
+        deck && deck.after(spacer);
+        if (room > 0) window.scrollBy(0, -room);
+        // Layouten kan legge til mellomrom rundt tomrommet: mål på nytt og juster, så teksten står helt stille
+        for (let k = 0; k < 2; k++){ const off = el.getBoundingClientRect().top - before; if (Math.abs(off) <= 1) break; spacer.style.height = Math.max(0, spacer.offsetHeight - off) + 'px'; }
+      } else window.scrollBy(0, shift);
     };
-    addEventListener('scroll', () => { if (pending && pending.isConnected) compact(pending); }, { passive: true });
+    addEventListener('scroll', () => { if (spacer && spacer.getBoundingClientRect().bottom <= 0) dropSpacer(true); }, { passive: true });
     window.llExpandDeck = () => {
-      pending = null; if (!document.body.classList.contains('ll-writing')) return;
+      if (spacer){ spacer.remove(); spacer = null; document.body.classList.remove('ll-writing'); document.getElementById('llWavePlayBtn')?.focus({ preventScroll: true }); return; }   // tomrommet gir plassen tilbake: ingenting flytter seg
+      if (!document.body.classList.contains('ll-writing')) return;
       const box = document.getElementById('llSections');
       if (box){
         const want = box.getBoundingClientRect().top;
