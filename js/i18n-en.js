@@ -2240,4 +2240,7 @@
     'Del og pitch': 'Share and pitch', 'Mixtapes er samlinger du kan dele med andre, for eksempel når du pitcher låter.': 'Mixtapes are collections you can share with others, for example when you pitch songs.',
     'Mixtapes delt med deg': 'Mixtapes shared with you', 'Her finner du mixtapene du har fått tilgang til. Trykk på en for å høre den.': 'Here you find the mixtapes you have access to. Tap one to listen.' });
   I.add({ 'Endre BPM og toneart': 'Change BPM and key', 'Offentlig — synlig for alle med Music Vault-konto i Explore': 'Public — visible to everyone with a Music Vault account in Explore' });
+  // Runde 30
+  I.add({ 'Fil og lyd': 'File and audio', 'Forlat label …': 'Leave label …', 'Endre steg': 'Change stage' });
+  I.pat([['Forlat {0} …', 'Leave {0} …'], ['Din vurdering: {0} av 5', 'Your rating: {0} of 5'], ['Vurdering {0} av 5', 'Rating {0} of 5']]);
 })(window.mvI18n);

@@ -107,22 +107,24 @@
         { text:'Legg i kø', icon:'plus', run:()=>window.mvQueueAdd && mvQueueAdd(beatId) },
         '-',
         { text:'Åpne i Lyric Lab', icon:'pen', run:()=>window.openInLyricLab && openInLyricLab(beatId) },
+        (admin || inCollection) ? { text:'Gi nytt navn', icon:'pen', run:rename } : null,
         admin ? { text:'Legg til i album/mixtape', icon:'disc', sub:()=>{ const a = addTo('album', albums)().items, m = addTo('mixtape', mixtapes)().items;
             return { title:'Legg til i album/mixtape', items:[ { label:'Album' }, ...a, '-', { label:'Mixtaper' }, ...m ] }; } } : null,
-        (canShare && !b._shared && window.mvSetSongPublic) ? (window.mvIsSongPublic(beatId)
-          ? { text:'Fjern fra Explore', icon:'globe', run:()=>mvSetSongPublic(beatId, false) }
-          : { text:'Gjør offentlig på Explore', icon:'globe', run:()=>mvSetSongPublic(beatId, true) }) : null,
+        '-',
+        // Deling og Explore i én gruppe, så det offentlige valget ikke står blant hverdagsvalgene
         canShare ? { text:'Del', icon:'link', sub:()=>({ title:'Del', items:[
             (admin && !b._shared) ? { text:'Del med bruker', icon:'user', run:shareUser } : null,
             { text:'Lag delingslenke', icon:'link', run:sharePublic } ].filter(Boolean) }) } : null,
-        { text:'Mer', icon:'more', sub:()=>({ title:'Mer', items:[
+        (canShare && !b._shared && window.mvSetSongPublic) ? (window.mvIsSongPublic(beatId)
+          ? { text:'Fjern fra Explore', icon:'globe', run:()=>mvSetSongPublic(beatId, false) }
+          : { text:'Gjør offentlig på Explore', icon:'globe', run:()=>mvSetSongPublic(beatId, true) }) : null,
+        { text:'Fil og lyd', icon:'music', sub:()=>({ title:'Fil og lyd', items:[
+            admin ? { text:'Bytt lydfil', icon:'music', run:()=>window.beatsTab?.swapAudio ? beatsTab.swapAudio(beatId) : null } : null,
+            admin ? { text:'Last ned', icon:'download', run:()=>window.downloadBeat && downloadBeat(beatId) } : null,
+            (admin && window.mvAnalysis) ? { text:'Finn toneart og BPM', icon:'wave', run:()=>mvAnalysis.reanalyse(beatId) } : null,
             window.mvAudioTools ? (mvAudioTools.isOffline(beatId)
               ? (mvAudioTools.canRemove(beatId) ? { text:'Fjern fra enheten', icon:'cloud', run:()=>mvAudioTools.removeOffline(beatId) } : { text:'Lagret på enheten', icon:'check', disabled:true })
-              : { text:'Lagre offline', icon:'cloud', run:()=>mvAudioTools.saveOffline(beatId) }) : null,
-            (admin || inCollection) ? { text:'Gi nytt navn', icon:'pen', run:rename } : null,
-            (admin && window.mvAnalysis) ? { text:'Finn toneart og BPM', icon:'wave', run:()=>mvAnalysis.reanalyse(beatId) } : null,
-            admin ? { text:'Bytt lydfil', icon:'music', run:()=>window.beatsTab?.swapAudio ? beatsTab.swapAudio(beatId) : null } : null,
-            admin ? { text:'Last ned', icon:'download', run:()=>window.downloadBeat && downloadBeat(beatId) } : null ].filter(Boolean) }) },
+              : { text:'Lagre offline', icon:'cloud', run:()=>mvAudioTools.saveOffline(beatId) }) : null ].filter(Boolean) }) },
         (inCollection || admin) ? '-' : null,
         inCollection ? { text:'Fjern fra '+where, icon:'trash', danger:true, run:()=>typeof removeFromCollection==='function' && removeFromCollection(beatId, listMode) } : null,
         (admin && !inCollection) ? { text: b.archived ? 'Gjenopprett' : 'Flytt til arkivet', icon: b.archived ? 'restore' : 'archive', run:()=>window.beatsTab?.archiveBeat && beatsTab.archiveBeat(beatId) } : null,

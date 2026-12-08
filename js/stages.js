@@ -74,6 +74,38 @@
     const s = LIST.find(x => x.key === el.value || x.label === normalizeAlbum(el.value)); if (!s) return;
     LIST.forEach(x => el.classList.remove('ll-stage-' + x.key)); el.classList.add('ll-stage-' + s.key);
   }, true);
+  // ── Én stegvelger overalt: samme meny (felles menystil) i stedet for nettleserens egen liste ──
+  // <select> beholdes under (verdi, onchange, skjermleser); vi viser bare vår meny når den åpnes.
+  let stageMenu = null;
+  function closeStageMenu(focusSel){ if (!stageMenu) return; const s = stageMenu._sel; stageMenu.remove(); stageMenu = null; if (focusSel && s) s.focus(); }
+  function openStageMenu(sel){
+    closeStageMenu();
+    const m = document.createElement('div'); m.className = 'mv-cm mv-stage-menu'; m.setAttribute('role', 'listbox'); m._sel = sel;
+    m.innerHTML = [...sel.options].map(o => { const s = LIST.find(x => x.key === o.value || x.label === normalizeAlbum(o.value)) || LIST[0];
+      return `<button type="button" class="mv-cm-item${o.selected ? ' is-current' : ''}" role="option" aria-selected="${o.selected}" data-v="${o.value.replace(/"/g, '&quot;')}"><span class="mv-stage-dot" style="--chip-c:${s.color}"></span><span class="mv-cm-text">${o.text}</span>${o.selected ? '<span class="mv-stage-cur" aria-hidden="true">✓</span>' : ''}</button>`; }).join('');
+    document.body.appendChild(m); stageMenu = m;
+    const r = sel.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth;
+    const top = (r.bottom + 6 + mh > innerHeight - 8) ? Math.max(8, r.top - 6 - mh) : r.bottom + 6;
+    m.style.top = top + 'px'; m.style.left = Math.max(8, Math.min(innerWidth - mw - 8, r.left)) + 'px';
+    m.addEventListener('click', e => { const b = e.target.closest('[data-v]'); if (!b) return;
+      if (sel.value !== b.dataset.v){ sel.value = b.dataset.v; sel.dispatchEvent(new Event('change', { bubbles: true })); }
+      closeStageMenu(true); });
+    m.addEventListener('keydown', e => { const items = [...m.querySelectorAll('[data-v]')], i = items.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown'){ e.preventDefault(); items[(i + 1) % items.length].focus(); }
+      else if (e.key === 'ArrowUp'){ e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+      else if (e.key === 'Escape' || e.key === 'Tab'){ e.preventDefault(); e.stopPropagation(); closeStageMenu(true); } });
+    (m.querySelector('.is-current') || m.querySelector('[data-v]')).focus();
+  }
+  document.addEventListener('mousedown', e => {
+    const sel = e.target.closest && e.target.closest('select.mv-stage-pill');
+    if (sel && !sel.disabled){ e.preventDefault(); stageMenu && stageMenu._sel === sel ? closeStageMenu(true) : (sel.focus(), openStageMenu(sel)); return; }
+    if (stageMenu && !stageMenu.contains(e.target)) closeStageMenu(false);
+  }, true);
+  document.addEventListener('keydown', e => {
+    const sel = e.target; if (!(sel instanceof HTMLSelectElement) || !sel.classList.contains('mv-stage-pill')) return;
+    if (e.key === 'Enter' || e.key === ' ' || ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && e.altKey)){ e.preventDefault(); openStageMenu(sel); }
+  }, true);
+  addEventListener('scroll', () => closeStageMenu(false), true);
   window.mvStages = { list: LIST, of, index, set, pct, fmt, hasAudio, hasLyrics, album: ALBUM, normalizeAlbum, pill };
 
   // ── Hver låt sin egen CD ───────────────────────────────────────────────────
